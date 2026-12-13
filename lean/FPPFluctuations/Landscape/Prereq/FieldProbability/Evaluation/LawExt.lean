@@ -1,3 +1,4 @@
+-- Adapted from cjanjigi/KPZ (Chris Janjigian), PathLaws/Measure/FiniteEvaluationExt.lean at commit 83ea996.
 module
 
 public import FPPFluctuations.Landscape.Prereq.FieldProbability.Evaluation.Marginal

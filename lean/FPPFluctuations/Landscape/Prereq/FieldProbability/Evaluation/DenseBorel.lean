@@ -1,3 +1,4 @@
+-- Adapted from cjanjigi/KPZ (Chris Janjigian), PathLaws/Measure/FiniteEvaluationExt.lean at commit 83ea996.
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
