@@ -1,3 +1,4 @@
+-- Adapted from cjanjigi/KPZ (Chris Janjigian), PathLaws/Brownian/ProductStrongMarkov.lean at commit 83ea996.
 module
 
 import all FPPFluctuations.Landscape.Prereq.Brownian.Stop.Deterministic
