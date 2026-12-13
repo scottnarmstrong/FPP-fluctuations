@@ -1,3 +1,4 @@
+-- Adapted from cjanjigi/KPZ (Chris Janjigian), PathLaws/Markov/Provider/StrongMarkov.lean at commit 83ea996.
 module
 
 public import FPPFluctuations.Landscape.Prereq.Brownian.Stop.CappedHit
