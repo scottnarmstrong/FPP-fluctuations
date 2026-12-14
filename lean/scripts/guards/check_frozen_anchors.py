@@ -36,6 +36,7 @@ SECTION = re.compile(
 END = re.compile(r"^[ \t]*end(?:\s+[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*)?[ \t]*$")
 PLACEHOLDER = re.compile(r"\b(?:sorry|admit)\b")
 MODULE_KEYWORD = re.compile(r"module(?![\w'.!?])")
+CHAR_LITERAL = re.compile(r"""'(?:[^\\'\r\n]|\\(?:[\\'"ntr]|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}))'""")
 
 
 def is_bootstrap_manifest(data: Any) -> bool:
@@ -194,16 +195,13 @@ class Guard:
                         index += 1
                 blank(start, min(index, size))
             elif text[index] == "'" and (index == 0 or not (text[index - 1].isalnum() or text[index - 1] in "_'")):
-                start, index = index, index + 1
-                while index < size:
-                    if text[index] == "\\":
-                        index += 2
-                    elif text[index] == "'":
-                        index += 1
-                        break
-                    else:
-                        index += 1
-                blank(start, min(index, size))
+                # Notation such as ∑' can contain a standalone apostrophe.
+                literal = CHAR_LITERAL.match(text, index)
+                if literal is None:
+                    index += 1
+                else:
+                    blank(index, literal.end())
+                    index = literal.end()
             else:
                 index += 1
         return "".join(out)
