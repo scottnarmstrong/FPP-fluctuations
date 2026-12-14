@@ -1,10 +1,10 @@
 # First-passage percolation research
 
-**52 drafts and 20 earlier versions.** Last receipt check 2026-12-14 at 15:43:19 UTC. Individual Bitcoin proofs have been checked for 70 of 72 PDFs.
+**53 drafts and 20 earlier versions.** Last receipt check 2026-12-14 at 16:18:30 UTC. Individual Bitcoin proofs have been checked for 70 of 73 PDFs.
 
 These are proposed proofs and working notes. Paper hashes establish version identity. A timestamp gives evidence of prior existence. Mathematical review and Lean verification are separate questions.
 
-- For the cubic lattice see [widths.pdf](archive/20261214T130444Z/widths.pdf) for an upper bound and [planes.pdf](archive/20261214T154310Z/planes.pdf) for a lower bound. The shorter [shells.pdf](archive/20261214T124358Z/shells.pdf) gives a weaker bound by a different argument. For isotropic continuum models see [forecasts.pdf](archive/20261214T150753Z/forecasts.pdf) for a lower bound and [braids.pdf](archive/20261214T140433Z/braids.pdf) for a strict improvement on the one-third upper exponent. These proposed proofs are independent of the planar fluctuation results. The [3D research notes](THREE.md) give the scope of the statements and checks.
+- For the cubic lattice see [widths.pdf](archive/20261214T130444Z/widths.pdf) for an upper bound and [planes.pdf](archive/20261214T154310Z/planes.pdf) for a lower bound. The shorter [shells.pdf](archive/20261214T124358Z/shells.pdf) gives a weaker bound by a different argument. For isotropic continuum models see [forecasts.pdf](archive/20261214T150753Z/forecasts.pdf) for a lower bound and [braids.pdf](archive/20261214T140433Z/braids.pdf) for a strict improvement on the one-third upper exponent. The follow-up [observations.pdf](archive/20261214T161825Z/layers.pdf) strengthens both lower bounds using the same inputs. These proposed proofs are independent of the planar fluctuation results. The [3D research notes](THREE.md) give the scope of the statements and checks.
 - The [literature and attribution notes](SOURCES.md) describe the revisions in **Planar v6, Growth v5 and Landscape v4**. All three retain the statements, proofs and numbering of the preceding editions.
 - For the planar scalar upper bound begin with [growth.pdf](archive/20261214T084948Z/growth.pdf) or its [growth.tex](archive/20261214T084948Z/growth.tex) source. The [source map](GROWTH.md) compares all 21 numbered results with the earlier text. The [formalization input](../paper/growth.tex) is pinned separately in [paper/SHA256SUMS](../paper/SHA256SUMS). Its copy in this archive is [growth v2](archive/20261213T021053Z/growth.tex).
 - For the square lattice begin with [planar.pdf](archive/20261214T084953Z/planar.pdf) or its [planar.tex](archive/20261214T084953Z/planar.tex) source. This paper presents the proposed proof of one-third fluctuations and positive curvature under the useful-law and exponential moment hypotheses. The [source map for Sections 24–31](PLANAR.md) lists all 47 revisions requested for proof checking. A [note on proof simplifications](SIMPLIFICATIONS.md) gives shorter arguments for Planar v2 and v3. The [separate lattice pins](../paper/lattice/SHA256SUMS) identify the inputs to the formalization.
@@ -18,6 +18,7 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 
 ## Three dimensions
 
+- [observations](archive/20261214T161825Z/layers.pdf) — Partial observations and passage times in three dimensions. A common improvement of the lower bounds in Forecasts and Planes, using nested observations at two parameters.
 - [planes](archive/20261214T154310Z/planes.pdf) — Crossings and fluctuations on the cubic lattice. Faster growth than every power of the logarithm for the maximum variance in a fixed-ratio annulus, even with a shrinking range of directions.
 - [forecasts](archive/20261214T150753Z/forecasts.pdf) — A lower bound for fluctuations in three-dimensional first-passage percolation. Faster growth than every power of the logarithm in two isotropic continuum models. A positive power remains open.
 - [braids](archive/20261214T140433Z/braids.pdf) — Fluctuations below the one-third power in isotropic first-passage percolation. A strict upper exponent for certain continuum metrics in dimensions three and higher. This argument uses rotations of the medium.
@@ -26,6 +27,7 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 
 | Draft | Source | SHA-256 of PDF | Receipt | Bitcoin block heights |
 |---|---|---|---|---|
+| [observations v1](archive/20261214T161825Z/layers.pdf) | [TeX](archive/20261214T161825Z/layers.tex) | `9124b4ce4ddd4898de47cfc35e15acb3453e02efd0c9f019b437e6fb85132513` | [B42 .ots](archive/20261214T161825Z/layers.pdf.ots) | Pending |
 | [planes v1](archive/20261214T154310Z/planes.pdf) | [TeX](archive/20261214T154310Z/planes.tex) | `e1f87bf0522c2e6db70e210530d3f252a7bad679a59db6a44185254698a8ffb4` | [B41 .ots](archive/20261214T154310Z/planes.pdf.ots) | Pending |
 | [forecasts v1](archive/20261214T150753Z/forecasts.pdf) | [TeX](archive/20261214T150753Z/forecasts.tex) | `97d9d30d61192c01cdcd1aa43a26a290009941bb00e9ad31bf1e93a21d05e1d6` | [B40 .ots](archive/20261214T150753Z/forecasts.pdf.ots) | Pending |
 | [braids v1](archive/20261214T140433Z/braids.pdf) | [TeX](archive/20261214T140433Z/braids.tex) | `79f26f11a372e53ec7d7fb51bb3a576c0b5a8153212604ca828c5ce35a26a42a` | [B39 .ots](archive/20261214T140433Z/braids.pdf.ots) | [980149](https://mempool.space/block/000000000000000000009485c08ac05a175854c4603521587d3c22de0d4f539b) |
@@ -230,6 +232,7 @@ Submissions used [OpenTimestamps](https://opentimestamps.org/). Only blinded com
 | [B39](archive/20261214T140433Z/) | 2026-12-14 14:04:33 | [3 / 3](archive/20261214T140433Z/report.json) | [List](archive/20261214T140433Z/SHA256SUMS) · [.ots](archive/20261214T140433Z/SHA256SUMS.ots) | [980149](https://mempool.space/block/000000000000000000009485c08ac05a175854c4603521587d3c22de0d4f539b) |
 | [B40](archive/20261214T150753Z/) | 2026-12-14 15:07:53 | [0 / 3](archive/20261214T150753Z/report.json) | [List](archive/20261214T150753Z/SHA256SUMS) · [.ots](archive/20261214T150753Z/SHA256SUMS.ots) | Pending |
 | [B41](archive/20261214T154310Z/) | 2026-12-14 15:43:10 | [0 / 3](archive/20261214T154310Z/report.json) | [List](archive/20261214T154310Z/SHA256SUMS) · [.ots](archive/20261214T154310Z/SHA256SUMS.ots) | Pending |
+| [B42](archive/20261214T161825Z/) | 2026-12-14 16:18:25 | [0 / 3](archive/20261214T161825Z/report.json) | [List](archive/20261214T161825Z/SHA256SUMS) · [.ots](archive/20261214T161825Z/SHA256SUMS.ots) | Pending |
 
 | Height | Block header time in UTC | Bitcoin block hash |
 |---|---|---|
@@ -279,6 +282,15 @@ ots verify archive/20261213T021053Z/growth.pdf.ots
 ```
 
 Keep the original bytes for verification. A fresh LaTeX build can have a different hash due to embedded metadata. A paper revision receives its own archive entry. The root index and receipt files can be updated as calendar proofs mature.
+
+### Rebuilding Observations v1
+
+The original filename in this batch is shared with an earlier, unrelated note. In a clean directory, copy in [layers.tex](archive/20261214T161825Z/layers.tex). Two builds agreed using latexmk 4.76 and pdfTeX 1.40.22 (TeX Live 2022/dev/Debian).
+
+```sh
+TZ=UTC SOURCE_DATE_EPOCH=1797265091 latexmk -pdf layers.tex
+sha256sum layers.pdf
+```
 
 ### Rebuilding Planes v1
 

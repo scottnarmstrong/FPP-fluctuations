@@ -1,6 +1,29 @@
 # Three-dimensional first-passage percolation
 
-The dimension here counts all spatial coordinates in the original undirected passage model. The first two notes treat continuum metrics. The next three treat the cubic lattice. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
+The dimension here counts all spatial coordinates in the original undirected passage model. The first note treats both settings. The next two concern continuum metrics and the final three concern the cubic lattice. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
+
+## A stronger lower bound for both settings
+
+[Observations v1](archive/20261214T161825Z/layers.pdf) · [TeX](archive/20261214T161825Z/layers.tex) · [Hashes and receipts](README.md#three-dimensions)
+
+This nine-page companion proposes the lower bound
+
+$$
+\exp\left(c\sqrt{\frac{\log n}{\log\log n}}\right).
+$$
+
+It applies to the variance at every sufficiently large distance in the two continuum models of Forecasts and to the maximum variance in the lattice annuli of Planes. It also improves the one-sided estimate and preserves the restriction on directions in Planes. The bound is still smaller than every fixed positive power of $n$.
+
+### How to check the proof
+
+* Section 2 identifies the inputs from Forecasts and Planes. The new estimate uses their local changes and the information in one crossing.
+* In Lemma 3.1 the prediction is computed at a fixed record before evaluation at the chosen geodesic. This order matters when taking each conditional expectation.
+* Check the observations in Figure 1. At stage $h$, group the indices $k$ modulo $h+1$ to make the data nested. The number of groups increases with $h$, but the effect of a change decreases geometrically.
+* In Section 4 the two changes being added are measured at a common observation point under the same reference law. The proof explains the remaining losses after (4.3).
+
+### Status
+
+This is an AI-written research manuscript under review. The authoring agent checked the proof and rendered pages. [A finite test](checks/layers_nesting.py) checks 26,923 steps in 2,120 nested sequences on a grid of observation lengths and probabilities. Omitting the residue classes causes 180 failed inclusions in a separate test. These are checks on the order of the observations. There is no independent review or Lean verification of the full argument.
 
 ## A lower bound faster than every power of the logarithm
 
