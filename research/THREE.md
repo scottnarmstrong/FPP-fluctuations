@@ -1,6 +1,30 @@
 # Three-dimensional first-passage percolation
 
-The dimension here counts all spatial coordinates in the original undirected passage model. The first note treats continuum metrics. The next two treat the cubic lattice. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
+The dimension here counts all spatial coordinates in the original undirected passage model. The first two notes treat continuum metrics. The next two treat the cubic lattice. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
+
+## A lower bound faster than every power of the logarithm
+
+[Forecasts v1](archive/20261214T150753Z/forecasts.pdf) · [TeX](archive/20261214T150753Z/forecasts.tex) · [Hashes and receipts](README.md#three-dimensions)
+
+Theorem A proposes that for all large $n$ in three dimensions,
+
+$$
+\operatorname{Var} T(0,ne_1) \ge \exp\left(c\,\frac{(\log n)^{1/3}}{(\log\log n)^{2/3}}\right).
+$$
+
+This applies to two continuum models. The first takes one positive density on Poisson balls and another outside them. The second uses a uniformly positive bounded strictly monotone function of white noise smoothed by a nonnegative smooth radial kernel of compact support. These are also examples in Braids. The estimates leave the lower endpoint of the interval for a power exponent at zero. The $1/3$ here is a power of $\log n$ inside an exponential.
+
+### How to check the proof
+
+* Section 3 controls the joint information in the position and the arrival time at a plane. The proof splices two samples given the same rounded position.
+* Section 4 hides some local choices. Check that the observations are nested when their length increases and the parameter $p$ decreases.
+* Section 5 compares changes at different planes. The exponential of the negative prediction, with its scale factor, is a martingale under the reference law. The actual law allows the path comparison. The proof has to pass between them.
+* Section 6 refreshes only the interval $[i-1.65r,i-1.45r]$, strictly beyond the earlier prediction. Equations (6.2)–(6.4) control the loss from clipping the exponential.
+* Section 7 counts the changes over lengths and probabilities. Keeping the separate sums in this step accounts for the gap to a positive power.
+
+### Status
+
+This is an AI-written research manuscript under review. The authoring agent checked the proof and rendered pages. [A finite calculation](checks/forecasts_channel.py) checks the conditional expectation and path comparison with exact rational arithmetic in a directed example. At each of three mask parameters it visits 729 states and 73 conditional cases. The reference mean ratio is one. Using the actual selection law changes that value. Refreshing a bit inside the retained prefix changes the earlier prediction in 189 states. These checks cover only the finite example. There is no independent review or Lean verification of the full argument.
 
 ## A strict upper exponent for isotropic continuum passage
 

@@ -935,6 +935,17 @@
       "tex_sha256": "16dcc673bf010a48322c48bfaedb77118222c5b0d09b24af365c36673c7affe2",
       "block_heights": [],
       "historical_digest": false
+    },
+    {
+      "paper": "forecasts",
+      "version": 1,
+      "batch": "B40",
+      "pdf": "archive/20261214T150753Z/forecasts.pdf",
+      "tex": "archive/20261214T150753Z/forecasts.tex",
+      "pdf_sha256": "97d9d30d61192c01cdcd1aa43a26a290009941bb00e9ad31bf1e93a21d05e1d6",
+      "tex_sha256": "fb0aaad5aadf786f4a80965b9f57593a0dabaa311beba367e8d6d289a85431e6",
+      "block_heights": [],
+      "historical_digest": false
     }
   ],
   "batches": {
@@ -1365,7 +1376,16 @@
       "folder": "archive/20261214T140433Z",
       "submitted_utc": "2026-12-14 14:04:33",
       "manifest_sha256": "2b8d96b9360cdaf06a91f5a7143d1cec1606ea525defc4404b3eedc09d56c7c3",
-      "last_check_utc": "2026-12-14T14:04:35+00:00",
+      "last_check_utc": "2026-12-14T15:08:05+00:00",
+      "files": 3,
+      "confirmed": 0,
+      "heights": []
+    },
+    "B40": {
+      "folder": "archive/20261214T150753Z",
+      "submitted_utc": "2026-12-14 15:07:53",
+      "manifest_sha256": "084c29c716ec63e62f37b5dd28183365a805f9dee591b3e6d2b273610eef64ba",
+      "last_check_utc": "2026-12-14T15:07:55+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []
