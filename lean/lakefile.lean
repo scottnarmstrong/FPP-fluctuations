@@ -29,8 +29,8 @@ require FPPVariance from git
 require AhlbergHoffman from git
   "https://github.com/nitromannitol/FPP-Geodesics.git" @ "9e730be7ed4d18f8fbc5b5d78447c65f77e258cd"
 
-require KPZDirectedLandscape_f87770addf55f080c8965ace64c9867c304f1a1c from git
-  "https://github.com/scottnarmstrong/KPZ-directed-landscape.git" @ "f87770addf55f080c8965ace64c9867c304f1a1c" / "lean"
+require KPZDirectedLandscape_9facc8a2301391f391fdee6c0897e3b1c270164c from git
+  "https://github.com/scottnarmstrong/KPZ-directed-landscape.git" @ "9facc8a2301391f391fdee6c0897e3b1c270164c" / "lean"
 
 @[default_target]
 lean_lib «FPPFluctuations» where
