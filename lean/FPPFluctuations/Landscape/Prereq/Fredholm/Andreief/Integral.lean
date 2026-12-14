@@ -1,3 +1,4 @@
+-- Adapted from cjanjigi/KPZ (Chris Janjigian), PathLaws/Measure/Andreief.lean at commit 83ea996 (statement only; the proof is independent).
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
