@@ -1,6 +1,6 @@
 module
 
-public import FPPFluctuations.Landscape.Prereq.Brownian.Glue.Law
+public import KPZDirectedLandscape.Brownian.Glue.Law
 public import Mathlib.Probability.Moments.Covariance
 import FPPFluctuations.Landscape.Main.Rank.Association.PathKernels
 import FPPFluctuations.Landscape.Main.Rank.Transition.KernelOrder
@@ -15,6 +15,7 @@ open Filter MeasureTheory ProbabilityTheory Set
 open scoped BigOperators ENNReal NNReal Topology
 
 namespace FPPFluctuations.Landscape.Rank
+open KPZDirectedLandscape
 
 private theorem bounded_memLp {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     [IsProbabilityMeasure μ] {f : Ω → ℝ} (hf : Measurable f) {c : ℝ} (hc : ∀ x, |f x| ≤ c) :

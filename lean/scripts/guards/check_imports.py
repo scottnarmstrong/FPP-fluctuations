@@ -32,19 +32,11 @@ CORE_ROOTS = {"Init", "Std", "Lean"}
 # Campaign math code never needs the metaprogramming API; `import Lean`/`Lean.*`/`Qq`/`Lake` is refused
 # (fail closed) even though lint_forbidden also bans the syntax that would use it.
 META_ROOTS = {"Lean", "Qq", "Lake"}
-# FPP-fluctuations campaign (2026-12-13): the allowed imports are `Mathlib.*` modules, `IsotropicVariance.*` modules of the pinned
-# package FPPVariance, the package's own `FPPFluctuations.*` and core `Init`/`Std`.  Everything else that the lake manifest lists is refused:
-# FPPVariance's other libraries (`CurvatureVariance`, the `Audit` comparator library, `docs`) and the transitive packages of Mathlib
-# (direct imports of Batteries, Aesop, ...; their API reaches the campaign through Mathlib's own modules).  To admit one of them, remove
-# its root from this set by a reviewed --policy change.
-# Lattice campaign (2026-12-13, Scott: formalize the lattice drafts on top of AB's lattice library): `CurvatureVariance.*` modules of the
-# same pinned FPPVariance are admitted (narrow modules only; the umbrella stays refused).
-# FPP-Geodesics (lake package AhlbergHoffman, D-18): `AhlbergHoffman.*` modules are admitted (narrow modules; the umbrella is refused);
-# its tool and comparator libraries are not.
+# External imports must belong to a reviewed library in the Lake manifest. Only
+# narrow modules are admitted, including modules of the split KPZ landscape library.
+EXTERNAL_ROOTS = {"Mathlib", "IsotropicVariance", "CurvatureVariance", "AhlbergHoffman", "KPZDirectedLandscape"}
 FORBIDDEN_ROOTS = {"Audit", "docs", "AhlbergHoffmanTools", "AhlbergHoffmanAudit",
                    "Batteries", "Aesop", "Plausible", "LeanSearchClient", "ImportGraph", "ProofWidgets", "Cli"}
-# Whole-library umbrellas (import the narrowest module instead).
-FORBIDDEN_UMBRELLAS = {"Mathlib", "IsotropicVariance", "CurvatureVariance", "AhlbergHoffman"}
 _TOKEN = re.compile(rf"({_IDENT}(?:\.{_IDENT})*)|(\S)")
 Module = tuple[str, ...]
 
@@ -390,7 +382,7 @@ def check(root: Path, manifest_path: Path, deps_runner: DepsRunner | None | str 
     errors: list[str] = []
     external = external_libraries(root)
     modules, proj_roots, bases = project_info(root)
-    allowed = external.keys() | CORE_ROOTS | proj_roots
+    allowed = (external.keys() & EXTERNAL_ROOTS) | CORE_ROOTS | proj_roots
     selected = changed_files(root, changed) if changed is not None else set(modules.values())
     try:
         data = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -433,7 +425,7 @@ def check(root: Path, manifest_path: Path, deps_runner: DepsRunner | None | str 
             if top in META_ROOTS:
                 errors.append(f"{rel}:{line}:forbidden-meta-import:{shown}")
                 continue
-            if top in FORBIDDEN_ROOTS or top not in allowed or (len(imp) == 1 and top in FORBIDDEN_UMBRELLAS):
+            if top in FORBIDDEN_ROOTS or top not in allowed or (len(imp) == 1 and top in EXTERNAL_ROOTS):
                 errors.append(f"{rel}:{line}:disallowed-import:{shown}")
                 continue
             if top in proj_roots:

@@ -1,7 +1,7 @@
 module
 
 public import FPPFluctuations.Landscape.Main.Rank.Transition.Kernel
-import FPPFluctuations.Landscape.Prereq.Brownian.Grid.Gaussian
+import KPZDirectedLandscape.Brownian.Grid.Gaussian
 
 /-! The likelihood ratio of survivor laws with a common survival weight, as used at ls:466. -/
 
@@ -69,7 +69,7 @@ private theorem rank_survivorKernel_eq_volume_withDensity {T : ℝ≥0} (hT : 0 
   dsimp only
   conv_lhs =>
     arg 2
-    rw [Brownian.gaussianReal_two_mul_eq_withDensity x hT]
+    rw [KPZDirectedLandscape.Brownian.gaussianReal_two_mul_eq_withDensity x hT]
   change _ • (volume.withDensity (rankGaussianDensity T x)).withDensity w = _
   rw [← withDensity_mul volume (rank_measurable_gaussianDensity T x) hw,
     ← withDensity_smul _ ((rank_measurable_gaussianDensity T x).mul hw)]

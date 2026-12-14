@@ -1,6 +1,6 @@
 module
 
-public import FPPFluctuations.Landscape.Prereq.Brownian.Glue.Law
+public import KPZDirectedLandscape.Brownian.Glue.Law
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.Probability.Kernel.Composition.Prod
 import Mathlib.MeasureTheory.Constructions.Pi
@@ -13,6 +13,8 @@ open Filter MeasureTheory ProbabilityTheory Set
 open scoped BigOperators ENNReal NNReal Topology
 
 namespace FPPFluctuations.Landscape.Rank
+
+open KPZDirectedLandscape
 
 /-- Heights obtained by adding each increment to the preceding height. -/
 def rankCumulative : {n : ℕ} → ℝ → (Fin n → ℝ) → Fin n → ℝ

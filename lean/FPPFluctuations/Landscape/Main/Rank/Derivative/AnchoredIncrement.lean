@@ -1,7 +1,7 @@
 module
 
 public import FPPFluctuations.Landscape.Main.Rank.Finite.HeightIntegral
-import FPPFluctuations.Landscape.Prereq.Brownian.Fdd.Symmetry
+import KPZDirectedLandscape.Brownian.Fdd.Symmetry
 import Mathlib.MeasureTheory.Group.Measure
 
 /-! The upward increment counts the paths newly hit at the changed site.
@@ -14,7 +14,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace FPPFluctuations.Landscape.Rank
 
-open Brownian
+open KPZDirectedLandscape.Brownian
 
 private noncomputable abbrev Wiener : Measure C(ℝ, ℝ) := brownianLaw 2 0
 

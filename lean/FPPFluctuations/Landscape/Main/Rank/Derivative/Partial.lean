@@ -5,9 +5,9 @@ public import FPPFluctuations.Landscape.Main.Rank.Lift.Side
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import FPPFluctuations.Landscape.Main.Rank.Derivative.AnchoredIncrement
 import FPPFluctuations.Landscape.Main.Rank.Derivative.SideContinuity
-import FPPFluctuations.Landscape.Prereq.Brownian.Bridge.Halves
-import FPPFluctuations.Landscape.Prereq.Brownian.Fdd.Symmetry
-import FPPFluctuations.Landscape.Prereq.Brownian.Tilt.Clipped
+import KPZDirectedLandscape.Brownian.Bridge.Halves
+import KPZDirectedLandscape.Brownian.Fdd.Symmetry
+import KPZDirectedLandscape.Brownian.Tilt.Clipped
 import Mathlib.Probability.Independence.Integration
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
@@ -23,7 +23,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace FPPFluctuations.Landscape.Rank
 
-open Brownian
+open KPZDirectedLandscape.Brownian
 
 private noncomputable abbrev Wiener : Measure C(ℝ, ℝ) := brownianLaw 2 0
 

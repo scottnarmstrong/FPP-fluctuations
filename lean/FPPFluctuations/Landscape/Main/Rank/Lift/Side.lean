@@ -1,6 +1,6 @@
 module
 
-public import FPPFluctuations.Landscape.Prereq.Brownian.Glue.Law
+public import KPZDirectedLandscape.Brownian.Glue.Law
 public import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-! Side coordinates and the grid and continuum survival factors of ls:417–423, 473. -/
@@ -11,6 +11,8 @@ open Filter MeasureTheory ProbabilityTheory Set
 open scoped BigOperators ENNReal NNReal Topology
 
 namespace FPPFluctuations.Landscape.Rank
+
+open KPZDirectedLandscape
 
 inductive ContactSide where
   | left

@@ -13,7 +13,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace FPPFluctuations.Landscape.Rank
 
-open Brownian
+open KPZDirectedLandscape.Brownian
 
 /-- Time measured outwards from the contact. -/
 @[expose] def rankSideTime : ContactSide → ℝ → ℝ → ℝ

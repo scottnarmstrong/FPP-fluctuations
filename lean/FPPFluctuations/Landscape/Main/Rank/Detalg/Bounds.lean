@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import FPPFluctuations.Landscape.Prereq.Fredholm.Hadamard.Bound
+import KPZDirectedLandscape.Fredholm.Hadamard.Bound
 import Mathlib.Probability.Notation
 
 /-! The uniform determinant bound and the factorization of the discount in eq:minors
@@ -35,7 +35,7 @@ theorem rank_det_iSup_abs_le {ι : Type*} [Nonempty ι] {k : ℕ}
   calc
     |(A s).det| = ‖(A s).det‖ := (Real.norm_eq_abs _).symm
     _ ≤ ∏ i, Real.sqrt (∑ j, ‖A s i j‖ ^ 2) :=
-      Fredholm.norm_det_le_prod_row_norm (A s)
+      KPZDirectedLandscape.Fredholm.norm_det_le_prod_row_norm (A s)
     _ ≤ ∏ _i : Fin k, (Real.sqrt (k : ℝ) * R) :=
       Finset.prod_le_prod₀ (fun _ _ => Real.sqrt_nonneg _) (fun i _ => hrow i)
     _ = (Real.sqrt (k : ℝ) * R) ^ k := by simp

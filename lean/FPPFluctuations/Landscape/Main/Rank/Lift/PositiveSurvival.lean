@@ -2,9 +2,9 @@ module
 
 public import FPPFluctuations.Landscape.Main.Rank.Lift.Side
 import FPPFluctuations.Landscape.Main.Rank.Lift.Tube
-import FPPFluctuations.Landscape.Prereq.Brownian.Fdd.Symmetry
-import FPPFluctuations.Landscape.Prereq.Brownian.Hit.Eventual
-import FPPFluctuations.Landscape.Prereq.Brownian.Window.Independence
+import KPZDirectedLandscape.Brownian.Fdd.Symmetry
+import KPZDirectedLandscape.Brownian.Hit.Eventual
+import KPZDirectedLandscape.Brownian.Window.Independence
 import Mathlib.MeasureTheory.Measure.Continuity
 import Mathlib.Probability.Independence.Basic
 import Mathlib.Topology.Instances.ENNReal.Lemmas
@@ -19,7 +19,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace FPPFluctuations.Landscape.Rank
 
-open Brownian
+open KPZDirectedLandscape.Brownian
 
 private def liftFutureWindow (D : ℝ≥0) : Set C(Icc (0 : ℝ) (D : ℝ), ℝ) :=
   {f | MapsTo f univ (Ioi (-1 : ℝ))}
