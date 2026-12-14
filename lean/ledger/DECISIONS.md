@@ -31,3 +31,20 @@ versioned successor (frozen statements are never edited in place).
 | D-23 | 2026-12-13 14:05 | The campaign pipeline (integrator, pool, scheduler) now serves branch `planar`; the last main configuration is kept in the campaign home (`scratch/pipeline.main-final.json`). Main receives only HQ status commits until the final fast-forward merge; planar merges main in periodically. New code: namespace `FPPCurvature`, `lean/FPPFluctuations/Curvature/` (the name `Planar/` is the growth.tex topology). | a second campaign directory with copied scripts | adopted |
 | D-24 | 2026-12-13 14:40 | Scott approved the planar roots and definitions as shown ("approve all"; exact Lean of `notes/plan/planar/ROOTS-DRAFT.lean` in the campaign home, sha256 35715efb…, statement audits AUD-P1 Opus PASS and Sol-high PASS): definitions `FPPCurvature.orientedOpenStep`, `orientedPercolationProb`, `orientedCriticalProb` (frozen SEALED, `Frozen/Curvature/Defs/`), roots A-P1 `FPPCurvature.evariance_and_mean_passageTime_oneThird_of_useful`, A-P2 `measure_abs_passageTime_sub_gt_le_of_useful`, A-P3 `contDiff_two_slopeCost_of_useful`, A-P4 `curvature_limitShape_pos_holder_of_useful` (frozen DRAFT_SORRY, `Frozen/Curvature/`, empty provider slots `Provider/Curvature/`). A-P4's curvature is stated on the chart `|t| ≤ 1` (the auditor's optional `[−2,2]` variant not taken). | — | approved |
 | D-25 | 2026-12-13 14:45 | Planar root audits: statement audit AUD-P1 (Opus PASS, all 8 items; Sol-high PASS, 0 repairs) before approval; freeze audit AUD-P2 (Opus PASS: frozen bytes equal the approved draft, manifest provenance and hashes, empty provider slots, guard OK at 7a3c484). The bracketed line numbers in the planar manifest `source.range` fields corrected (AUD-P2 nit; metadata only, frozen bytes unchanged). | — | recorded |
+
+## D-K2
+
+## Approval (Scott Armstrong, 2026-12-14, in session; decision D-K2, FPP part)
+- R-1 "A-K3' now, plan A-K4, but the landscape prerequisites should be part of a separate repo KPZ-directed-landscape";
+  layout "Libraries + definitions": the field-space, Fredholm and directed-law definitions are frozen in
+  KPZ-directed-landscape (its D-K2, GitHub main a7927c6, 44 definitions `KPZDirectedLandscape.Frozen.Defs.*`); every theorem
+  of landscape.tex and the paper's own definitions stay in FPP-fluctuations. R-2 "Not Theorem B" (A-K2 is the continuum
+  criterion). R-3 "Approve all three" (interpolation l.118–121; σ normalization l.821–849; passage time as the infimum over
+  walks). R-4 "Approve (1), check (2)": c > 0 confirmed; the MQR Thm 4.2 endpoint erratum confirmed (external, MQR only).
+  A-K4: "Build it after KM" (in KPZ-directed-landscape).
+- Approved code: the approved snapshot `draft-final-K3/` (17 files, `sha256sum SHA256SUMS` =
+  b194faaa56a66fdc…). Because of the split, the snapshot to freeze is the derived snapshot `draft-final-K3-split/` (`sha256sum -c SHA256SUMS`; `sha256sum SHA256SUMS` =
+  cd53c90aa11e7f8a…): the three moved definition files removed; in `Draft/Roots.lean`, `Draft/Defs/Criterion.lean`,
+  `Draft/Defs/LatticeField.lean` one import line repointed to `KPZDirectedLandscape.Defs.{DirectedLaw,Field}` and the line
+  `open KPZDirectedLandscape` inserted after `namespace FPPFluctuations.Landscape`; every byte from the namespace line on is
+  otherwise identical to the approved files (checked). `inplace/` unchanged.

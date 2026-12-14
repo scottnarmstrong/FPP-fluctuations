@@ -2,6 +2,13 @@ module
 
 public import FPPFluctuations.Lattice.Defs
 public import CurvatureVariance.Statements.Lattice.WalkCost
+public import FPPFluctuations.Frozen.Lattice.Defs.CorColumn
+public import FPPFluctuations.Frozen.Lattice.Defs.CorVtx
+public import FPPFluctuations.Frozen.Lattice.Defs.CorInStrip
+public import FPPFluctuations.Frozen.Lattice.Defs.CorStripEdges
+public import FPPFluctuations.Frozen.Lattice.Defs.CorWalkIn
+public import FPPFluctuations.Frozen.Lattice.Defs.CorTimeIn
+public import FPPFluctuations.Frozen.Lattice.Defs.CorTime
 
 /-! Integer charts and physical edge restrictions for corridors.tex, lines 558–570. -/
 
@@ -13,26 +20,6 @@ open scoped NNReal ENNReal Topology
 namespace FPPLattice
 
 open CurvatureVariance
-
-def corColumn (k : ℤ) (x : Vertex 1) : ℤ := x.1 + k * x.2 0
-
-def corVtx (k l j : ℤ) : Vertex 1 := vtx (l - k * j) j
-
-def corInStrip (k a b : ℤ) (x : Vertex 1) : Prop :=
-  a ≤ corColumn k x ∧ corColumn k x ≤ b
-
-def corStripEdges (k a b : ℤ) : Set (Edge 1) :=
-  {e | (∀ x ∈ (e : Sym2 (Vertex 1)), corInStrip k a b x) ∧
-    ¬ ∃ l ∈ ({a,b} : Set ℤ), ∀ x ∈ (e : Sym2 (Vertex 1)), corColumn k x = l}
-
-def corWalkIn (A : Set (Edge 1)) {x y : Vertex 1} (p : (latticeGraph 1).Walk x y) : Prop :=
-  ∀ d ∈ p.darts, (⟨d.edge, d.edge_mem⟩ : Edge 1) ∈ A
-
-noncomputable def corTimeIn (A : Set (Edge 1)) (ω : Config 1) (x y : Vertex 1) : ℝ≥0∞ :=
-  ⨅ (p : (latticeGraph 1).Walk x y) (_ : corWalkIn A p), (walkCost ω p : ℝ≥0∞)
-
-noncomputable def corTime (k a b : ℤ) (ω : Config 1) (x y : Vertex 1) : ℝ≥0∞ :=
-  corTimeIn (corStripEdges k a b) ω x y
 
 def corRadius (k : ℤ) (z : Vertex 1) : ℕ :=
   max (corColumn k z).natAbs (z.2 0).natAbs
