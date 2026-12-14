@@ -2,6 +2,7 @@ module
 
 public import FPPFluctuations.Lattice.CorContact.Defs
 public import FPPFluctuations.Lattice.CorRate.Defs
+public import FPPFluctuations.Frozen.Curvature.Defs.StripCost
 
 /-! Strip costs, contact mass bounds and rate flatness for the planar campaign. -/
 
@@ -13,11 +14,6 @@ open scoped NNReal ENNReal Topology
 namespace FPPCurvature
 
 open CurvatureVariance FPPLattice
-
-/-- `D_N(i,j) = d(s_i, z_j)` (pl:293–296, `b:D`) in chart `k` (`k = 0`: the strip of pl:293 with the
-face verticals deleted; `k = ±1`: the oblique strips of pl:298–303). -/
-noncomputable def stripCost (k N : ℤ) (ω : Config 1) (i j : ℤ) : ℝ≥0∞ :=
-  corTime k 0 N ω (corVtx k 0 i) (corVtx k N j)
 
 /-- `(cts_a)` (pl:386–389, `c:bound`): for every `κ > 0` the contact mass `J(h)` of every system of
 offers of pl:345–356 (`c:lip` with `mv - κ`), in every chart and strip length, is at most
