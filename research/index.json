@@ -896,6 +896,17 @@
         980110
       ],
       "historical_digest": false
+    },
+    {
+      "paper": "shells",
+      "version": 1,
+      "batch": "B37",
+      "pdf": "archive/20261214T124358Z/shells.pdf",
+      "tex": "archive/20261214T124358Z/shells.tex",
+      "pdf_sha256": "bc0608a037818ec21d1057dbed58c22613bde953b12b419a311db0b90d621c29",
+      "tex_sha256": "85a70470d36afec3f2f7f97169012d660a95d9fd3b9ec393fec81b83102fffa4",
+      "block_heights": [],
+      "historical_digest": false
     }
   ],
   "batches": {
@@ -1297,6 +1308,15 @@
       "heights": [
         980110
       ]
+    },
+    "B37": {
+      "folder": "archive/20261214T124358Z",
+      "submitted_utc": "2026-12-14 12:43:58",
+      "manifest_sha256": "f8d6ca0d08b376f14b1ab6e58f5e8f29dd7e5f36fc96c4d551b22c6c4b62353b",
+      "last_check_utc": "2026-12-14T12:44:00+00:00",
+      "files": 3,
+      "confirmed": 0,
+      "heights": []
     }
   },
   "bitcoin_headers": {
