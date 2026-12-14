@@ -1,3 +1,4 @@
+-- Adapted from cjanjigi/KPZ (Chris Janjigian), PathLaws/Brownian/Existence/OneSided.lean at commit 83ea996 (statement only; the proof is independent).
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
