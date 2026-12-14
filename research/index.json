@@ -946,7 +946,9 @@
       "tex": "archive/20261214T150753Z/forecasts.tex",
       "pdf_sha256": "97d9d30d61192c01cdcd1aa43a26a290009941bb00e9ad31bf1e93a21d05e1d6",
       "tex_sha256": "fb0aaad5aadf786f4a80965b9f57593a0dabaa311beba367e8d6d289a85431e6",
-      "block_heights": [],
+      "block_heights": [
+        980155
+      ],
       "historical_digest": false
     },
     {
@@ -1411,16 +1413,18 @@
       "folder": "archive/20261214T150753Z",
       "submitted_utc": "2026-12-14 15:07:53",
       "manifest_sha256": "084c29c716ec63e62f37b5dd28183365a805f9dee591b3e6d2b273610eef64ba",
-      "last_check_utc": "2026-12-14T16:18:30+00:00",
+      "last_check_utc": "2026-12-14T17:08:40+00:00",
       "files": 3,
-      "confirmed": 0,
-      "heights": []
+      "confirmed": 3,
+      "heights": [
+        980155
+      ]
     },
     "B41": {
       "folder": "archive/20261214T154310Z",
       "submitted_utc": "2026-12-14 15:43:10",
       "manifest_sha256": "5e80676f75d6a9b72d6f9bbc09bc3642f70dc5eabd31834de63a329db7346d1b",
-      "last_check_utc": "2026-12-14T15:43:11+00:00",
+      "last_check_utc": "2026-12-14T17:08:42+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []
@@ -1624,6 +1628,13 @@
       "block_time_utc": "2026-12-14T14:54:56+00:00",
       "merkle_root": "b1f7f279c11212f9a52d90679225d51c66038617c272bc27ba522aa9a419324b",
       "header_hex": "00400f20c28246dcec49f2b156bd1c900e8ded33c51491c14696000000000000000000004b3219a4a92a52ba27bc72c2178603661cd5259267902da5f91212c179f2f7b14003206b091702173ed8322f"
+    },
+    "980155": {
+      "height": 980155,
+      "block_hash": "00000000000000000000150039fdf225fd7d561a43f7c17001c2081e88930d3a",
+      "block_time_utc": "2026-12-14T15:38:37+00:00",
+      "merkle_root": "696debe3ea78f50a058155336dda9f15765d981a435175902343e3ee2b2298a6",
+      "header_hex": "00a0982c59e4acc1dc3231bec146a474fe17213bc9cf862ca3a400000000000000000000a698222beee34323907551431a985d76159fda6d335581050af578eae3eb6d697d0d206b0917021759f85829"
     }
   }
 }

@@ -1,6 +1,6 @@
 # First-passage percolation research
 
-**53 drafts and 20 earlier versions.** Last receipt check 2026-12-14 at 16:18:30 UTC. Individual Bitcoin proofs have been checked for 70 of 73 PDFs.
+**53 drafts and 20 earlier versions.** Last receipt check 2026-12-14 at 17:08:42 UTC. Individual Bitcoin proofs have been checked for 71 of 73 PDFs.
 
 These are proposed proofs and working notes. Paper hashes establish version identity. A timestamp gives evidence of prior existence. Mathematical review and Lean verification are separate questions.
 
@@ -29,7 +29,7 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 |---|---|---|---|---|
 | [observations v1](archive/20261214T161825Z/layers.pdf) | [TeX](archive/20261214T161825Z/layers.tex) | `9124b4ce4ddd4898de47cfc35e15acb3453e02efd0c9f019b437e6fb85132513` | [B42 .ots](archive/20261214T161825Z/layers.pdf.ots) | Pending |
 | [planes v1](archive/20261214T154310Z/planes.pdf) | [TeX](archive/20261214T154310Z/planes.tex) | `e1f87bf0522c2e6db70e210530d3f252a7bad679a59db6a44185254698a8ffb4` | [B41 .ots](archive/20261214T154310Z/planes.pdf.ots) | Pending |
-| [forecasts v1](archive/20261214T150753Z/forecasts.pdf) | [TeX](archive/20261214T150753Z/forecasts.tex) | `97d9d30d61192c01cdcd1aa43a26a290009941bb00e9ad31bf1e93a21d05e1d6` | [B40 .ots](archive/20261214T150753Z/forecasts.pdf.ots) | Pending |
+| [forecasts v1](archive/20261214T150753Z/forecasts.pdf) | [TeX](archive/20261214T150753Z/forecasts.tex) | `97d9d30d61192c01cdcd1aa43a26a290009941bb00e9ad31bf1e93a21d05e1d6` | [B40 .ots](archive/20261214T150753Z/forecasts.pdf.ots) | [980155](https://mempool.space/block/00000000000000000000150039fdf225fd7d561a43f7c17001c2081e88930d3a) |
 | [braids v1](archive/20261214T140433Z/braids.pdf) | [TeX](archive/20261214T140433Z/braids.tex) | `79f26f11a372e53ec7d7fb51bb3a576c0b5a8153212604ca828c5ce35a26a42a` | [B39 .ots](archive/20261214T140433Z/braids.pdf.ots) | [980149](https://mempool.space/block/000000000000000000009485c08ac05a175854c4603521587d3c22de0d4f539b) |
 | [widths v1](archive/20261214T130444Z/widths.pdf) | [TeX](archive/20261214T130444Z/widths.tex) | `4dec334df7434ebd4e504bcdc6d54c9209d3c43a1fec864dda4cf4a06021117f` | [B38 .ots](archive/20261214T130444Z/widths.pdf.ots) | [980137](https://mempool.space/block/000000000000000000006fe8d6f66e911ebee1ac451ebd6b3bc39c8763886276) · [980138](https://mempool.space/block/00000000000000000001be0a141523efb031781457289e173777e9eb7a452385) |
 | [shells v1](archive/20261214T124358Z/shells.pdf) | [TeX](archive/20261214T124358Z/shells.tex) | `bc0608a037818ec21d1057dbed58c22613bde953b12b419a311db0b90d621c29` | [B37 .ots](archive/20261214T124358Z/shells.pdf.ots) | [980137](https://mempool.space/block/000000000000000000006fe8d6f66e911ebee1ac451ebd6b3bc39c8763886276) · [980138](https://mempool.space/block/00000000000000000001be0a141523efb031781457289e173777e9eb7a452385) |
@@ -230,7 +230,7 @@ Submissions used [OpenTimestamps](https://opentimestamps.org/). Only blinded com
 | [B37](archive/20261214T124358Z/) | 2026-12-14 12:43:58 | [3 / 3](archive/20261214T124358Z/report.json) | [List](archive/20261214T124358Z/SHA256SUMS) · [.ots](archive/20261214T124358Z/SHA256SUMS.ots) | [980137](https://mempool.space/block/000000000000000000006fe8d6f66e911ebee1ac451ebd6b3bc39c8763886276) · [980138](https://mempool.space/block/00000000000000000001be0a141523efb031781457289e173777e9eb7a452385) |
 | [B38](archive/20261214T130444Z/) | 2026-12-14 13:04:44 | [3 / 3](archive/20261214T130444Z/report.json) | [List](archive/20261214T130444Z/SHA256SUMS) · [.ots](archive/20261214T130444Z/SHA256SUMS.ots) | [980137](https://mempool.space/block/000000000000000000006fe8d6f66e911ebee1ac451ebd6b3bc39c8763886276) · [980138](https://mempool.space/block/00000000000000000001be0a141523efb031781457289e173777e9eb7a452385) |
 | [B39](archive/20261214T140433Z/) | 2026-12-14 14:04:33 | [3 / 3](archive/20261214T140433Z/report.json) | [List](archive/20261214T140433Z/SHA256SUMS) · [.ots](archive/20261214T140433Z/SHA256SUMS.ots) | [980149](https://mempool.space/block/000000000000000000009485c08ac05a175854c4603521587d3c22de0d4f539b) |
-| [B40](archive/20261214T150753Z/) | 2026-12-14 15:07:53 | [0 / 3](archive/20261214T150753Z/report.json) | [List](archive/20261214T150753Z/SHA256SUMS) · [.ots](archive/20261214T150753Z/SHA256SUMS.ots) | Pending |
+| [B40](archive/20261214T150753Z/) | 2026-12-14 15:07:53 | [3 / 3](archive/20261214T150753Z/report.json) | [List](archive/20261214T150753Z/SHA256SUMS) · [.ots](archive/20261214T150753Z/SHA256SUMS.ots) | [980155](https://mempool.space/block/00000000000000000000150039fdf225fd7d561a43f7c17001c2081e88930d3a) |
 | [B41](archive/20261214T154310Z/) | 2026-12-14 15:43:10 | [0 / 3](archive/20261214T154310Z/report.json) | [List](archive/20261214T154310Z/SHA256SUMS) · [.ots](archive/20261214T154310Z/SHA256SUMS.ots) | Pending |
 | [B42](archive/20261214T161825Z/) | 2026-12-14 16:18:25 | [0 / 3](archive/20261214T161825Z/report.json) | [List](archive/20261214T161825Z/SHA256SUMS) · [.ots](archive/20261214T161825Z/SHA256SUMS.ots) | Pending |
 
@@ -263,6 +263,7 @@ Submissions used [OpenTimestamps](https://opentimestamps.org/). Only blinded com
 | [980137](https://mempool.space/block/000000000000000000006fe8d6f66e911ebee1ac451ebd6b3bc39c8763886276) | 2026-12-14 13:18:02 | `000000000000000000006fe8d6f66e911ebee1ac451ebd6b3bc39c8763886276` |
 | [980138](https://mempool.space/block/00000000000000000001be0a141523efb031781457289e173777e9eb7a452385) | 2026-12-14 13:26:51 | `00000000000000000001be0a141523efb031781457289e173777e9eb7a452385` |
 | [980149](https://mempool.space/block/000000000000000000009485c08ac05a175854c4603521587d3c22de0d4f539b) | 2026-12-14 14:54:56 | `000000000000000000009485c08ac05a175854c4603521587d3c22de0d4f539b` |
+| [980155](https://mempool.space/block/00000000000000000000150039fdf225fd7d561a43f7c17001c2081e88930d3a) | 2026-12-14 15:38:37 | `00000000000000000000150039fdf225fd7d561a43f7c17001c2081e88930d3a` |
 
 For each confirmed receipt the local check recomputed SHA-256, replayed the OpenTimestamps operations, and checked the Merkle root, header hash and proof of work. The height and header were compared with [Blockstream](https://blockstream.info/) and [mempool.space](https://mempool.space/). This check relies on the services for chain membership. No local full node was used.
 
