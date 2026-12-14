@@ -1,6 +1,35 @@
 # Three-dimensional first-passage percolation
 
-The dimension here counts all three coordinates of the cubic lattice. Passage is undirected. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
+The dimension here counts all spatial coordinates in the original undirected passage model. The first note treats continuum metrics. The next two treat the cubic lattice. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
+
+## A strict upper exponent for isotropic continuum passage
+
+[Braids v1](archive/20261214T140433Z/braids.pdf) · [TeX](archive/20261214T140433Z/braids.tex) · [Hashes and receipts](README.md#three-dimensions)
+
+Theorem A proposes that some $\varepsilon>0$ satisfies
+
+$$
+\lVert T(0,ne_1)-\mu n\rVert_{\psi_1}\le C n^{1/3-\varepsilon}
+$$
+
+in dimensions $d\ge3$ for a uniformly positive, bounded scalar length density. The model uses a monotone local rule on a homogeneous Poisson process that commutes with translations and rotations. For example, take one positive speed in a union of equal balls and another outside. The paper also treats monotone functions of white noise smoothed with a nonnegative radial kernel of compact support. The norm controls both the standard deviation and the error in the mean.
+
+The gain is qualitative. The argument gives no value near $0.241$ and no matching lower bound. It uses small rotations to obtain shear invariance in a limiting metric. That step requires additional work for the cubic lattice. The dimension enters again in Figure 3. With two transverse coordinates the two incoming trajectories can exchange their order while remaining disjoint.
+
+### How to check the proof
+
+* Sections 2–4 derive the field estimates at scales where the proposed bound would fail. In Lemma 3.2 check how an ordered coupling leaves exterior path costs fixed. Lemma 3.3 retains a relation between two disjoint paths in the comparison to independent metrics.
+* Proposition 5.1 gives a quantitative estimate for two disjoint paths following each other up to an affine offset. The powers in the estimate allow a net over offsets. Lemma 5.3 uses the result to control nearly optimal paths with arbitrary endpoint prices.
+* Equation (6.7) decomposes a covariance derivative into signed terms. The relative delay is recentered at the difference of the two minima. In (6.8), check which profiles determine the sign, the restricted minima and their cap.
+* Section 8 counts possible locations by arranging a first meeting of two paths in a prescribed interval. Equation (8.8) uses the conditional expectation of a **joint** event to count exceptional scales at sites selected by the paths.
+* Sections 9–11 control the cost of each assigned crossing, then use an actual meeting to get exact profile agreement. A symmetric test chooses the first successful swap. A separate conditional resampling estimates the weight where every swap fails.
+* The power saved in (11.7) must be independent of the small loss at the fine scales in (8.4). Only then can (12.1) give the strict improvement.
+
+The arguments draw on the project papers [Growth v5](archive/20261214T084948Z/growth.pdf), [Shears v2](archive/20261213T021053Z/shears.pdf) and [Planar v6](archive/20261214T084953Z/planar.pdf), the December 13 working notes on isotropic metrics and switching cited in the text, and the published and preprint sources there. The paper gives the arguments it needs from the working notes.
+
+### Status
+
+This is an AI-written research manuscript under review. The authoring agent checked the arguments and rendered pages. [An exact finite check](checks/braids_exchange.py) enumerates 5,832 weighted states of three paired bands. It verifies the first-success involution and the renewal count in that example. The signed sum on success is zero. Removing symmetry produces 128 failures of the involution, and removing the bound protecting earlier decisions changes them in 336 tests. This is a check on the probability calculation only. The analytic arguments have no independent referee report or Lean verification. No priority claim is intended.
 
 ## An upper bound from one transverse width
 
