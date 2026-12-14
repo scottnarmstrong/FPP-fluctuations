@@ -1,8 +1,8 @@
 module
 
 public import FPPFluctuations.Landscape.Main.Rank.Lift.Side
-public import FPPFluctuations.Landscape.Prereq.Brownian.Window.Coordinates
-import FPPFluctuations.Landscape.Prereq.Brownian.Support.WindowTube
+public import KPZDirectedLandscape.Brownian.Window.Coordinates
+import KPZDirectedLandscape.Brownian.Support.WindowTube
 
 /-! A pinned template gives positive mass to first-window paths that clear the
 side barrier and finish above its global upper bound with a margin (ls:473). -/
@@ -14,7 +14,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace FPPFluctuations.Landscape.Rank
 
-open Brownian
+open KPZDirectedLandscape.Brownian
 
 private theorem lift_contactPoint_zero (side : ContactSide) (x : ℝ) :
     contactPoint side x 0 = x := by

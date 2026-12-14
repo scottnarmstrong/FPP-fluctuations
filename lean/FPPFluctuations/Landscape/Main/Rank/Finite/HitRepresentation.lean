@@ -1,9 +1,9 @@
 module
 
 public import FPPFluctuations.Landscape.Main.Rank.Finite.HeightIntegral
-public import FPPFluctuations.Landscape.Prereq.Brownian.Anchor.HeightLaw
-import FPPFluctuations.Landscape.Prereq.Brownian.Anchor.Reanchor
-import FPPFluctuations.Landscape.Prereq.Brownian.Fdd.GridLaw
+public import KPZDirectedLandscape.Brownian.Anchor.HeightLaw
+import KPZDirectedLandscape.Brownian.Anchor.Reanchor
+import KPZDirectedLandscape.Brownian.Fdd.GridLaw
 
 /-! Projection of the weighted hit test onto absolute heights on a finite grid.
 The projection retains both tilt endpoints and permits any Lebesgue anchor. -/
@@ -14,6 +14,8 @@ open Filter MeasureTheory ProbabilityTheory Set
 open scoped BigOperators ENNReal NNReal Topology
 
 namespace FPPFluctuations.Landscape.Rank
+
+open KPZDirectedLandscape
 
 /-- Adding an independent Lebesgue height to Brownian motion gives the anchored height law
 on every finite projection. -/

@@ -2,7 +2,7 @@ module
 
 public import FPPFluctuations.Landscape.Main.Rank.Finite.GridTest
 public import Mathlib.MeasureTheory.Measure.Prod
-import FPPFluctuations.Landscape.Prereq.Brownian.Tilt.Clipped
+import KPZDirectedLandscape.Brownian.Tilt.Clipped
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Group.Measure
 
@@ -14,6 +14,8 @@ open Filter MeasureTheory ProbabilityTheory Set
 open scoped BigOperators ENNReal NNReal Topology
 
 namespace FPPFluctuations.Landscape.Rank
+
+open KPZDirectedLandscape
 
 private theorem lintegral_rank_exp_Iic {c : ℝ} (hc : 0 < c) (a : ℝ) :
     (∫⁻ z in Iic a, ENNReal.ofReal (Real.exp (c * z))) =

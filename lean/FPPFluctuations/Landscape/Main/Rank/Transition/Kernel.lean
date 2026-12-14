@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
-import FPPFluctuations.Landscape.Prereq.Brownian.Grid.Gaussian
+import KPZDirectedLandscape.Brownian.Grid.Gaussian
 
 /-! Normalization of the variance-two Gaussian survivor transition at ls:466. -/
 
@@ -31,7 +31,7 @@ theorem rank_survivorNormalizer_bounds {T : ℝ≥0} (hT : 0 < T)
     have hp_pos (y : ℝ) : 0 < p y := by
       have hTr : 0 < (T : ℝ) := by exact_mod_cast hT
       exact ENNReal.ofReal_pos.mpr (div_pos (Real.exp_pos _) (Real.sqrt_pos.2 (by positivity)))
-    rw [Brownian.gaussianReal_two_mul_eq_withDensity x hT,
+    rw [KPZDirectedLandscape.Brownian.gaussianReal_two_mul_eq_withDensity x hT,
       lintegral_withDensity_eq_lintegral_mul volume hp hw]
     apply bot_lt_iff_ne_bot.mpr
     intro hz

@@ -3,6 +3,18 @@
  "packagesDir": ".lake/packages",
  "packages": [
   {
+   "url": "https://github.com/scottnarmstrong/KPZ-directed-landscape.git",
+   "type": "git",
+   "subDir": "lean",
+   "scope": "",
+   "rev": "a7927c6043f3bc3e85c951bb54ef30b37d53b0f1",
+   "name": "KPZDirectedLandscape",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "a7927c6043f3bc3e85c951bb54ef30b37d53b0f1",
+   "inherited": false,
+   "configFile": "lakefile.lean"
+  },
+  {
    "url": "https://github.com/nitromannitol/FPP-variance.git",
    "type": "git",
    "subDir": null,

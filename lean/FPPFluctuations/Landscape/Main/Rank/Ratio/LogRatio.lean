@@ -4,7 +4,7 @@ public import FPPFluctuations.Landscape.Main.Rank.Lift.Side
 public import FPPFluctuations.Landscape.Main.Rank.Finite.GridTest
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import FPPFluctuations.Landscape.Main.Rank.Ratio.SideOrder
-import FPPFluctuations.Landscape.Prereq.Brownian.Tilt.Window
+import KPZDirectedLandscape.Brownian.Tilt.Window
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.Probability.Distributions.Gaussian.Real
 
@@ -17,7 +17,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace FPPFluctuations.Landscape.Rank
 
-open Brownian
+open KPZDirectedLandscape.Brownian
 
 private noncomputable def terminalMoment {n : ℕ} (a : PositiveParameter)
     (t : Fin (n + 1) → ℝ) (g : Fin n → ℝ) (z c : ℝ) : ℝ≥0∞ :=

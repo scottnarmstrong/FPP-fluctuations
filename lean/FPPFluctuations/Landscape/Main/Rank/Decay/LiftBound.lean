@@ -6,8 +6,8 @@ public import FPPFluctuations.Landscape.Main.Rank.Finite.GridTest
 import FPPFluctuations.Landscape.Main.Rank.Derivative.SideContinuity
 import FPPFluctuations.Landscape.Main.Rank.Ratio.LogRatio
 import FPPFluctuations.Landscape.Main.Rank.Ratio.SideOrder
-import FPPFluctuations.Landscape.Prereq.Brownian.Fdd.Symmetry
-import FPPFluctuations.Landscape.Prereq.Brownian.Hit.Eventual
+import KPZDirectedLandscape.Brownian.Fdd.Symmetry
+import KPZDirectedLandscape.Brownian.Hit.Eventual
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
@@ -21,7 +21,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace FPPFluctuations.Landscape.Rank
 
-open Brownian
+open KPZDirectedLandscape.Brownian
 
 private theorem decay_floor_pos (alpha : PositiveParameter) :
     0 < 1 - Real.exp (-(2 * alpha.1)) := by

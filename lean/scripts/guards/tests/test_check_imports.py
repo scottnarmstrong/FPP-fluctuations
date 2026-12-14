@@ -16,9 +16,11 @@ PKGS = {
     "mathlib": ("lakefile.lean", "lean_lib «Mathlib» where\n  globs := #[.andSubmodules `Mathlib]\n"),
     "FPPVariance": ("lakefile.lean", "lean_lib CurvatureVariance where\n  globs := #[.andSubmodules `CurvatureVariance]\n\nlean_lib IsotropicVariance where\n  globs := #[.andSubmodules `IsotropicVariance]\n\nlean_lib Audit where\n  globs := #[.submodules `Audit]\n"),
     "AhlbergHoffman": ("lakefile.lean", "lean_lib AhlbergHoffman where\n  globs := #[.andSubmodules `AhlbergHoffman]\n\nlean_lib AhlbergHoffmanTools where\n  globs := #[.submodules `AhlbergHoffmanTools]\n\nlean_lib AhlbergHoffmanAudit where\n  globs := #[.submodules `AhlbergHoffmanAudit]\n"),
+    "KPZDirectedLandscape": ("lakefile.lean", "lean_lib KPZDirectedLandscape\n"),
     "batteries": ("lakefile.toml", 'name = "batteries"\n\n[[lean_lib]]\nname = "Batteries"\n'),
     "aesop": ("lakefile.toml", 'name = "aesop"\n\n[[lean_lib]]\nname = "Aesop"\n'),
 }
+PACKAGE_SUBDIRS = {"KPZDirectedLandscape": "lean"}
 
 
 class Imports(unittest.TestCase):
@@ -29,9 +31,10 @@ class Imports(unittest.TestCase):
         (root / "lakefile.lean").write_text(LAKEFILE)
         (root / "frozen-anchors.json").write_text(json.dumps(manifest))
         (root / "lake-manifest.json").write_text(json.dumps(
-            {"packagesDir": ".lake/packages", "packages": [{"name": n} for n in PKGS]}))
+            {"packagesDir": ".lake/packages",
+             "packages": [{"name": name, "subDir": PACKAGE_SUBDIRS.get(name)} for name in PKGS]}))
         for name, (fname, text) in pkgs.items():
-            d = root / ".lake/packages" / name
+            d = root / ".lake/packages" / name / PACKAGE_SUBDIRS.get(name, "")
             d.mkdir(parents=True)
             (d / fname).write_text(text)
         for rel, text in files.items():
@@ -125,6 +128,17 @@ class Imports(unittest.TestCase):
         for bad in ("AhlbergHoffman", "AhlbergHoffmanTools.X", "AhlbergHoffmanAudit.X"):
             root = self.make({"Proj/A.lean": f"module\nimport {bad}\n"})
             self.assertEqual(self.errs(root), [f"Proj/A.lean:2:disallowed-import:{bad}"], bad)
+
+    def test_kpz_directed_landscape_modules_allowed_umbrella_refused(self):
+        root = self.make({"Proj/A.lean": "module\npublic import KPZDirectedLandscape.Defs.Field\n"})
+        self.assertEqual(self.errs(root), [])
+        root = self.make({"Proj/A.lean": "module\nimport KPZDirectedLandscape\n"})
+        self.assertEqual(self.errs(root), ["Proj/A.lean:2:disallowed-import:KPZDirectedLandscape"])
+
+    def test_unreviewed_external_library_refused(self):
+        pkgs = {**PKGS, "mathlib": ("lakefile.lean", PKGS["mathlib"][1] + "\nlean_lib Unreviewed\n")}
+        root = self.make({"Proj/A.lean": "module\nimport Unreviewed.Foo\n"}, pkgs=pkgs)
+        self.assertEqual(self.errs(root), ["Proj/A.lean:2:disallowed-import:Unreviewed.Foo"])
 
     def test_unknown_root_forbidden_all_forms(self):
         for form in ("import Rogue.X", "public import Rogue.X", "meta import Rogue.X", "import all Rogue.X"):

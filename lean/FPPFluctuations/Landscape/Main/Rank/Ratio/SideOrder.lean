@@ -6,7 +6,7 @@ import FPPFluctuations.Landscape.Main.Rank.Derivative.SideContinuity
 public import FPPFluctuations.Landscape.Main.Rank.Association.Association
 import FPPFluctuations.Landscape.Main.Rank.Association.PathKernels
 import FPPFluctuations.Landscape.Main.Rank.Association.PathDensity
-import FPPFluctuations.Landscape.Prereq.Brownian.Fdd.Symmetry
+import KPZDirectedLandscape.Brownian.Fdd.Symmetry
 import Mathlib.Data.Finset.Sort
 
 /-! Ordered observations of finite-grid survival, with one unconstrained terminal time. -/
@@ -18,7 +18,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace FPPFluctuations.Landscape.Rank
 
-open Brownian
+open KPZDirectedLandscape.Brownian
 
 /-- The Brownian paths whose heights at the constrained observation times clear the barriers. -/
 @[expose] def rankSideSurvivalEvent {n : ℕ} (t : Fin (n + 1) → ℝ)

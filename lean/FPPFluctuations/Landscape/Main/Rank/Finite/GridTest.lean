@@ -1,7 +1,7 @@
 module
 
-public import FPPFluctuations.Landscape.Prereq.Brownian.Glue.Law
-import FPPFluctuations.Landscape.Prereq.Brownian.Fdd.Increment
+public import KPZDirectedLandscape.Brownian.Glue.Law
+import KPZDirectedLandscape.Brownian.Fdd.Increment
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 
 /-! The finite-grid transform and its finiteness for positive parameters. -/
@@ -12,6 +12,8 @@ open Filter MeasureTheory ProbabilityTheory Set
 open scoped BigOperators ENNReal NNReal Topology
 
 namespace FPPFluctuations.Landscape.Rank
+
+open KPZDirectedLandscape
 
 abbrev PositiveParameter := Set.Ioi (0 : ℝ)
 

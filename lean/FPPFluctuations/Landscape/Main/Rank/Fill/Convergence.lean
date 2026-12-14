@@ -4,8 +4,8 @@ public import FPPFluctuations.Landscape.Main.Rank.Lift.Side
 public import FPPFluctuations.Landscape.Main.Rank.Finite.GridTest
 import FPPFluctuations.Landscape.Main.Rank.Fill.GridCrossing
 import FPPFluctuations.Landscape.Main.Rank.Lift.PositiveSurvival
-import FPPFluctuations.Landscape.Prereq.Brownian.Contact.Atomless
-import FPPFluctuations.Landscape.Prereq.Brownian.Tail.Sublinear
+import KPZDirectedLandscape.Brownian.Contact.Atomless
+import KPZDirectedLandscape.Brownian.Tail.Sublinear
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-! Moving-grid side survival converges at positive lifts (ls:475).
@@ -13,7 +13,7 @@ Compact-window atomlessness excludes a contact without a strict crossing. -/
 
 public section
 
-open Filter MeasureTheory ProbabilityTheory Set FPPFluctuations.Landscape.Brownian
+open Filter MeasureTheory ProbabilityTheory Set KPZDirectedLandscape.Brownian
 open scoped BigOperators ENNReal NNReal Topology
 
 namespace FPPFluctuations.Landscape.Rank
