@@ -1,6 +1,6 @@
 # Three-dimensional first-passage percolation
 
-The dimension here counts all spatial coordinates in the original undirected passage model. The first two notes treat continuum metrics. The next two treat the cubic lattice. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
+The dimension here counts all spatial coordinates in the original undirected passage model. The first two notes treat continuum metrics. The next three treat the cubic lattice. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
 ## A lower bound faster than every power of the logarithm
 
@@ -54,6 +54,31 @@ The arguments draw on the project papers [Growth v5](archive/20261214T084948Z/gr
 ### Status
 
 This is an AI-written research manuscript under review. The authoring agent checked the arguments and rendered pages. [An exact finite check](checks/braids_exchange.py) enumerates 5,832 weighted states of three paired bands. It verifies the first-success involution and the renewal count in that example. The signed sum on success is zero. Removing symmetry produces 128 failures of the involution, and removing the bound protecting earlier decisions changes them in 336 tests. This is a check on the probability calculation only. The analytic arguments have no independent referee report or Lean verification. No priority claim is intended.
+
+## A lower bound in a shrinking cone on the cubic lattice
+
+[Planes v1](archive/20261214T154310Z/planes.pdf) · [TeX](archive/20261214T154310Z/planes.tex) · [Hashes and receipts](README.md#three-dimensions)
+
+For useful i.i.d. nonnegative edge weights on $\mathbb Z^3$, with a finite second moment for the minimum of six weights, Theorem A proposes that for all large $N$,
+
+$$
+\max_{N/10\le |v|\le N}\operatorname{Var} T(0,v)
+\ge \exp\left(c\,\frac{(\log N)^{1/3}}{(\log\log N)^{2/3}}\right).
+$$
+
+Theorem B localizes the maximum near any direction with the quadratic support in (1.2). There is at least one such direction. The theorem also gives a one-sided moment bound when the minimum of six weights is integrable. With an exponential moment for the edge law, Theorem C of Widths reduces the tube radius to $N^{2/3+o(1)}$ and bounds the square root of the variance by $N^{1/3+o(1)}$ throughout the specified set. The endpoint for the lower bound may vary. A positive lower power of $N$ and the corresponding conclusion on a prescribed ray remain open.
+
+### How to check the proof
+
+* Section 2 caps weights and uses paths on cube boundaries. For the expected cost on the exceptional event, check independence after excluding the edges of a local detour.
+* Section 3 chooses a direction from finite-distance means and estimates the fraction of crossings with substantial backtracking.
+* Section 4 uses two orders of observing the medium. In the splice the connecting edges are fresh, which matters for laws with infinite mean.
+* In Sections 5 and 6 check that the suffix bound survives extending a path and erasing loops. Distinguish the conditional law used to compute a prediction from the actual law of the weights at a selected crossing.
+* In Section 7 only the interior of a strip is refreshed. Section 8 uses the information bound separately at each offset on the list of scales.
+
+### Status
+
+This is an AI-written research manuscript under review. The authoring agent checked the proof and rendered pages. [A finite path test](checks/planes_prefix.py) checks 8,647 admissible joins on a small undirected grid, including 2,028 loop erasures. Removing the length inequality for the joining segment yields 112 failures. The test only checks the path restriction in the example. There is no independent review or Lean verification of the full argument.
 
 ## An upper bound from one transverse width
 
