@@ -7,10 +7,10 @@
    "type": "git",
    "subDir": "lean",
    "scope": "",
-   "rev": "f87770addf55f080c8965ace64c9867c304f1a1c",
-   "name": "KPZDirectedLandscape_f87770addf55f080c8965ace64c9867c304f1a1c",
+   "rev": "9facc8a2301391f391fdee6c0897e3b1c270164c",
+   "name": "KPZDirectedLandscape_9facc8a2301391f391fdee6c0897e3b1c270164c",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "f87770addf55f080c8965ace64c9867c304f1a1c",
+   "inputRev": "9facc8a2301391f391fdee6c0897e3b1c270164c",
    "inherited": false,
    "configFile": "lakefile.lean"
   },
