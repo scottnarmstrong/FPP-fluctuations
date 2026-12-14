@@ -1,10 +1,9 @@
-# First-passage percolation research
+# Planar first-passage percolation research
 
-**53 drafts and 20 earlier versions.** Last receipt check 2026-12-14 at 17:08:42 UTC. Individual Bitcoin proofs have been checked for 71 of 73 PDFs.
+**47 drafts and 20 earlier versions.** Last receipt check 2026-12-14 at 10:09:59 UTC. Individual Bitcoin proofs have been checked for 67 of 67 PDFs.
 
 These are proposed proofs and working notes. Paper hashes establish version identity. A timestamp gives evidence of prior existence. Mathematical review and Lean verification are separate questions.
 
-- For the cubic lattice see [widths.pdf](archive/20261214T130444Z/widths.pdf) for an upper bound and [planes.pdf](archive/20261214T154310Z/planes.pdf) for a lower bound. The shorter [shells.pdf](archive/20261214T124358Z/shells.pdf) gives a weaker bound by a different argument. For isotropic continuum models see [forecasts.pdf](archive/20261214T150753Z/forecasts.pdf) for a lower bound and [braids.pdf](archive/20261214T140433Z/braids.pdf) for a strict improvement on the one-third upper exponent. The follow-up [observations.pdf](archive/20261214T161825Z/layers.pdf) strengthens both lower bounds using the same inputs. These proposed proofs are independent of the planar fluctuation results. The [3D research notes](THREE.md) give the scope of the statements and checks.
 - The [literature and attribution notes](SOURCES.md) describe the revisions in **Planar v6, Growth v5 and Landscape v4**. All three retain the statements, proofs and numbering of the preceding editions.
 - For the planar scalar upper bound begin with [growth.pdf](archive/20261214T084948Z/growth.pdf) or its [growth.tex](archive/20261214T084948Z/growth.tex) source. The [source map](GROWTH.md) compares all 21 numbered results with the earlier text. The [formalization input](../paper/growth.tex) is pinned separately in [paper/SHA256SUMS](../paper/SHA256SUMS). Its copy in this archive is [growth v2](archive/20261213T021053Z/growth.tex).
 - For the square lattice begin with [planar.pdf](archive/20261214T084953Z/planar.pdf) or its [planar.tex](archive/20261214T084953Z/planar.tex) source. This paper presents the proposed proof of one-third fluctuations and positive curvature under the useful-law and exponential moment hypotheses. The [source map for Sections 24–31](PLANAR.md) lists all 47 revisions requested for proof checking. A [note on proof simplifications](SIMPLIFICATIONS.md) gives shorter arguments for Planar v2 and v3. The [separate lattice pins](../paper/lattice/SHA256SUMS) identify the inputs to the formalization.
@@ -15,24 +14,6 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 - **[Corrections to archived versions](GUIDE.md#corrections-to-the-archived-lattice-drafts)** include four repeated lines in Planar v2, the factor in (23.14) of Planar v1, the corresponding displays in Extended v1 and Response v1, and the parameter choices in Proposition 13.5 of Planar v1.
 - See the [self-review of Exchange and its inputs](AUDIT.md) and the [reading guide](GUIDE.md) for hypotheses, dependencies, and cautions. The [machine-readable index](index.json) contains both TeX and PDF digests, receipt batches and Bitcoin headers.
 - See [Bitcoin timestamps](#bitcoin-timestamps) and [verification](#verification) below. Each row links to one archived PDF, its matching TeX file, and its individual receipt. Batch IDs give the UTC submission times in the timestamp table.
-
-## Three dimensions
-
-- [observations](archive/20261214T161825Z/layers.pdf) — Partial observations and passage times in three dimensions. A common improvement of the lower bounds in Forecasts and Planes, using nested observations at two parameters.
-- [planes](archive/20261214T154310Z/planes.pdf) — Crossings and fluctuations on the cubic lattice. Faster growth than every power of the logarithm for the maximum variance in a fixed-ratio annulus, even with a shrinking range of directions.
-- [forecasts](archive/20261214T150753Z/forecasts.pdf) — A lower bound for fluctuations in three-dimensional first-passage percolation. Faster growth than every power of the logarithm in two isotropic continuum models. A positive power remains open.
-- [braids](archive/20261214T140433Z/braids.pdf) — Fluctuations below the one-third power in isotropic first-passage percolation. A strict upper exponent for certain continuum metrics in dimensions three and higher. This argument uses rotations of the medium.
-- [widths](archive/20261214T130444Z/widths.pdf) — An upper bound from one transverse width. A useful law with an exponential moment admits a direction with variance at most $n^{2/3+o(1)}$. There is also a geometric constraint on every section of the time constant.
-- [shells](archive/20261214T124358Z/shells.pdf) — Two explorations give a lower bound of order $(\log N)^{2/3}$ for the maximum of the variance over the lattice ball of radius $N$. The maximizing endpoint can depend on $N$. The proof assumes a useful law and a finite second moment for the minimum of six weights.
-
-| Draft | Source | SHA-256 of PDF | Receipt | Bitcoin block heights |
-|---|---|---|---|---|
-| [observations v1](archive/20261214T161825Z/layers.pdf) | [TeX](archive/20261214T161825Z/layers.tex) | `9124b4ce4ddd4898de47cfc35e15acb3453e02efd0c9f019b437e6fb85132513` | [B42 .ots](archive/20261214T161825Z/layers.pdf.ots) | Pending |
-| [planes v1](archive/20261214T154310Z/planes.pdf) | [TeX](archive/20261214T154310Z/planes.tex) | `e1f87bf0522c2e6db70e210530d3f252a7bad679a59db6a44185254698a8ffb4` | [B41 .ots](archive/20261214T154310Z/planes.pdf.ots) | Pending |
-| [forecasts v1](archive/20261214T150753Z/forecasts.pdf) | [TeX](archive/20261214T150753Z/forecasts.tex) | `97d9d30d61192c01cdcd1aa43a26a290009941bb00e9ad31bf1e93a21d05e1d6` | [B40 .ots](archive/20261214T150753Z/forecasts.pdf.ots) | [980155](https://mempool.space/block/00000000000000000000150039fdf225fd7d561a43f7c17001c2081e88930d3a) |
-| [braids v1](archive/20261214T140433Z/braids.pdf) | [TeX](archive/20261214T140433Z/braids.tex) | `79f26f11a372e53ec7d7fb51bb3a576c0b5a8153212604ca828c5ce35a26a42a` | [B39 .ots](archive/20261214T140433Z/braids.pdf.ots) | [980149](https://mempool.space/block/000000000000000000009485c08ac05a175854c4603521587d3c22de0d4f539b) |
-| [widths v1](archive/20261214T130444Z/widths.pdf) | [TeX](archive/20261214T130444Z/widths.tex) | `4dec334df7434ebd4e504bcdc6d54c9209d3c43a1fec864dda4cf4a06021117f` | [B38 .ots](archive/20261214T130444Z/widths.pdf.ots) | [980137](https://mempool.space/block/000000000000000000006fe8d6f66e911ebee1ac451ebd6b3bc39c8763886276) · [980138](https://mempool.space/block/00000000000000000001be0a141523efb031781457289e173777e9eb7a452385) |
-| [shells v1](archive/20261214T124358Z/shells.pdf) | [TeX](archive/20261214T124358Z/shells.tex) | `bc0608a037818ec21d1057dbed58c22613bde953b12b419a311db0b90d621c29` | [B37 .ots](archive/20261214T124358Z/shells.pdf.ots) | [980137](https://mempool.space/block/000000000000000000006fe8d6f66e911ebee1ac451ebd6b3bc39c8763886276) · [980138](https://mempool.space/block/00000000000000000001be0a141523efb031781457289e173777e9eb7a452385) |
 
 ## Planar isotropic scalar metric
 
@@ -227,12 +208,6 @@ Submissions used [OpenTimestamps](https://opentimestamps.org/). Only blinded com
 | [B34](archive/20261214T084948Z/) | 2026-12-14 08:49:48 | [3 / 3](archive/20261214T084948Z/report.json) | [List](archive/20261214T084948Z/SHA256SUMS) · [.ots](archive/20261214T084948Z/SHA256SUMS.ots) | [980110](https://mempool.space/block/00000000000000000000f0fa75254333efdfe053d40b13e6ebfd148c1b942180) |
 | [B35](archive/20261214T084953Z/) | 2026-12-14 08:49:53 | [3 / 3](archive/20261214T084953Z/report.json) | [List](archive/20261214T084953Z/SHA256SUMS) · [.ots](archive/20261214T084953Z/SHA256SUMS.ots) | [980110](https://mempool.space/block/00000000000000000000f0fa75254333efdfe053d40b13e6ebfd148c1b942180) |
 | [B36](archive/20261214T084954Z/) | 2026-12-14 08:49:54 | [3 / 3](archive/20261214T084954Z/report.json) | [List](archive/20261214T084954Z/SHA256SUMS) · [.ots](archive/20261214T084954Z/SHA256SUMS.ots) | [980110](https://mempool.space/block/00000000000000000000f0fa75254333efdfe053d40b13e6ebfd148c1b942180) |
-| [B37](archive/20261214T124358Z/) | 2026-12-14 12:43:58 | [3 / 3](archive/20261214T124358Z/report.json) | [List](archive/20261214T124358Z/SHA256SUMS) · [.ots](archive/20261214T124358Z/SHA256SUMS.ots) | [980137](https://mempool.space/block/000000000000000000006fe8d6f66e911ebee1ac451ebd6b3bc39c8763886276) · [980138](https://mempool.space/block/00000000000000000001be0a141523efb031781457289e173777e9eb7a452385) |
-| [B38](archive/20261214T130444Z/) | 2026-12-14 13:04:44 | [3 / 3](archive/20261214T130444Z/report.json) | [List](archive/20261214T130444Z/SHA256SUMS) · [.ots](archive/20261214T130444Z/SHA256SUMS.ots) | [980137](https://mempool.space/block/000000000000000000006fe8d6f66e911ebee1ac451ebd6b3bc39c8763886276) · [980138](https://mempool.space/block/00000000000000000001be0a141523efb031781457289e173777e9eb7a452385) |
-| [B39](archive/20261214T140433Z/) | 2026-12-14 14:04:33 | [3 / 3](archive/20261214T140433Z/report.json) | [List](archive/20261214T140433Z/SHA256SUMS) · [.ots](archive/20261214T140433Z/SHA256SUMS.ots) | [980149](https://mempool.space/block/000000000000000000009485c08ac05a175854c4603521587d3c22de0d4f539b) |
-| [B40](archive/20261214T150753Z/) | 2026-12-14 15:07:53 | [3 / 3](archive/20261214T150753Z/report.json) | [List](archive/20261214T150753Z/SHA256SUMS) · [.ots](archive/20261214T150753Z/SHA256SUMS.ots) | [980155](https://mempool.space/block/00000000000000000000150039fdf225fd7d561a43f7c17001c2081e88930d3a) |
-| [B41](archive/20261214T154310Z/) | 2026-12-14 15:43:10 | [0 / 3](archive/20261214T154310Z/report.json) | [List](archive/20261214T154310Z/SHA256SUMS) · [.ots](archive/20261214T154310Z/SHA256SUMS.ots) | Pending |
-| [B42](archive/20261214T161825Z/) | 2026-12-14 16:18:25 | [0 / 3](archive/20261214T161825Z/report.json) | [List](archive/20261214T161825Z/SHA256SUMS) · [.ots](archive/20261214T161825Z/SHA256SUMS.ots) | Pending |
 
 | Height | Block header time in UTC | Bitcoin block hash |
 |---|---|---|
@@ -260,10 +235,6 @@ Submissions used [OpenTimestamps](https://opentimestamps.org/). Only blinded com
 | [980035](https://mempool.space/block/00000000000000000001bb3c282d29aa7cce91db8200df76287514154516d24c) | 2026-12-13 21:24:07 | `00000000000000000001bb3c282d29aa7cce91db8200df76287514154516d24c` |
 | [980039](https://mempool.space/block/000000000000000000018027c3bbdca1ace2430c5cdb2f7d893c5648a399c139) | 2026-12-13 21:54:36 | `000000000000000000018027c3bbdca1ace2430c5cdb2f7d893c5648a399c139` |
 | [980110](https://mempool.space/block/00000000000000000000f0fa75254333efdfe053d40b13e6ebfd148c1b942180) | 2026-12-14 09:07:40 | `00000000000000000000f0fa75254333efdfe053d40b13e6ebfd148c1b942180` |
-| [980137](https://mempool.space/block/000000000000000000006fe8d6f66e911ebee1ac451ebd6b3bc39c8763886276) | 2026-12-14 13:18:02 | `000000000000000000006fe8d6f66e911ebee1ac451ebd6b3bc39c8763886276` |
-| [980138](https://mempool.space/block/00000000000000000001be0a141523efb031781457289e173777e9eb7a452385) | 2026-12-14 13:26:51 | `00000000000000000001be0a141523efb031781457289e173777e9eb7a452385` |
-| [980149](https://mempool.space/block/000000000000000000009485c08ac05a175854c4603521587d3c22de0d4f539b) | 2026-12-14 14:54:56 | `000000000000000000009485c08ac05a175854c4603521587d3c22de0d4f539b` |
-| [980155](https://mempool.space/block/00000000000000000000150039fdf225fd7d561a43f7c17001c2081e88930d3a) | 2026-12-14 15:38:37 | `00000000000000000000150039fdf225fd7d561a43f7c17001c2081e88930d3a` |
 
 For each confirmed receipt the local check recomputed SHA-256, replayed the OpenTimestamps operations, and checked the Merkle root, header hash and proof of work. The height and header were compared with [Blockstream](https://blockstream.info/) and [mempool.space](https://mempool.space/). This check relies on the services for chain membership. No local full node was used.
 
@@ -283,60 +254,6 @@ ots verify archive/20261213T021053Z/growth.pdf.ots
 ```
 
 Keep the original bytes for verification. A fresh LaTeX build can have a different hash due to embedded metadata. A paper revision receives its own archive entry. The root index and receipt files can be updated as calendar proofs mature.
-
-### Rebuilding Observations v1
-
-The original filename in this batch is shared with an earlier, unrelated note. In a clean directory, copy in [layers.tex](archive/20261214T161825Z/layers.tex). Two builds agreed using latexmk 4.76 and pdfTeX 1.40.22 (TeX Live 2022/dev/Debian).
-
-```sh
-TZ=UTC SOURCE_DATE_EPOCH=1797265091 latexmk -pdf layers.tex
-sha256sum layers.pdf
-```
-
-### Rebuilding Planes v1
-
-In a clean directory, copy in [planes.tex](archive/20261214T154310Z/planes.tex). Two builds agreed using latexmk 4.76 and pdfTeX 1.40.22 (TeX Live 2022/dev/Debian).
-
-```sh
-TZ=UTC SOURCE_DATE_EPOCH=1797262974 latexmk -pdf planes.tex
-sha256sum planes.pdf
-```
-
-### Rebuilding Forecasts v1
-
-In a clean directory, copy in [forecasts.tex](archive/20261214T150753Z/forecasts.tex). Two builds agreed using latexmk 4.76 and pdfTeX 1.40.22 (TeX Live 2022/dev/Debian).
-
-```sh
-TZ=UTC SOURCE_DATE_EPOCH=1797260859 latexmk -pdf forecasts.tex
-sha256sum forecasts.pdf
-```
-
-### Rebuilding Braids v1
-
-In a clean directory, copy in [braids.tex](archive/20261214T140433Z/braids.tex). Two builds agreed using latexmk 4.76 and pdfTeX 1.40.22 (TeX Live 2022/dev/Debian).
-
-```sh
-TZ=UTC SOURCE_DATE_EPOCH=1797257048 latexmk -pdf braids.tex
-sha256sum braids.pdf
-```
-
-### Rebuilding Widths v1
-
-In a clean directory, copy in [widths.tex](archive/20261214T130444Z/widths.tex). Two builds agreed using latexmk 4.76 and pdfTeX 1.40.22 (TeX Live 2022/dev/Debian).
-
-```sh
-TZ=UTC SOURCE_DATE_EPOCH=1797253289 latexmk -pdf widths.tex
-sha256sum widths.pdf
-```
-
-### Rebuilding Shells v1
-
-In a clean directory, copy in [shells.tex](archive/20261214T124358Z/shells.tex). The following commands reproduce the PDF creation time used in two matching builds with latexmk 4.76 and pdfTeX 1.40.22 (TeX Live 2022/dev/Debian).
-
-```sh
-TZ=UTC SOURCE_DATE_EPOCH=1797251966 latexmk -pdf shells.tex
-sha256sum shells.pdf
-```
 
 ### Rebuilding Growth v5, Planar v6 and Landscape v4
 
