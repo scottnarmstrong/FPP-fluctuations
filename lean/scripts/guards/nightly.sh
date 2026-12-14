@@ -4,8 +4,10 @@ set -euo pipefail
 usage() {
     cat <<'EOF'
 Usage: nightly.sh [--root LEAN_PACKAGE] [--ref REF] [--deps PACKAGES_DIR]
+                  [--warnings-check ABSOLUTE_PYTHON_SCRIPT LIBRARY]
 Builds the default target, runs the static layers, builds each Comparator Solution and checks its
 axioms in a separate process, then sweeps and replays the default target's modules.
+If requested, replays warnings in the fresh clone immediately after the clean build.
 Uses GUARD_RUN_DIR (or TMPDIR) for its scratch clone. When dependencies are
 present, requires bubblewrap to make the existing dependency tree read-only.
 EOF
@@ -14,6 +16,8 @@ fail() { echo "NIGHTLY_FAILED: $1"; exit 1; }
 root=$PWD
 ref=HEAD
 deps=
+warnings_check=
+warnings_library=
 while (( $# )); do
     case $1 in
         --help|-h) usage; exit 0 ;;
@@ -21,6 +25,12 @@ while (( $# )); do
             (( $# >= 2 )) || fail arguments
             case $1 in --root) root=$2;; --ref) ref=$2;; --deps) deps=$2;; esac
             shift 2 ;;
+        --warnings-check)
+            (( $# >= 3 )) || fail arguments
+            [[ $2 == /* && -f $2 && -n $3 ]] || fail arguments
+            warnings_check=$2
+            warnings_library=$3
+            shift 3 ;;
         *) usage >&2; fail arguments ;;
     esac
 done
@@ -103,6 +113,9 @@ PYTHON
 timer=()
 [[ -z ${NIGHTLY_TIME:-} ]] || timer=(/usr/bin/time -v -o "$NIGHTLY_TIME")
 "${timer[@]}" "${runner[@]}" nice -n 5 lake build || fail build
+if [[ -n $warnings_check ]]; then
+    "${runner[@]}" nice -n 5 python3 -E -s -B "$warnings_check" "$warnings_library" || fail warnings
+fi
 mv "$work/lakefile.original" lakefile.lean || fail build
 "${runner[@]}" bash scripts/guards/static_checks.sh "$package" || fail static
 # The sweep and replay exclude the six fixed Comparator modules. Build and check each Solution

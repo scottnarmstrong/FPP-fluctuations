@@ -218,6 +218,15 @@ class Tree(unittest.TestCase):
             self.assertEqual(code, 1, extra)
             self.assertTrue(all(x.startswith("lakefile.lean:") for x in v), v)
 
+    def test_lakefile_rejects_untraced_weak_lean_args(self):
+        for field in ("weakLeanArgs", "«weakLeanArgs»"):
+            with self.subTest(field=field):
+                text = LAKEFILE + f'\nlean_lib Proj where\n  {field} := #["-Dlinter.deprecated=false"]\n'
+                self.assertIn(
+                    f"lakefile.lean:{len(text.splitlines())}:lakefile-forbidden-option:weakLeanArgs",
+                    L.lakefile_violations(text),
+                )
+
     def test_lakefile_lib_outside_project_fails(self):
         extras = {
             "indented": "\n /- extra library -/ lean_lib MutEvil\n",

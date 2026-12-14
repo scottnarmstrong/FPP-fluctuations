@@ -294,9 +294,11 @@ def parse_lean_libs(lakefile_text: str) -> dict[str, dict[str, Any]]:
     return libs
 
 
+# Lake passes weakLeanArgs to Lean without tracing it in the module's depHash.
 _LAKE_FORBIDDEN_STRINGS = re.compile(
     r"maxHeartbeats|synthInstance|maxRecDepth|(?<![\w'])debug\.|skipKernelTC|moreLeanArgs|"
-    r"weakLeanArgs|moreServerOptions|(?<![\w'])plugins(?![\w'])|(?<![\w'])dynlibs(?![\w'])")
+    r"weakLeanArgs|"
+    r"moreServerOptions|(?<![\w'])plugins(?![\w'])|(?<![\w'])dynlibs(?![\w'])")
 _LAKE_FORBIDDEN_COMMANDS = re.compile(
     r"(?<![\w'.])(lean_exe|target|extern_lib|input_file|input_dir|script|post_update|meta|"
     r"\w+_facet)(?![\w'])")
