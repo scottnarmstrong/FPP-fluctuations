@@ -1,10 +1,10 @@
 # First-passage percolation research
 
-**48 drafts and 20 earlier versions.** Last receipt check 2026-12-14 at 12:44:00 UTC. Individual Bitcoin proofs have been checked for 67 of 68 PDFs.
+**49 drafts and 20 earlier versions.** Last receipt check 2026-12-14 at 13:04:46 UTC. Individual Bitcoin proofs have been checked for 67 of 69 PDFs.
 
 These are proposed proofs and working notes. Paper hashes establish version identity. A timestamp gives evidence of prior existence. Mathematical review and Lean verification are separate questions.
 
-- For three dimensions see [shells.pdf](archive/20261214T124358Z/shells.pdf) and its [shells.tex](archive/20261214T124358Z/shells.tex) source. This work is independent of the planar fluctuation results. The [3D research notes](THREE.md) give the scope of the statements and checks.
+- For three dimensions see [widths.pdf](archive/20261214T130444Z/widths.pdf) for the upper bound and [shells.pdf](archive/20261214T124358Z/shells.pdf) for the lower bound. Neither proof assumes the planar fluctuation results. The [3D research notes](THREE.md) give the scope of the statements and checks.
 - The [literature and attribution notes](SOURCES.md) describe the revisions in **Planar v6, Growth v5 and Landscape v4**. All three retain the statements, proofs and numbering of the preceding editions.
 - For the planar scalar upper bound begin with [growth.pdf](archive/20261214T084948Z/growth.pdf) or its [growth.tex](archive/20261214T084948Z/growth.tex) source. The [source map](GROWTH.md) compares all 21 numbered results with the earlier text. The [formalization input](../paper/growth.tex) is pinned separately in [paper/SHA256SUMS](../paper/SHA256SUMS). Its copy in this archive is [growth v2](archive/20261213T021053Z/growth.tex).
 - For the square lattice begin with [planar.pdf](archive/20261214T084953Z/planar.pdf) or its [planar.tex](archive/20261214T084953Z/planar.tex) source. This paper presents the proposed proof of one-third fluctuations and positive curvature under the useful-law and exponential moment hypotheses. The [source map for Sections 24–31](PLANAR.md) lists all 47 revisions requested for proof checking. A [note on proof simplifications](SIMPLIFICATIONS.md) gives shorter arguments for Planar v2 and v3. The [separate lattice pins](../paper/lattice/SHA256SUMS) identify the inputs to the formalization.
@@ -18,10 +18,12 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 
 ## Three dimensions
 
+- [widths](archive/20261214T130444Z/widths.pdf) — An upper bound from one transverse width. A useful law with an exponential moment admits a direction with variance at most $n^{2/3+o(1)}$. There is also a geometric constraint on every section of the time constant.
 - [shells](archive/20261214T124358Z/shells.pdf) — Two explorations give a lower bound of order $(\log N)^{2/3}$ for the maximum of the variance over the lattice ball of radius $N$. The maximizing endpoint can depend on $N$. The proof assumes a useful law and a finite second moment for the minimum of six weights.
 
 | Draft | Source | SHA-256 of PDF | Receipt | Bitcoin block heights |
 |---|---|---|---|---|
+| [widths v1](archive/20261214T130444Z/widths.pdf) | [TeX](archive/20261214T130444Z/widths.tex) | `4dec334df7434ebd4e504bcdc6d54c9209d3c43a1fec864dda4cf4a06021117f` | [B38 .ots](archive/20261214T130444Z/widths.pdf.ots) | Pending |
 | [shells v1](archive/20261214T124358Z/shells.pdf) | [TeX](archive/20261214T124358Z/shells.tex) | `bc0608a037818ec21d1057dbed58c22613bde953b12b419a311db0b90d621c29` | [B37 .ots](archive/20261214T124358Z/shells.pdf.ots) | Pending |
 
 ## Planar isotropic scalar metric
@@ -218,6 +220,7 @@ Submissions used [OpenTimestamps](https://opentimestamps.org/). Only blinded com
 | [B35](archive/20261214T084953Z/) | 2026-12-14 08:49:53 | [3 / 3](archive/20261214T084953Z/report.json) | [List](archive/20261214T084953Z/SHA256SUMS) · [.ots](archive/20261214T084953Z/SHA256SUMS.ots) | [980110](https://mempool.space/block/00000000000000000000f0fa75254333efdfe053d40b13e6ebfd148c1b942180) |
 | [B36](archive/20261214T084954Z/) | 2026-12-14 08:49:54 | [3 / 3](archive/20261214T084954Z/report.json) | [List](archive/20261214T084954Z/SHA256SUMS) · [.ots](archive/20261214T084954Z/SHA256SUMS.ots) | [980110](https://mempool.space/block/00000000000000000000f0fa75254333efdfe053d40b13e6ebfd148c1b942180) |
 | [B37](archive/20261214T124358Z/) | 2026-12-14 12:43:58 | [0 / 3](archive/20261214T124358Z/report.json) | [List](archive/20261214T124358Z/SHA256SUMS) · [.ots](archive/20261214T124358Z/SHA256SUMS.ots) | Pending |
+| [B38](archive/20261214T130444Z/) | 2026-12-14 13:04:44 | [0 / 3](archive/20261214T130444Z/report.json) | [List](archive/20261214T130444Z/SHA256SUMS) · [.ots](archive/20261214T130444Z/SHA256SUMS.ots) | Pending |
 
 | Height | Block header time in UTC | Bitcoin block hash |
 |---|---|---|
@@ -264,6 +267,15 @@ ots verify archive/20261213T021053Z/growth.pdf.ots
 ```
 
 Keep the original bytes for verification. A fresh LaTeX build can have a different hash due to embedded metadata. A paper revision receives its own archive entry. The root index and receipt files can be updated as calendar proofs mature.
+
+### Rebuilding Widths v1
+
+In a clean directory, copy in [widths.tex](archive/20261214T130444Z/widths.tex). Two builds agreed using latexmk 4.76 and pdfTeX 1.40.22 (TeX Live 2022/dev/Debian).
+
+```sh
+TZ=UTC SOURCE_DATE_EPOCH=1797253289 latexmk -pdf widths.tex
+sha256sum widths.pdf
+```
 
 ### Rebuilding Shells v1
 
