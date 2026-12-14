@@ -60,7 +60,7 @@ theorem mqrCdf_eq_wedge_scatter {m : ℕ} (h : FiniteWedge) (r : Set.Ioi (0 : �
         ∫ z, |fredholmMinor scatter z| ∂fredholmMinorMeasure b k) ∧
       mqrCdf h r ξ hξ b = ∑' k, fredholmTerm b scatter k (hscatter k) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPFluctuations.Landscape.Provider.mqrCdf_eq_wedge_scatter h r ξ hξ b
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

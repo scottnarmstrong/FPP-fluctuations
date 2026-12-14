@@ -3756,7 +3756,7 @@
    },
    "abi_sha256": "90931f66b65e45986299f571386522bae1260fd8b72c895c30317b81a83a0eb5",
    "definition_closure": [],
-   "state": "DRAFT_SORRY",
+   "state": "SEALED",
    "prefix_sha256": "03d5296d17bef6cc7fa7a4e045d40626351a0b0c47c45cee01f08bbd09a1eb5f",
    "suffix_sha256": "7d67116358005d53aa93861156aa2b80c0922a02964e28b4dc79c45b88c728a7",
    "draft_allowlist": {
