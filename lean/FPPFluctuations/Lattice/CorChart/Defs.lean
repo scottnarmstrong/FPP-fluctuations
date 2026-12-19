@@ -9,6 +9,7 @@ public import FPPFluctuations.Frozen.Lattice.Defs.CorStripEdges
 public import FPPFluctuations.Frozen.Lattice.Defs.CorWalkIn
 public import FPPFluctuations.Frozen.Lattice.Defs.CorTimeIn
 public import FPPFluctuations.Frozen.Lattice.Defs.CorTime
+public import FPPFluctuations.Frozen.Lattice.Defs.CorVertical
 
 /-! Integer charts and physical edge restrictions for corridors.tex, lines 558–570. -/
 
@@ -29,9 +30,6 @@ def corBox (k : ℤ) (x : Vertex 1) (r : ℕ) : Set (Vertex 1) :=
 
 def corInternalEdges (B : Set (Vertex 1)) : Set (Edge 1) :=
   {e | ∀ x ∈ (e : Sym2 (Vertex 1)), x ∈ B}
-
-noncomputable def corVertical (μ : PtNorm 1) (k : ℤ) : ℝ :=
-  μ.1 (point (corVtx k 0 1))
 
 noncomputable def corPointRadius (k : ℤ) (x : Pt 1) : ℝ :=
   max |x.fst + (k : ℝ) * x.snd 0| |x.snd 0|
