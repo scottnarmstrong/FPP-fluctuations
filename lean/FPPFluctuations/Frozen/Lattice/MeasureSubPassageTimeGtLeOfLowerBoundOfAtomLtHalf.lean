@@ -39,7 +39,7 @@ theorem measure_sub_passageTime_gt_le_of_lowerBound_of_atom_lt_half (F : Measure
           n * slopeCost μ ((y : ℝ) / n) - (passageTime ω 0 (vtx n y) : ℝ)} ≤
         ENNReal.ofReal (C * Real.exp (-(c * u ^ ((3 : ℝ) / 2)))) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPLattice.Provider.measure_sub_passageTime_gt_le_of_lowerBound_of_atom_lt_half F hexp hatom P hP μ hμ t₀ ht₀ d₀ b₀ r hd₀ hr hG
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
