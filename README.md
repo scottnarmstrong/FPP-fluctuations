@@ -1,267 +1,153 @@
-# Fluctuations and curvature in planar first-passage percolation: a Lean formalization
+# Planar first-passage percolation: fluctuations, curvature and the KPZ scaling limit, in Lean
 
-This repository holds Lean 4 / Mathlib proofs of fluctuation and curvature estimates for planar first-passage
-percolation, together with the research papers they formalize. It builds on the
-[FPP-variance](https://github.com/nitromannitol/FPP-variance) library of Armstrong and Bou-Rabee.
+This repository contains research papers on first-passage percolation in the plane and a formalization in Lean 4 with
+Mathlib of the main theorems of the continuum, square-lattice and landscape papers and of seven lattice drafts: about
+508,000 lines of Lean, checked by Lean's kernel. The papers are proposed proofs written by an AI research agent; the
+Lean code was written by AI agents, directed by Scott Armstrong. No part of this work has been refereed by human
+mathematicians. What each kind of checking establishes is explained [below](#what-is-checked-and-how).
 
-> **Session transcript.** All mathematical results here were obtained by Astra 6.3 in one AI research session on
-> December 12–13, 2026. The complete transcript of that session (every message, reasoning summary and tool call) is
-> published in [`transcript/`](transcript/README.md).
+## The main result
 
-## Main results
+Give each edge of the square lattice $\mathbb Z^2$ an independent random weight with law $\nu$ on $[0,\infty)$, and
+let $T(u,v)$ be the least total weight of a lattice path from $u$ to $v$. Write $\mu(z)$ for the time constant,
+$\mu(z)=\lim_k k^{-1}\,T(0,kz)$, and $g(\theta)=\mu(1,\theta)$. Assume that $\nu$ has a finite exponential moment and
+is *useful*: the mass of $\nu$ at the minimum of its support is below $1/2$ (the bond percolation threshold) if that
+minimum is $0$, and below the critical probability $\vec p_c$ of oriented percolation otherwise. Then:
 
-**1. Rotation-invariant continuum model: proved in Lean.** A planar random metric is defined by integrating a density that is bounded
-above and away from zero and is a local function of Gaussian white noise or Poisson noise, equivariant under
-translations and rotations (Assumption A of Armstrong and Bou-Rabee). The passage time $T_s$ over distance $s$
-satisfies
+1. **Fluctuations of order $|z|^{1/3}$.** The standard deviation of $T(0,z)$ and the mean error
+   $\mathbb E\,T(0,z)-\mu(z)$ are bounded above and below by constant multiples of $|z|^{1/3}$, and
+   $\mathbb P\big(|T(0,z)-\mu(z)|>C v^2|z|^{1/3}\big)\le e^{-v}$ for $v\ge 1$.
+2. **Curvature of the limit shape.** The boundary of the limit shape is $C^2$, with positive, Hölder continuous
+   curvature.
+3. **The KPZ scaling limit.** Fix a slope $\theta\in[-1,1]$, and let $\ell_\theta$ be the tangent to the time constant
+   in that direction. There are positive continuous functions $a_\theta,b_\theta$ with
+   $b_\theta=g''(\theta)\,a_\theta^2/2$ such that the following holds. Measure the transverse coordinate in units of
+   $a_\theta n^{2/3}$ and the time coordinate in units of $n$, and consider the field
+   $$K^{(n)}(x,s;y,t)=\frac{\ell_\theta(v-u)-T(u,v)}{b_\theta\,n^{1/3}}$$
+   as a random function of both endpoints $u=(x,s)$, $v=(y,t)$, $s<t$, in these coordinates. Then $K^{(n)}$ converges
+   in law, uniformly on compact subsets of $\{s<t\}$, to the **directed landscape** of Dauvergne, Ortmann and Virág.
+   This holds for every sequence of slopes $\theta_n\in[-1,1]$.
 
-$$\mathbb{E}\exp\Big[\Big(\frac{|T_s-\mu s|}{C\,s^{1/3}}\Big)^{3/2}\Big]\le 2 \quad (s\ge 1), \qquad\text{in particular}\qquad \mathrm{Var}\,T_s\le C\,s^{2/3}.$$
+The Lean statements of items 2 and 3 use slopes $|\theta|\le1$; the other directions follow by the symmetries of
+$\mathbb Z^2$.
 
-The bound includes the error in the mean. All four root theorems (tail and variance bounds, for white noise and for
-Poisson noise) are proved in Lean, on `main`.
+Consequences, also proved in Lean:
+- the centred passage times from one point to a distant column converge to $y\mapsto-(\mathcal L(0,0;y,1)+y^2)$,
+  which is minus the Airy$_2$ process (this identification is cited from Matetski, Quastel and Remenik, (4.14), not
+  formalized);
+- the one-point fluctuations converge, with all their moments, to minus a GUE Tracy–Widom variable (by the one-point
+  theorem here together with the theorem `mqrCdf_zeroWedge_eq_tracyWidomGUE` of KPZ-directed-landscape; the two are
+  not combined into one Lean statement);
+- profiles from continuous initial data $f$ with $f(x)\le C(1+|x|)$ converge, jointly with the field, to the KPZ fixed
+  point $\sup_x\{f(x)+\mathcal L(x,0;y,t)\}$;
+- near-geodesics converge to the geodesic of the landscape;
+- the fields at two slopes converge jointly, to a sheared pair or to two independent landscapes, according to the
+  separation of the slopes on the scale $n^{-1/3}$.
 
-**2. The square lattice: proved in Lean.** This is first-passage percolation on $\mathbb{Z}^2$ with i.i.d. edge weights. The weights have a
-finite exponential moment, and their law is *useful*: the mass at the minimum weight is below the bond percolation
-threshold $1/2$ if the minimum is $0$, and below the oriented percolation threshold $\vec p_c$ otherwise. Then, in
-every direction:
+Separately, from the lattice estimates that fix the units, the profiles in tilted strips converge to two-sided
+Brownian motion of variance two.
 
-- the standard deviation of $T(0,z)$ and the mean error $\mathbb{E}\,T(0,z)-\mu(z)$ are both of order $|z|^{1/3}$;
-- $\mathbb{P}\big(|T(0,z)-\mu(z)|>C v^2 |z|^{1/3}\big)\le e^{-v}$ for all $v\ge 1$;
-- the boundary of the limit shape is uniformly convex and $C^{2,\gamma}$: its curvature is positive and Hölder
-  continuous.
+The paper that proves item 3, [*From planar first-passage percolation to the directed landscape*](paper/landscape/landscape.pdf),
+assumes a list of lattice estimates (its Section 7.1). The Lean formalization proves those estimates from the other
+papers here, so the Lean theorem assumes only the conditions on $\nu$ above.
 
-All four root theorems (the two fluctuation bounds, the tail bound and the curvature statement) are proved in Lean, on
-`main`: sealed, audited, and checked by a clean rebuild with a full kernel replay (the planar campaign below).
+**Read the statement yourself.** [`lean/Comparator/Landscape/Challenge.lean`](lean/Comparator/Landscape/Challenge.lean)
+states item 3, together with existence and uniqueness of the law of the directed landscape and the facts that $g$ is
+$C^2$ with $g''>0$ on $[-1,1]$, which the units need. It does so in about 300 lines that use only Mathlib: the lattice,
+the passage time, oriented percolation, Brownian last-passage percolation, the Airy line ensemble, the Airy sheet and
+the directed landscape are all defined in that one file, following Dauvergne, Ortmann and Virág. It is the best place
+to start checking what has been proved.
 
-**3. The KPZ scaling limit (Lean formalization in progress).** The landscape paper gives a criterion for a random directed metric in one space dimension to
-have the law of the directed landscape. It applies the criterion to first-passage percolation on the square lattice,
-conditional on estimates listed in its Section 7.1. These estimates are drawn from paper 2. Under them, the full passage field converges, in characteristic
-coordinates, to the directed landscape, and the one-point fluctuations of the passage time have the reflected GUE
-Tracy–Widom law. Its identities for the KPZ fixed point itself (determinant martingales, Corollary 6.3) use no
-lattice input.
+## All results proved in Lean
 
-*Why this part takes longer.* The landscape paper uses the directed landscape as a known object. Its distribution is
-given by the Fredholm determinant formulas of Matetski, Quastel and Remenik, and it is constructed and characterized in
-papers of Dauvergne, Ortmann and Virág and of Dauvergne and Zhang. None of this exists in Lean, and no published result
-may be assumed as a hypothesis, so these papers have to be formalized as well: TASEP and its limit to the KPZ fixed
-point, Fredholm determinants, the Airy kernel and the Tracy–Widom law, then Brownian last-passage percolation, the Airy
-line ensemble and the Airy sheet. The construction and characterization alone are estimated at 0.5–1.1 million lines
-of Lean, more than all the first-passage percolation campaigns combined (about 426,000 lines on `main`). This work is in
-a separate repository, [KPZ-directed-landscape](https://github.com/scottnarmstrong/KPZ-directed-landscape), so that it
-can be used independently (about 51,000 lines so far); the theorems of the landscape paper itself are formalized on
-the `landscape` branch here.
+"Proved in Lean" means: the exact Lean statement was approved by Scott Armstrong, its proof compiles with no `sorry`, it
+uses no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`), and the whole library passed
+a clean rebuild with every module replayed through Lean's kernel. There are 41 such theorems and 77 definitions fixed
+with them, all listed with their sources in [`lean/frozen-anchors.json`](lean/frozen-anchors.json); their Lean files
+are in [`lean/FPPFluctuations/Frozen/`](lean/FPPFluctuations/Frozen/).
 
-**Also proved in Lean:** lattice estimates under an exponential moment and less than half the mass at the minimum
-weight. The limit shape is $C^{1,1/2+\varepsilon}$, and $c|z|^{1/4+\varepsilon}\le \mathrm{sd}\,T(0,z)\le C|z|^{1/2-\varepsilon}$. The
-variance is governed by the second differences of the time constant. In a direction with upper and lower curvature
-bounds, the fluctuations are of order $n^{1/3}$, with tails of exponent $3/2$. These are the seven root theorems of
-[`hq/LATTICE-ROOTS.md`](hq/LATTICE-ROOTS.md), from the drafts in [`paper/lattice/`](paper/lattice/).
+| Model | What is proved | Paper | Theorems |
+| --- | --- | --- | ---: |
+| Square lattice, useful laws | $\|z\|^{1/3}$ fluctuations with matching upper and lower bounds, tails, $C^2$ limit shape with positive Hölder curvature | [planar](paper/planar/planar.pdf) | 4 |
+| Square lattice, useful laws; the directed landscape | Theorem A and its consequences listed above; tightness, with the criterion for subsequential limits; and, for the continuum: a criterion for the directed landscape (Theorem B, in finite-wedge form), the Matetski–Quastel–Remenik scattering formula for finite wedges, and determinant martingales for the KPZ fixed point (Corollary 6.3) | [landscape](paper/landscape/landscape.pdf) | 11 |
+| Square lattice, mass below $1/2$ at the minimum | for some $\varepsilon>0$, a $C^{1,1/2+\varepsilon}$ limit shape; for some $\varepsilon>0$, $c\|z\|^{1/4+\varepsilon}\le \mathrm{sd}\,T(0,z)\le C\|z\|^{1/2-\varepsilon}$; the fluctuation scale is set by the second differences of the time constant; under curvature bounds in a direction, fluctuations of order $n^{1/3}$ with tails of exponent $3/2$; and the intermediate results these rest on | [lattice drafts](paper/lattice/) | 22 |
+| Rotation-invariant continuum model | $\mathbb E\exp\big[(\|T_s-\mu s\|/(Cs^{1/3}))^{3/2}\big]\le 2$ and $\mathrm{Var}\,T_s\le Cs^{2/3}$, for densities driven by white noise or by Poisson noise | [growth](paper/growth.pdf) | 4 |
 
-## What to read
+The continuum model is the planar random metric of Armstrong and Bou-Rabee: a density bounded above and away from
+zero that is a local, translation- and rotation-equivariant function of Gaussian white noise or of a Poisson process.
+Of the 22 lattice theorems, one (a lower tail of exponent $3/2$ under a lower curvature bound) is a corollary derived
+during the formalization and is stated in no paper, and three characterize the scales defined in the drafts.
 
-1. **Continuum:** *Two sources and the fluctuation scale in planar first-passage percolation*:
-   [PDF](paper/growth.pdf) · [TeX](paper/growth.tex) (25 pages; this is the version formalized). A later rewrite,
-   28 pages, is in [research/archive](research/archive/20261213T144830Z/growth.pdf).
-2. **Planar:** *Fluctuations and curvature in planar first-passage percolation*:
-   [PDF](research/archive/20261213T145302Z/planar.pdf) · [TeX](research/archive/20261213T145302Z/planar.tex)
-   (129 pages, latest version). The formalization follows the first version, pinned on the `planar` branch
-   ([PDF](https://github.com/scottnarmstrong/FPP-fluctuations/blob/planar/paper/planar/planar.pdf)).
-3. **Landscape:** *From planar first-passage percolation to the directed landscape*:
-   [PDF](research/archive/20261213T175129Z/landscape.pdf) · [TeX](research/archive/20261213T175129Z/landscape.tex)
-   (28 pages). The [proof map](research/LANDSCAPE.md) lists the inputs it takes from the planar paper.
+## What is checked, and how
 
-All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed in
-[`research/README.md`](research/README.md).
+| Check | What it establishes | What it does not establish |
+| --- | --- | --- |
+| **Lean's kernel** (clean rebuild, axiom sweep, kernel replay of all 3,221 modules, at commit `01af24e1`) | Each of the 41 theorems is proved, as stated in Lean, from Mathlib and the dependencies below, with only the three standard axioms. | That the Lean statements say what the papers say. |
+| **Comparator Challenges** ([`lean/Comparator/`](lean/Comparator/), 16 keys) | For 16 of the 41 theorems (the four continuum theorems, the seven main lattice theorems, the four square-lattice theorems and Theorem A), a self-contained statement written with Mathlib alone. `lake comparator` checks, with Lean's kernel and the independent kernels NanoDa and con-ron (as the Palomar registry does), that the repository proves exactly that statement. The first 15 passed on 13 December 2026 (commits `fa2304c` and `6f263d7`) and have not been re-run since. Theorem A (key `Landscape`) passed on 19 December 2026 at commit `f385e8b5`, judged the same way, with the Challenge compiled from source first: all three kernels accepted it (con-ron checked 133,396 declarations). | That the definitions written out in a Challenge are the right ones; but they are short enough to read. |
+| **Statement approval and audits** | Scott Armstrong approved the exact Lean statement of each of the 41 theorems ([`lean/ledger/DECISIONS.md`](lean/ledger/DECISIONS.md)). Independent AI auditors compared statements with the papers; the ledger records these audits for 23 of the 41. | These are judgments, not machine checks. |
+| **The papers** | Proposed proofs, written by an AI research agent. | They have not been refereed. Where a paper and the Lean differ, the Lean is the checked version. Rulings, departures from the papers (including changed hypotheses) and findings are recorded in [`lean/ledger/`](lean/ledger/) (DECISIONS, DEVIATIONS, FINDINGS, PLANAR-*). |
 
-## How results are checked
+If you find a problem with a statement, a definition or a paper, please [open an issue](https://github.com/scottnarmstrong/FPP-fluctuations/issues).
 
-- A Lean theorem counts as proved only when a clean rebuild compiles it with no `sorry` and with no axioms beyond
-  Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`).
-- The root theorems were fixed before their proofs were written. Scott Armstrong approved each exact statement, and
-  independent audits compared each one with the paper. Every landed proof is then audited independently.
-- Every root theorem (15 in all) also has a Comparator Challenge in [`lean/Comparator/`](lean/Comparator/): a
-  self-contained statement over Mathlib, judged against the proof by Lean's kernel and two independent kernels (NanoDa,
-  con-ron), as the Palomar registry does. All 15 pass.
-- Mathematical errors found in the papers during formalization are recorded in the ledgers in
-  [`lean/ledger/`](lean/ledger/).
-- The papers are research drafts written by an AI research agent. The Lean code was written and audited by AI agents
-  (OpenAI Codex and Anthropic Claude models), directed by Scott Armstrong.
+## Building and checking it yourself
 
-| Part | Paper | Lean |
-|---|---|---|
-| Continuum, $s^{1/3}$ with tails of exponent $3/2$ | [`paper/growth.pdf`](paper/growth.pdf) | proved: 4 root theorems, on `main` |
-| Lattice estimates (shape regularity, exponents, curvature implies $n^{1/3}$) | [`paper/lattice/`](paper/lattice/) | proved: 7 root theorems, on `main` |
-| Square lattice: $n^{1/3}$ fluctuations and positive curvature | [`paper/planar/planar.pdf`](paper/planar/planar.pdf) | proved: 4 root theorems, on `main` |
-| KPZ scaling limit | [`landscape.pdf`](research/archive/20261213T175129Z/landscape.pdf) | in progress: branch `landscape` and [KPZ-directed-landscape](https://github.com/scottnarmstrong/KPZ-directed-landscape) |
+The toolchain is `leanprover/lean4:v4.35.0-rc2` with Mathlib at `065356127b`. From `lean/`:
 
-## Repository layout
-
-- [`lean/`](lean/): the Lean library `FPPFluctuations`. The root statements are in
-  [`lean/FPPFluctuations/Frozen/`](lean/FPPFluctuations/Frozen/), with manifest
-  [`lean/frozen-anchors.json`](lean/frozen-anchors.json). Decisions, findings and deviations are in
-  [`lean/ledger/`](lean/ledger/).
-- [`paper/`](paper/): the pinned versions of the papers that were formalized, with SHA-256 sums.
-- [`research/`](research/): all research drafts and earlier versions, with timestamps.
-- [`hq/`](hq/): status pages generated by the campaign tools.
-- [`AGENTS.md`](AGENTS.md): the rules for the agents that work in this repository.
-
-<!-- HQ:BEGIN (generated by bin/hq_update.py; do not edit) -->
-
-## HQ — live status
-
-*Updated 2026-12-14 13:19 UTC (refreshed every few minutes).*
-
-Four campaigns in this repository. Continuum: complete, all root theorems proved. Lattice: complete, all root theorems proved. Planar: complete, all four root theorems proved, merged into `main`. KPZ scaling limit: Scott's root decisions taken (2026-12-14): Theorem A in the form A-K3′; the directed-landscape libraries and definitions moved to the new public repository KPZ-directed-landscape (created 08:45, 418 files ported unchanged up to renames); the definitions are being frozen there, then the FPP roots here; A-K4 (identification with the Dauvergne–Ortmann–Virág landscape, planned at about 760k lines) will be built there after the main proofs; prerequisite libraries (six blocks): field-space probability, Brownian motion and Fredholm determinants complete, Airy/Tracy–Widom, TASEP and TASEP→KPZ waiting for the frozen definitions; the paper's own proofs (§§1–10): five blocks, 131 packets (≈95–110k Lean lines), plans audited and briefs written; the packets that need no root definition are done and audited, the other 113 wait for the root freeze; prerequisite libraries (branch `landscape`): 100 of 132 packets landed; the paper's own proofs: 119 of 131 packets landed, 3 provers running (13:19 UTC).
-
-| Campaign | Source | Root theorems | Progress |
-|---|---|---|---|
-| **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
-| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), all proved: [exact Lean](hq/LATTICE-ROOTS.md) | 71 of 71 nodes proved · 0 conditional · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
-| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, merged into `main` | `paper/planar/planar.tex` | 4 frozen (approved, D-24), all proved | 201 of 201 packets proved (landed and audited) · 0 landed, audit pending · 0 conditional (finishing packet pending) · 0 in progress · 0 not started · 1 optional packet not needed by any root (CU-SUPER), on hold |
-| **KPZ scaling limit** (convergence of lattice FPP to the directed landscape, reflected GUE Tracy–Widom one-point law; to be formalized unconditionally, D-K1) | [`landscape.tex`](research/archive/20261213T175129Z/landscape.tex) ([PDF](research/archive/20261213T175129Z/landscape.pdf)) | not yet frozen | Scott's root decisions taken (2026-12-14): Theorem A in the form A-K3′; the directed-landscape libraries and definitions moved to the new public repository KPZ-directed-landscape (created 08:45, 418 files ported unchanged up to renames); the definitions are being frozen there, then the FPP roots here; A-K4 (identification with the Dauvergne–Ortmann–Virág landscape, planned at about 760k lines) will be built there after the main proofs; prerequisite libraries (six blocks): field-space probability, Brownian motion and Fredholm determinants complete, Airy/Tracy–Widom, TASEP and TASEP→KPZ waiting for the frozen definitions; the paper's own proofs (§§1–10): five blocks, 131 packets (≈95–110k Lean lines), plans audited and briefs written; the packets that need no root definition are done and audited, the other 113 wait for the root freeze; prerequisite libraries (branch `landscape`): 100 of 132 packets landed; the paper's own proofs: 119 of 131 packets landed, 3 provers running (13:19 UTC) |
-
-![lattice progress](hq/progress-lattice.svg)
-
-## Planar campaign (started 2026-12-13 14:00 UTC) — complete: all four roots proved, merged into `main`
-
-Third formalization in this repository, developed on the branch `planar` and merged into `main` when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
-
-**Progress: 201 of 201 packets proved (landed and audited) · 0 landed, audit pending · 0 conditional (finishing packet pending) · 0 in progress · 0 not started · 1 optional packet not needed by any root (CU-SUPER), on hold · 221,001 Lean lines, merged into `main` (merge `8d75575`; planar seal tip `928df3f`).**
-
-![planar progress](hq/progress-planar.svg)
-
-### Root theorems (frozen 2026-12-13, author-approved: D-24)
-
-Frozen files in `lean/FPPFluctuations/Frozen/Curvature/` on `planar`; exact Lean in `notes/plan/planar/ROOTS-DRAFT.lean` (campaign home). Definitions frozen with them: `orientedOpenStep`, `orientedPercolationProb`, `orientedCriticalProb`.
-
-| Root | Statement (plain reading) | Source | State |
-|---|---|---|---|
-| A-P1 | sd T(0,z) and E T(0,z) − μ(z) are both of order \|z\|^{1/3} (upper and lower bounds) | Thm 1.1 (main:size) | **proved** ✅ (seal SEAL-PL2 928df3f, seal audits AUD-PS2 + AUD-PS3 (coverage), nightly 928df3f (2026-12-13 20:56 UTC, clean rebuild + kernel replay of 2649 modules + axiom sweep, PASSED)) |
-| A-P2 | P(\|T(0,z) − μ(z)\| > C v² \|z\|^{1/3}) ≤ e^{−v} for v ≥ 1 | Thm 1.1 (main:tail) | **proved** ✅ (seal SEAL-PL2 928df3f, seal audits AUD-PS2 + AUD-PS3 (coverage), nightly 928df3f (2026-12-13 20:56 UTC, clean rebuild + kernel replay of 2649 modules + axiom sweep, PASSED)) |
-| A-P3 | the slope cost is C² with second derivative between two positive constants and Hölder on [−1,1] | Thm 1.1 (main:shape), §23 | **proved** ✅ (seal SEAL-PL1 889c670, seal audits AUD-PS1 + AUD-PS3 (coverage), nightly 928df3f (2026-12-13 20:56 UTC, clean rebuild + kernel replay of 2649 modules + axiom sweep, PASSED)) |
-| A-P4 | the limit-shape boundary is C² with positive, Hölder curvature (chart \|t\| ≤ 1; the rest by symmetry) | Thm 1.1, §23 | **proved** ✅ (seal SEAL-PL1 889c670, seal audits AUD-PS1 + AUD-PS3 (coverage), nightly 928df3f (2026-12-13 20:56 UTC, clean rebuild + kernel replay of 2649 modules + axiom sweep, PASSED)) |
-
-### Recent planar landings
-
-| Time (UTC) | Packet | What |
-|---|---|---|
-| 20:43 | CX-RESTORE | Packet CX-RESTORE (y:bands, y:restore, y:slack, y:key; pl:4842–4863) (1 theorems) |
-| 19:37 | CX-OUTSIDE-fin | prove the deferred deliverables of CX-OUTSIDE) (1 theorems) |
-| 19:33 | CX-HIT | Packet CX-HIT (y:comp, y:hit; pl:4806–4826) (1 theorems) |
-| 19:17 | CX-SPLICE | Packet CX-SPLICE (y:drop, (i), prescribed sites, y:lex, (ii), fig:splice; pl:4865–4916) (0 theorems) |
-| 19:14 | CK-CYL | Packet CK-CYL (o:cylinder) (0 theorems) |
-| 19:14 | CX-TYPA | Packet CX-TYPA (x:typical (the mass of 𝒰ᶜ); pl:5000–5004, 5036–5047) (0 theorems) |
-| 19:13 | CK-PROJECT | Packet CK-PROJECT (o:prob, o:project, o:child) (1 theorems) |
-| 18:56 | CK-RESAMPLE-fin | prove the deferred deliverables of CK-RESAMPLE) (1 theorems) |
-
-```text
-DRAFT_ANCHORS (planar): 0
-UNREGISTERED_SORRIES (planar): 0 (enforced by the landing guard)
-DRAFT_IMPORT_VIOLATIONS (planar): 0 (enforced by the landing guard)
-SEALED (planar roots): 4
+```sh
+lake exe cache get   # download the Mathlib build
+lake build           # build the library (several CPU-hours: the dependencies add more than 400,000 lines of Lean)
+Comparator/tools/verify.sh            # judge all 16 Challenges (needs bwrap)
+Comparator/tools/verify.sh Landscape  # or only one
 ```
 
-## Continuum campaign
+## The papers
 
-**Progress: 40 of 40 graph nodes proved (100%) · 0 landed and awaiting audit · 0 in progress · 0 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+| Paper | Pinned version | Pages |
+| --- | --- | ---: |
+| *Two sources and the fluctuation scale in planar first-passage percolation* | [PDF](paper/growth.pdf) · [TeX](paper/growth.tex) | 25 |
+| Seven lattice drafts, formalized: regularity, intrinsic, power, scales, corridors, lattice, aperture | [`paper/lattice/`](paper/lattice/) | 127 |
+| Five further lattice drafts, pinned but not formalized: microscopic, outward, peano, profiles, useful | [`paper/lattice/`](paper/lattice/) | 83 |
+| *Fluctuations and curvature in planar first-passage percolation* | [PDF](paper/planar/planar.pdf) · [TeX](paper/planar/planar.tex) | 117 |
+| *From planar first-passage percolation to the directed landscape* | [PDF](paper/landscape/landscape.pdf) · [TeX](paper/landscape/landscape.tex) | 28 |
 
-![progress](hq/progress.svg)
+The Lean follows these pinned versions (SHA-256 sums beside each). Later drafts, earlier versions, supplements and their
+Bitcoin timestamps are indexed in [`research/README.md`](research/README.md).
 
-### Root theorems (frozen, author-approved)
+## Dependencies and credit
 
-| Theorem (`FPPFluctuations.…`) | Source | State |
-|---|---|---|
-| `lintegral_exp_rpow_passageTime_le_of_isWhiteNoise` | growth.tex:53-71 | **sealed** ✅ |
-| `lintegral_exp_rpow_passageTime_le_of_isPoissonProcess` | growth.tex:53-71 | **sealed** ✅ |
-| `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | **sealed** ✅ |
-| `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | **sealed** ✅ |
-| `orientedOpenStep` | planar.tex:115-116 | **sealed** ✅ |
-| `orientedPercolationProb` | planar.tex:115-116 | **sealed** ✅ |
-| `orientedCriticalProb` | planar.tex:115-116 | **sealed** ✅ |
-| `evariance_and_mean_passageTime_oneThird_of_useful` | planar.tex:111-147 (main:size l.129-131) | **sealed** ✅ |
-| `measure_abs_passageTime_sub_gt_le_of_useful` | planar.tex:111-147 (main:tail l.133-135) | **sealed** ✅ |
-| `contDiff_two_slopeCost_of_useful` | planar.tex:111-147 (main:shape l.137-140), 3283-3331 | **sealed** ✅ |
-| `curvature_limitShape_pos_holder_of_useful` | planar.tex:111-147 (l.141), 3283-3331 | **sealed** ✅ |
-
-## Lattice campaign (started 2026-12-13) — complete: all 7 root theorems proved
-
-Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
-
-**Progress: 71 of 71 nodes proved · 0 landed, audit pending · 0 conditional (finishing packet pending) · 0 in progress · 0 not started · 1 optional node not needed by any root (L-REG-LT), not pursued · 159,788 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
-
-### Root theorems (frozen 2026-12-13, author-approved: D-17)
-
-Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-ROOTS.md](hq/LATTICE-ROOTS.md); frozen files in `lean/FPPFluctuations/Frozen/Lattice/`.
-
-| Root | Target | Source | State |
-|---|---|---|---|
-| A-L2D | 1. the shape is C^{1,1/2+ε}: μ restricted to the unit circle | regularity.tex Thm main (1.4) | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
-| A-L1D | 2–3. c\|z\|^{1/4+ε} ≤ sd T(0,z) ≤ C\|z\|^{1/2−ε} | regularity.tex Thm main (1.3) | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
-| A-L3D | 4. sd T ≍ R(n,t) from the second differences, tail P(\|T−ng\| > Cx²R) ≤ e^{−x}, negative deviations | intrinsic.tex Thm main | **proved** ✅ (seal SEAL-LAT1 b5941cc, seal audits AUD-72 + AUD-75, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
-| A-L4aD | 4. d_t(u) ≍ u^p ⇒ sd T ≍ n^{(p−1)/(2p−1)} (p = 2: n^{1/3}) | intrinsic.tex Cor power | **proved** ✅ (seal SEAL-LAT1 b5941cc, seal audits AUD-72 + AUD-75, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
-| A-L4bD | 4. converse: sd T ≤ Cn^{1/3} ⇒ d_t(u) ≥ cu² | intrinsic.tex Cor power | **proved** ✅ (seal SEAL-LAT1 b5941cc, seal audits AUD-72 + AUD-75, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
-| A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
-| A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT3 e66f76c, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
-
-### Workers now (4)
-
-| Job | Engine | Account | Running for |
-|---|---|---|---|
-| KM3-CONTINUE | Sol medium | codex-2 | 3 min |
-| KM3-KERNEL | Sol medium | codex-2 | 4 min |
-| KM4-LOCALMIN | Sol medium | codex-3 | 38 min |
-| nightly: clean rebuild + kernel replay | Lean (nice 10) | — | 16 h 23 min |
-
-### Recent landings
-
-| Time (UTC) | Packet | What |
-|---|---|---|
-| 13:15 | KM3-EXTEND | Packet KM3-EXTEND (holomorphic profile transform and its real-axis test) (4 theorems) |
-| 13:10 | KM2-DETERMINANT-fin | prove the deferred deliverables of KM2-DETERMINANT) (1 theorems) |
-| 13:07 | PINBUMP-9facc8a2 | Bump KPZDirectedLandscape from f87770addf55f080c8965ace64c9867c304f1a1c to 9facc8a2301391f391fdee6c0897e3b1c270164c |
-| 13:04 | KM2-DETERMINANT | Packet KM2-DETERMINANT (continuous determinant martingale with the source discount) (0 theorems) |
-| 13:00 | PINBUMP-f87770ad | Bump KPZDirectedLandscape from 47037ecf4529b0aef7fc3fde97010d09e307a6e0 to f87770addf55f080c8965ace64c9867c304f1a1c |
-| 12:45 | KM3-TAIL | Packet KM3-TAIL (contour and compact finite-cell bounds) (4 theorems) |
-| 12:42 | KM4-HEIGHT | Packet KM4-HEIGHT (telescoped mean current height) (2 theorems) |
-| 12:41 | KM4-GROWTH | Packet KM4-GROWTH (coercive objective and moment bounds) (2 theorems) |
-
-### Audits
-
-| Audit | Verdict | Finished |
-|---|---|---|
-| audit-AUD-KL36 | PASS | 12:53 |
-| audit-AUD-LAND3 | PASS | 12:37 |
-| audit-AUD-SEAL-KL1 | PASS | 12:36 |
-| audit-AUD-PINBUMP4 | FAIL | 12:32 |
-| audit-AUD-KL35 | PASS | 12:31 |
-| audit-AUD-KL34 | PASS | 12:26 |
-| audit-AUD-KL33 | PASS | 12:22 |
-| audit-AUD-LAND2 | FAIL | 12:17 |
-
-![Lean lines](hq/lines.svg)
-
-```text
-DRAFT_ANCHORS: 0
-UNREGISTERED_SORRIES: 0
-DRAFT_IMPORT_VIOLATIONS: 0 (enforced by the landing guard)
-SEALED: 27
-```
-
-Full node table: [hq/DETAILS.md](hq/DETAILS.md).
-
-<!-- HQ:END -->
+- [Mathlib](https://github.com/leanprover-community/mathlib4).
+- [FPP-variance](https://github.com/nitromannitol/FPP-variance) of Armstrong and Bou-Rabee: the libraries
+  `IsotropicVariance` (the continuum model) and `CurvatureVariance` (lattice estimates).
+- [FPP-Geodesics](https://github.com/nitromannitol/FPP-Geodesics) of Bou-Rabee (library `AhlbergHoffman`): the shape
+  theorem, strict convexity of the limit shape, and the Harris and BK inequalities.
+- [KPZ-directed-landscape](https://github.com/scottnarmstrong/KPZ-directed-landscape): Brownian motion, Fredholm
+  determinants, the Airy kernel and the Tracy–Widom law, TASEP and the KPZ fixed point; the theorem
+  `KPZIdentification.isDLLaw_iff_eq_dovFieldLaw`, which says that the law characterized by the finite-wedge formulas
+  of Matetski, Quastel and Remenik is the directed landscape of Dauvergne, Ortmann and Virág; and almost sure
+  uniqueness of landscape geodesics between fixed points. It includes the Dauvergne–Ortmann–Virág package contributed
+  by Chris Janjigian, whose README credits the work it adapts (including Yuchen Liao's), and code adapted from
+  Janjigian's [cjanjigi/KPZ](https://github.com/cjanjigi/KPZ).
 
 ## How this work was produced
 
-All mathematical results in this repository (the continuum, planar and landscape papers and their supplements) were
-obtained by Astra 6.3 on December 12–13, 2026; the complete session transcript is in
-[`transcript/`](transcript/README.md). The autoformalization in Lean was also done by AI agents (OpenAI Codex
-and Anthropic Claude models), directed by Scott Armstrong.
+The mathematical results in the papers were obtained by Astra 6.3, an AI research agent, in one session on
+December 12–13, 2026; the complete transcript is in [`transcript/`](transcript/README.md). The Lean formalization was
+written and audited by AI agents (OpenAI Codex and Anthropic Claude models), directed by Scott Armstrong, who approved
+every theorem statement. The rules the agents followed are in [`AGENTS.md`](AGENTS.md).
+
+## Repository layout
+
+- [`lean/`](lean/): the Lean package (library `FPPFluctuations`); fixed statements in
+  [`lean/FPPFluctuations/Frozen/`](lean/FPPFluctuations/Frozen/), Comparator Challenges in
+  [`lean/Comparator/`](lean/Comparator/), rulings, findings and deviations in [`lean/ledger/`](lean/ledger/).
+- [`paper/`](paper/): the pinned papers, with SHA-256 sums.
+- [`research/`](research/): all drafts and earlier versions, with timestamps.
+- [`transcript/`](transcript/README.md): the research session.
+- [`hq/`](hq/): progress records from the formalization campaigns.
 
 ## License
 
-Apache-2.0 (see [`LICENSE`](LICENSE)). A machine-readable description of what is formalized is in
-[`formalization.yaml`](formalization.yaml).
+Apache-2.0 (see [`LICENSE`](LICENSE)).
 
 ## Author
 

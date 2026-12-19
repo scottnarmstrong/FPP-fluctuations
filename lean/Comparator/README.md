@@ -4,8 +4,8 @@ Every root theorem of the continuum, lattice and planar papers has a Challenge h
 Theorem A of the landscape paper (`Landscape`). Each Challenge states the theorem using only Mathlib
 and definitions written out in the file; its Solution proves it from the sealed FPPFluctuations theorem. `verify.sh` judges
 each pair with `lake comparator` from the project toolchain, replaying the proof through Lean's kernel and the two bundled
-independent kernels NanoDa and con-ron, as the Palomar registry does. The first 15 pass (the 13 added on 13 December 2026
-were judged at commit `6f263d7`); `Landscape`, added on 19 December 2026, has not been judged yet.
+independent kernels NanoDa and con-ron, as the Palomar registry does. All 16 pass: the first 15 on 13 December 2026 (the
+13 added that day at commit `6f263d7`), and `Landscape`, added on 19 December 2026, the same day at commit `f385e8b5`.
 
 | Key | Root | Theorem in `FPPFluctuationsChallenge` |
 | --- | --- | --- |
@@ -60,8 +60,8 @@ configurations are checked even in changed mode.
 
 The project axiom sweep and kernel replay exclude the fixed modules
 `Comparator.<Key>.{Challenge,SolutionBasic,Solution}` of every key and fail on unexpected Comparator sources.
-The nightly builds each Solution and runs [`comparator_axioms.py`](../scripts/guards/comparator_axioms.py)
-in a separate process per key. Each Solution theorem must depend on exactly `propext`,
+The nightly builds the Solutions of `WhiteNoise`, `Poisson` and `Landscape` and runs
+[`comparator_axioms.py`](../scripts/guards/comparator_axioms.py) on them, in a separate process per key. Each Solution theorem must depend on exactly `propext`,
 `Classical.choice`, and `Quot.sound`.
 
 The 31 Comparator mutation fixtures exercise the exception in disposable packages. The
@@ -76,6 +76,9 @@ The first 15 keys passed on 2026-12-13 with the toolchain's own `lake comparator
 files, the other 13 keys at commit `6f263d7`. Before each run the Challenge's build outputs were deleted, so the
 comparator compiled the Challenge from source (Mathlib only) before building any Solution code. Every Solution was
 accepted by all three kernels (con-ron, NanoDa and Lean's), with the verdict "Your solution is okay!".
+`Landscape` was judged on 2026-12-19 at commit `f385e8b5` in the same way: its Challenge's build outputs were deleted
+first, so the comparator compiled the Challenge from source (Mathlib only); con-ron accepted 133,396 declarations, and
+NanoDa and Lean's kernel accepted the Solution. The 15 earlier keys have not been re-run since 13 December.
 
 | Key | Result | Judged at (UTC) | Wall time |
 | --- | --- | --- | --- |
@@ -94,7 +97,7 @@ accepted by all three kernels (con-ron, NanoDa and Lean's), with the verdict "Yo
 | `LatticeL6` | PASS | 23:43, commit `6f263d7` | 7.5 min |
 | `WhiteNoiseVariance` | PASS | 23:47, commit `6f263d7` | 4 min |
 | `PoissonVariance` | PASS | 23:51, commit `6f263d7` | 3.5 min |
-| `Landscape` | not judged yet | | |
+| `Landscape` | PASS | 2026-12-19 20:22, commit `f385e8b5` | 20 min |
 
 The Challenges depend only on the frozen statements. A change of proof files does not invalidate
 them, but a re-run should precede a release. The independent Challenge audit (refute-first,
