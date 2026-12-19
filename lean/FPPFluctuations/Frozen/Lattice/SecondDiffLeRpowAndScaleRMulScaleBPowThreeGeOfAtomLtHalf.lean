@@ -41,7 +41,7 @@ theorem secondDiff_le_rpow_and_scaleR_mul_scaleB_pow_three_ge_of_atom_lt_half (F
       ∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → ∀ t : ℝ, |t| ≤ 2 →
         c * n ≤ scaleR μ n t * scaleB μ ρ n t ^ 3 :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPLattice.Provider.secondDiff_le_rpow_and_scaleR_mul_scaleB_pow_three_ge_of_atom_lt_half F hexp hatom P hP μ hμ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

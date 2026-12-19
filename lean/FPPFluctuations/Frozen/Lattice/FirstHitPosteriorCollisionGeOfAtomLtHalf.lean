@@ -52,7 +52,7 @@ theorem firstHitPosterior_collision_ge_of_atom_lt_half (F : Measure ℝ≥0)
                   MeasurableSpace.comap (fun ω' : Config 1 => ω' e.1) inferInstance] ω) ^ 2 ∂P) /
             (Finset.Icc (((n : ℤ) + 2) / 3) (2 * (n : ℤ) / 3)).card :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPLattice.Provider.firstHitPosterior_collision_ge_of_atom_lt_half F hexp hatom P hP μ hμ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

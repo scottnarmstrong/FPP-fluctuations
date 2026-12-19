@@ -43,7 +43,7 @@ theorem passageTime_moments_le_rpow_add_sqrt_of_secondDiff_ge_of_atom_lt_half (F
         (∫ ω, (passageTime ω 0 (vtx n y) : ℝ) ∂P) - n * slopeCost μ ((y : ℝ) / n) ≤
           C * ((n : ℝ) ^ ((p - 1) / (2 * p - 1)) + Real.sqrt (n * |(y : ℝ) / n - t₀|)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPLattice.Provider.passageTime_moments_le_rpow_add_sqrt_of_secondDiff_ge_of_atom_lt_half F hexp hatom P hP μ hμ t₀ p c₀ u₀ ht₀ hp hc₀ hu₀ hpow
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

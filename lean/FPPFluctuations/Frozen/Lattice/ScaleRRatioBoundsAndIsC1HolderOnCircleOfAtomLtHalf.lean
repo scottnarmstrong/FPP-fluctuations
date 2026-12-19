@@ -37,7 +37,7 @@ theorem scaleR_ratio_bounds_and_isC1HolderOnCircle_of_atom_lt_half (F : Measure 
           c * s ^ ((1 : ℝ) / 4) ≤ scaleR μ s t) ∧
       IsC1HolderOnCircle μ (1 / 2) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPLattice.Provider.scaleR_ratio_bounds_and_isC1HolderOnCircle_of_atom_lt_half F hexp hatom P hP μ hμ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

@@ -56,7 +56,7 @@ theorem measure_abs_passageTime_sub_timeConstant_gt_le_rpow_of_atom_lt_half (F :
         (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ≤
           C * ‖point z‖ ^ ((1 : ℝ) / 2 - 1 / (4 * p - 2)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPLattice.Provider.measure_abs_passageTime_sub_timeConstant_gt_le_rpow_of_atom_lt_half F hexp hatom P hP μ hμ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

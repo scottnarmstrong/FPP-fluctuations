@@ -44,7 +44,7 @@ theorem stripContactMass_le_exp_of_atom_lt_half (F : Measure ℝ≥0)
         ∀ h : ℝ, 1 ≤ h →
           corContactMass P 0 N S T G H f h ≤ ENNReal.ofReal (C * Real.exp (ε * h)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPLattice.Provider.stripContactMass_le_exp_of_atom_lt_half F hexp hatom P hP μ hμ κ ε hκ hε
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

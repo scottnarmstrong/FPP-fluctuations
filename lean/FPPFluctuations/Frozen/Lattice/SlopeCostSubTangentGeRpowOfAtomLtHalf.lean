@@ -47,7 +47,7 @@ theorem slopeCost_sub_tangent_ge_rpow_of_atom_lt_half (F : Measure ℝ≥0)
             fderiv ℝ (fun w : Pt 1 => sSup ((fun v : Pt 1 => inner ℝ w v) '' {v | μ.1 v ≤ 1}))
               z'‖ ≤ C * ‖z - z'‖ ^ α :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPLattice.Provider.slopeCost_sub_tangent_ge_rpow_of_atom_lt_half F hexp hatom P hP μ hμ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

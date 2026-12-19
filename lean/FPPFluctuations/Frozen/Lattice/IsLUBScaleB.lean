@@ -28,7 +28,7 @@ junk value. -/
 theorem isLUB_scaleB (μ : PtNorm 1) {ρ s : ℝ} (hρ : 0 < ρ) (hs : 1 ≤ s) (t : ℝ) :
     IsLUB ((fun m : ℝ => (s / m) ^ ρ * scaleR μ m t) '' Icc 1 s) (scaleB μ ρ s t) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPLattice.Provider.isLUB_scaleB μ hρ hs t
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

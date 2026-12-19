@@ -49,7 +49,7 @@ theorem measure_abs_passageTime_sub_gt_le_scaleB_of_atom_lt_half (F : Measure �
       ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → ∀ t : ℝ, |t| ≤ 2 →
         scaleB μ ρ n t ≤ ε * Real.sqrt n :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPLattice.Provider.measure_abs_passageTime_sub_gt_le_scaleB_of_atom_lt_half F hexp hatom P hP μ hμ ρ hρ hρ'
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

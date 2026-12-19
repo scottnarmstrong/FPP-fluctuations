@@ -40,7 +40,7 @@ theorem deriv_slopeCost_increments_comparable_of_atom_lt_half (F : Measure ℝ�
         deriv (slopeCost μ) (t + u) - deriv (slopeCost μ) t ≤
           C * (deriv (slopeCost μ) t - deriv (slopeCost μ) (t - u)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPLattice.Provider.deriv_slopeCost_increments_comparable_of_atom_lt_half F hexp hatom P hP μ hμ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

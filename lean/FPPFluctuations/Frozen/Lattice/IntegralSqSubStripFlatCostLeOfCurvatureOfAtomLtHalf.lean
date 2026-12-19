@@ -53,7 +53,7 @@ theorem integral_sq_sub_stripFlatCost_le_of_curvature_of_atom_lt_half (F : Measu
           Integrable (fun ω => ((flat i ω).toReal - (flat j ω).toReal) ^ 2) P ∧
           (∫ ω, ((flat i ω).toReal - (flat j ω).toReal) ^ 2 ∂P) ≤ C * |(i : ℝ) - j| :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPLattice.Provider.integral_sq_sub_stripFlatCost_le_of_curvature_of_atom_lt_half F hexp hatom P hP μ hμ t₀ ht₀ a b₀ δ K r ha hδ hδ₁ hr hcurv α L hα hL
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

@@ -54,7 +54,7 @@ theorem measure_abs_passageTime_sub_gt_le_aperture_of_bounds_of_atom_lt_half (F 
           (∫ ω, (passageTime ω 0 (vtx n y) : ℝ) ∂P) - n * slopeCost μ ((y : ℝ) / n) ≤
             C_H * (n : ℝ) ^ ((1 : ℝ) / 3) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPLattice.Provider.measure_abs_passageTime_sub_gt_le_aperture_of_bounds_of_atom_lt_half F hexp hatom P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
