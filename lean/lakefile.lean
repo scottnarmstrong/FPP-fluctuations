@@ -31,7 +31,7 @@ require AhlbergHoffman from git
 -- The package `identification` brings the two packages it joins, `lean` (KPZDirectedLandscape) and
 -- `contrib/DirectedLandscapeDOV` (PathLaws), from the same commit.
 require KPZIdentification from git
-  "https://github.com/scottnarmstrong/KPZ-directed-landscape.git" @ "cb3fac1e8709395a53f11df47c75cae1346a152f" / "identification"
+  "https://github.com/scottnarmstrong/KPZ-directed-landscape.git" @ "997166f566426953ff0d95b3c1f21e8453b05217" / "identification"
 
 @[default_target]
 lean_lib «FPPFluctuations» where

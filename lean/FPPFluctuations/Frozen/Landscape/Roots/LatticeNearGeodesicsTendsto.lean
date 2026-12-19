@@ -88,7 +88,7 @@ theorem lattice_nearGeodesics_tendsto (F : Measure ℝ≥0)
                     fun i => walkColumnTrace n (θ n) (units (θ n)) (sel n i w) (s i) (t i))))
                 atTop (𝓝 ν) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPFluctuations.Landscape.Provider.lattice_nearGeodesics_tendsto F hexp huse₀ huse P hP g hg Λ hΛ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
