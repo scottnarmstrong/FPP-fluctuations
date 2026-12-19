@@ -50,7 +50,7 @@ theorem dov_wedgeTest_det_martingale_and_airytest
         ∂((dovFieldLaw Λ : Measure Field).prod (ν : Measure C(ℝ, ℝ))) =
         ENNReal.ofReal (Real.exp ((lam ^ 3 + mu ^ 3) / 3)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPFluctuations.Landscape.Provider.dov_wedgeTest_det_martingale_and_airytest Λ hΛ ν hν
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

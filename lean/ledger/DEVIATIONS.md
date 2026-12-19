@@ -19,6 +19,7 @@ from the print; say why every consumer is unaffected or the extra is proved).
 
 | # | Where | What replaces the printed argument | Reason and cost | Status |
 |---|---|---|---|---|
+| DR-1 | `Landscape/Converse/` (landscape.tex l.757–767, proof of Corollary 6.3) | The paper checks the Brownian criterion for the landscape from estimates of Dauvergne–Ortmann–Virág and Brownian invariance. Here the lattice laws for uniform weights on [0,1] converge to the landscape (A-K3′ and A-K4), and A-K3′ gives the criterion for their limit. | The cited estimates are not needed in Lean. The statement is the same, but the Lean proof is not independent of the lattice application, as the paper remarks (l.746) its proof is. | RULED (D-28, author) |
 
 ## Readings of undetermined text
 
