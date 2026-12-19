@@ -24,7 +24,7 @@ open KPZDirectedLandscape
 theorem isDLLaw_of_continuum_criterion (μ : FieldLaw)
     (hμ : continuum_criterion μ) : IsDLLaw μ :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPFluctuations.Landscape.Provider.isDLLaw_of_continuum_criterion μ hμ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
