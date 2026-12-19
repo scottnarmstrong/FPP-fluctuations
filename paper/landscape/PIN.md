@@ -1,0 +1,1 @@
+Pinned 2026-12-19 from research/archive/20261213T175129Z (Bitcoin-timestamped there: landscape.tex.ots, SHA256SUMS.ots). Byte-identical to the archived files; landscape.tex is the source revision every landscape anchor records (sha256 6fddd2ef…). Scope rule D-27.
