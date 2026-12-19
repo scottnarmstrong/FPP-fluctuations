@@ -3763,6 +3763,61 @@
     "frozen_paths": [],
     "audit_paths": []
    }
+  },
+  {
+   "id": "thm_lattice_A-L8D_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-19",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-26",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:efd07f9f7f52dc1aa1480f3f418c9001a15a0aef7a314dba2f393d2c5f434491",
+    "range": "regularity.tex:159-161,254-318 (derived corollary, D-26)"
+   },
+   "contract": {
+    "id": "fpp.lattice.A-L8D",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Lattice/MeasureSubPassageTimeGtLeOfLowerBoundOfAtomLtHalf.lean",
+   "export": "FPPLattice.measure_sub_passageTime_gt_le_of_lowerBound_of_atom_lt_half",
+   "implementation": {
+    "module": "FPPFluctuations.Provider.Lattice.MeasureSubPassageTimeGtLeOfLowerBoundOfAtomLtHalf",
+    "export": "FPPLattice.Provider.measure_sub_passageTime_gt_le_of_lowerBound_of_atom_lt_half"
+   },
+   "split_policy": {
+    "source_group": "fpp.lattice.regularity.lowertail",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-26"
+   },
+   "abi_sha256": "316335f7a76c3d1fc4c69e08408b41576e65cc4e25a78333b84c6b94e989188a",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/MinWeight.lean",
+     "sha256": "47cc98f57bca913340b3b4d4095b51cdb722368e5b2e5edd2dfc52aa2af4cbf0"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Pt2.lean",
+     "sha256": "d255b52f971200e24b614457a7de740383c95d6cbcf3fd42ae3788dc60c82619"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/SlopeCost.lean",
+     "sha256": "f7e485dc03093a58f4c251626e183e9038338a4535da21a796b59783271abc81"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Vtx.lean",
+     "sha256": "2cc4a8f7f7f1af8008336dc38fea079f8bede245dc3d30a64abf5057ed63b426"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "f618998037ece4f8a97ac4d33a271ea316e695ba1afbb5bf66a52bbce3abb309",
+   "suffix_sha256": "9067539481ee0e1477c5cc23572f354149b8f3bc887f5282caf875c94999524d",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
   }
  ]
 }
