@@ -3514,7 +3514,7 @@
    },
    "source": {
     "revision": "sha256:6fddd2efcf0a2d4c727938a1daa426357fb8b99ec6182eb9c5dface90cfb9e74",
-    "range": "landscape.tex:123–154,176–229,1081–1083"
+    "range": "landscape.tex:123–130,149–152,176–229,1081–1083 (149–152 finite wedges only; 1082 first three sentences)"
    },
    "contract": {
     "id": "fpp.landscape.A-K3prime",
