@@ -93,7 +93,7 @@ theorem lattice_airy_row_and_one_point_moments (F : Measure ℝ≥0)
                 b n ^ 2 * n23 n * variance id (χ : Measure ℝ)) / n23 n) atTop
               (𝓝 0) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPFluctuations.Landscape.Provider.lattice_airy_row_and_one_point_moments F hexp huse₀ huse P hP g hg
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
