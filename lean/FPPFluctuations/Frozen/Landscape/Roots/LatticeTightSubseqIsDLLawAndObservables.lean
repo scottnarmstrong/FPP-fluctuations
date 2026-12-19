@@ -86,7 +86,7 @@ theorem lattice_tight_subseq_isDLLaw_and_observables (F : Measure ℝ≥0)
               (∀ ν : FieldLaw, IsDLLaw ν → observe ν = observe μ) →
               Tendsto (observe ∘ laws) atTop (𝓝 (observe μ)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPFluctuations.Landscape.Provider.lattice_tight_subseq_isDLLaw_and_observables F hexp huse₀ huse P hP g hg
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
