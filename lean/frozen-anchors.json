@@ -5585,6 +5585,120 @@
     "frozen_paths": [],
     "audit_paths": []
    }
+  },
+  {
+   "id": "def_landscape_brownianTest_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-19",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-32",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:6fddd2efcf0a2d4c727938a1daa426357fb8b99ec6182eb9c5dface90cfb9e74",
+    "range": "landscape.tex:252-258"
+   },
+   "contract": {
+    "id": "fpp.landscape.def.brownianTest",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Landscape/Defs/BrownianTest.lean",
+   "export": "FPPFluctuations.Landscape.brownianTest",
+   "split_policy": {
+    "source_group": "fpp.landscape.def.brownianTest",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-32"
+   },
+   "abi_sha256": "fffcc149781b10b698208b73f17958bd036368ee61b0eb9b4ee68e511b3a40f7",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "975d959393c42871b6dc054bc328a7d9b8206461c7e4ca548f6e43f33fb8bbb8"
+  },
+  {
+   "id": "def_landscape_wedgeTest_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-19",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-32",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:6fddd2efcf0a2d4c727938a1daa426357fb8b99ec6182eb9c5dface90cfb9e74",
+    "range": "landscape.tex:225-229,600-606"
+   },
+   "contract": {
+    "id": "fpp.landscape.def.wedgeTest",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Landscape/Defs/WedgeTest.lean",
+   "export": "FPPFluctuations.Landscape.wedgeTest",
+   "split_policy": {
+    "source_group": "fpp.landscape.def.wedgeTest",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-32"
+   },
+   "abi_sha256": "bea51bd9ca66cfddb040f60a1c5374f242658c3f033c2fe1a0e12865ce3552ee",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Landscape/Defs/BrownianTest.lean",
+     "sha256": "975d959393c42871b6dc054bc328a7d9b8206461c7e4ca548f6e43f33fb8bbb8"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "7960d0f08dee1bed73773c18019612002f252a7d1cdfe7c954af5a30768f450d"
+  },
+  {
+   "id": "thm_landscape_cor_intrinsic_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-19",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-32",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:6fddd2efcf0a2d4c727938a1daa426357fb8b99ec6182eb9c5dface90cfb9e74",
+    "range": "landscape.tex:744-755"
+   },
+   "contract": {
+    "id": "fpp.landscape.corIntrinsic",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Landscape/Roots/DovWedgeTestDetMartingaleAndAirytest.lean",
+   "export": "FPPFluctuations.Landscape.dov_wedgeTest_det_martingale_and_airytest",
+   "implementation": {
+    "module": "FPPFluctuations.Provider.Landscape.DovWedgeTestDetMartingaleAndAirytest",
+    "export": "FPPFluctuations.Landscape.Provider.dov_wedgeTest_det_martingale_and_airytest"
+   },
+   "split_policy": {
+    "source_group": "fpp.landscape.corIntrinsic",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-32"
+   },
+   "abi_sha256": "c3ffa8f96d19cfb735880d6bc55a33a0185d604eeedd1837737cdb0ae7fd0569",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Landscape/Defs/BrownianTest.lean",
+     "sha256": "975d959393c42871b6dc054bc328a7d9b8206461c7e4ca548f6e43f33fb8bbb8"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Landscape/Defs/IsTwoSidedWienerVar2.lean",
+     "sha256": "ab97462e4bb3e07748659ffac23d08665ecb4ef5ef4f5996a5b1ad29aeabba55"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Landscape/Defs/WedgeTest.lean",
+     "sha256": "7960d0f08dee1bed73773c18019612002f252a7d1cdfe7c954af5a30768f450d"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "c7b70a59642530b5cbd644b525192b4af868f9e51c94edca3453598e6eb21de2",
+   "suffix_sha256": "7d67116358005d53aa93861156aa2b80c0922a02964e28b4dc79c45b88c728a7",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
   }
  ]
 }
