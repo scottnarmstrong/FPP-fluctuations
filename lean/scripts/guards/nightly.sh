@@ -79,7 +79,7 @@ from pathlib import Path
 m = json.loads(Path("lake-manifest.json").read_text())
 d = Path(m.get("packagesDir", ".lake/packages"))
 for p in m["packages"]:
-    if not (d / p["name"]).is_dir():
+    if not (Path(p["dir"]) if p.get("type") == "path" else d / p["name"]).is_dir():
         raise SystemExit("missing dependency: " + p["name"])
 ' || fail dependencies
 

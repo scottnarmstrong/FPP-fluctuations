@@ -135,6 +135,20 @@ class Imports(unittest.TestCase):
         root = self.make({"Proj/A.lean": "module\nimport KPZDirectedLandscape\n"})
         self.assertEqual(self.errs(root), ["Proj/A.lean:2:disallowed-import:KPZDirectedLandscape"])
 
+    def test_path_package_libraries_allowed(self):
+        # KPZIdentification brings PathLaws in a package given by its directory, not by name.
+        root = self.make({"Proj/A.lean": "module\npublic import PathLaws.Frozen.X\n"})
+        self.assertEqual(self.errs(root), ["Proj/A.lean:2:disallowed-import:PathLaws.Frozen.X"])
+        rel = ".lake/packages/KPZIdentification/identification/../contrib/DOV"
+        d = root / rel
+        (root / ".lake/packages/KPZIdentification/identification").mkdir(parents=True)
+        d.mkdir(parents=True)
+        (d / "lakefile.lean").write_text("lean_lib PathLaws where\n  globs := #[.andSubmodules `PathLaws]\n")
+        manifest = json.loads((root / "lake-manifest.json").read_text())
+        manifest["packages"].append({"type": "path", "name": "DirectedLandscapeDOV", "dir": rel})
+        (root / "lake-manifest.json").write_text(json.dumps(manifest))
+        self.assertEqual(self.errs(root), [])
+
     def test_unreviewed_external_library_refused(self):
         pkgs = {**PKGS, "mathlib": ("lakefile.lean", PKGS["mathlib"][1] + "\nlean_lib Unreviewed\n")}
         root = self.make({"Proj/A.lean": "module\nimport Unreviewed.Foo\n"}, pkgs=pkgs)

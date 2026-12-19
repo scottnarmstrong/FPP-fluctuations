@@ -1,45 +1,17 @@
-{
- "version": "1.2.0",
+{"version": "1.2.0",
  "packagesDir": ".lake/packages",
- "packages": [
-  {
-   "url": "https://github.com/scottnarmstrong/KPZ-directed-landscape.git",
+ "packages":
+ [{"url": "https://github.com/scottnarmstrong/KPZ-directed-landscape.git",
    "type": "git",
-   "subDir": "lean",
+   "subDir": "identification",
    "scope": "",
-   "rev": "9facc8a2301391f391fdee6c0897e3b1c270164c",
-   "name": "KPZDirectedLandscape_9facc8a2301391f391fdee6c0897e3b1c270164c",
+   "rev": "cb3fac1e8709395a53f11df47c75cae1346a152f",
+   "name": "KPZIdentification",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "9facc8a2301391f391fdee6c0897e3b1c270164c",
+   "inputRev": "cb3fac1e8709395a53f11df47c75cae1346a152f",
    "inherited": false,
-   "configFile": "lakefile.lean"
-  },
-  {
-   "url": "https://github.com/nitromannitol/FPP-variance.git",
-   "type": "git",
-   "subDir": null,
-   "scope": "",
-   "rev": "95ee324efc21343ba0149ef092418dffaf728ace",
-   "name": "FPPVariance",
-   "manifestFile": "lake-manifest.json",
-   "inputRev": "95ee324efc21343ba0149ef092418dffaf728ace",
-   "inherited": false,
-   "configFile": "lakefile.lean"
-  },
-  {
-   "url": "https://github.com/leanprover-community/mathlib4.git",
-   "type": "git",
-   "subDir": null,
-   "scope": "",
-   "rev": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
-   "name": "mathlib",
-   "manifestFile": "lake-manifest.json",
-   "inputRev": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
-   "inherited": false,
-   "configFile": "lakefile.lean"
-  },
-  {
-   "url": "https://github.com/nitromannitol/FPP-Geodesics.git",
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/nitromannitol/FPP-Geodesics.git",
    "type": "git",
    "subDir": null,
    "scope": "",
@@ -48,10 +20,43 @@
    "manifestFile": "lake-manifest.json",
    "inputRev": "9e730be7ed4d18f8fbc5b5d78447c65f77e258cd",
    "inherited": false,
-   "configFile": "lakefile.lean"
-  },
-  {
-   "url": "https://github.com/leanprover-community/plausible",
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/nitromannitol/FPP-variance.git",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "95ee324efc21343ba0149ef092418dffaf728ace",
+   "name": "FPPVariance",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "95ee324efc21343ba0149ef092418dffaf728ace",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/mathlib4.git",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+   "name": "mathlib",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"type": "path",
+   "scope": "",
+   "name": "DirectedLandscapeDOV",
+   "manifestFile": "lake-manifest.json",
+   "inherited": true,
+   "dir":
+   ".lake/packages/KPZIdentification/identification/../contrib/DirectedLandscapeDOV",
+   "configFile": "lakefile.lean"},
+  {"type": "path",
+   "scope": "",
+   "name": "KPZDirectedLandscape",
+   "manifestFile": "lake-manifest.json",
+   "inherited": true,
+   "dir": ".lake/packages/KPZIdentification/identification/../lean",
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/plausible",
    "type": "git",
    "subDir": null,
    "scope": "leanprover-community",
@@ -60,10 +65,8 @@
    "manifestFile": "lake-manifest.json",
    "inputRev": "main",
    "inherited": true,
-   "configFile": "lakefile.toml"
-  },
-  {
-   "url": "https://github.com/leanprover-community/LeanSearchClient",
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
    "type": "git",
    "subDir": null,
    "scope": "leanprover-community",
@@ -72,10 +75,8 @@
    "manifestFile": "lake-manifest.json",
    "inputRev": "main",
    "inherited": true,
-   "configFile": "lakefile.toml"
-  },
-  {
-   "url": "https://github.com/leanprover-community/import-graph",
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
    "type": "git",
    "subDir": null,
    "scope": "leanprover-community",
@@ -84,10 +85,8 @@
    "manifestFile": "lake-manifest.json",
    "inputRev": "main",
    "inherited": true,
-   "configFile": "lakefile.toml"
-  },
-  {
-   "url": "https://github.com/leanprover-community/ProofWidgets4",
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
    "type": "git",
    "subDir": null,
    "scope": "leanprover-community",
@@ -96,10 +95,8 @@
    "manifestFile": "lake-manifest.json",
    "inputRev": "main",
    "inherited": true,
-   "configFile": "lakefile.lean"
-  },
-  {
-   "url": "https://github.com/leanprover-community/aesop",
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
    "type": "git",
    "subDir": null,
    "scope": "leanprover-community",
@@ -108,10 +105,8 @@
    "manifestFile": "lake-manifest.json",
    "inputRev": "master",
    "inherited": true,
-   "configFile": "lakefile.toml"
-  },
-  {
-   "url": "https://github.com/leanprover-community/quote4",
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
    "type": "git",
    "subDir": null,
    "scope": "leanprover-community",
@@ -120,10 +115,8 @@
    "manifestFile": "lake-manifest.json",
    "inputRev": "master",
    "inherited": true,
-   "configFile": "lakefile.toml"
-  },
-  {
-   "url": "https://github.com/leanprover-community/batteries",
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
    "type": "git",
    "subDir": null,
    "scope": "leanprover-community",
@@ -132,10 +125,8 @@
    "manifestFile": "lake-manifest.json",
    "inputRev": "main",
    "inherited": true,
-   "configFile": "lakefile.toml"
-  },
-  {
-   "url": "https://github.com/leanprover/lean4-cli",
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
    "type": "git",
    "subDir": null,
    "scope": "leanprover",
@@ -144,10 +135,7 @@
    "manifestFile": "lake-manifest.json",
    "inputRev": "v4.35.0-rc2",
    "inherited": true,
-   "configFile": "lakefile.toml"
-  }
- ],
+   "configFile": "lakefile.toml"}],
  "name": "fpp_fluctuations",
  "lakeDir": ".lake",
- "fixedToolchain": false
-}
+ "fixedToolchain": false}

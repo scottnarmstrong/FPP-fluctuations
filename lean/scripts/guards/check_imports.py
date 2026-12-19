@@ -34,7 +34,8 @@ CORE_ROOTS = {"Init", "Std", "Lean"}
 META_ROOTS = {"Lean", "Qq", "Lake"}
 # External imports must belong to a reviewed library in the Lake manifest. Only
 # narrow modules are admitted, including modules of the split KPZ landscape library.
-EXTERNAL_ROOTS = {"Mathlib", "IsotropicVariance", "CurvatureVariance", "AhlbergHoffman", "KPZDirectedLandscape"}
+EXTERNAL_ROOTS = {"Mathlib", "IsotropicVariance", "CurvatureVariance", "AhlbergHoffman", "KPZDirectedLandscape",
+                  "KPZIdentification", "PathLaws"}
 FORBIDDEN_ROOTS = {"Audit", "docs", "AhlbergHoffmanTools", "AhlbergHoffmanAudit",
                    "Batteries", "Aesop", "Plausible", "LeanSearchClient", "ImportGraph", "ProofWidgets", "Cli"}
 _TOKEN = re.compile(rf"({_IDENT}(?:\.{_IDENT})*)|(\S)")
@@ -139,7 +140,9 @@ def external_libraries(root: Path) -> dict[str, set[Path]]:
     result: dict[str, set[Path]] = {}
     pkg_dir = root / manifest.get("packagesDir", ".lake/packages")
     for pkg in packages:
-        directory = pkg_dir / pkg["name"] / (pkg.get("subDir") or "")
+        # A path package (a sibling directory of a pinned package) is given by its directory.
+        directory = (root / pkg["dir"] if pkg.get("type") == "path"
+                     else pkg_dir / pkg["name"] / (pkg.get("subDir") or ""))
         lean_file, toml_file = directory / "lakefile.lean", directory / "lakefile.toml"
         if lean_file.is_file():
             libs = parse_lean_libs(lean_file.read_text(encoding="utf-8"))
