@@ -63,7 +63,7 @@ theorem lattice_two_slopes_tendsto (F : Measure ℝ≥0)
           (Tendsto (fun n => |c n|) atTop atTop →
             Tendsto pairLaw atTop (𝓝 ((dovFieldLaw Λ).prod (dovFieldLaw Λ)))) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPFluctuations.Landscape.Provider.lattice_two_slopes_tendsto F hexp huse₀ huse P hP g hg Λ hΛ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
