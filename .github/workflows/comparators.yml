@@ -1,0 +1,94 @@
+name: Comparators
+
+# Judges each Comparator Solution (lean/Comparator/<Key>/Solution.lean) against
+# its Challenge (lean/Comparator/<Key>/Challenge.lean, written with Mathlib
+# alone) the way the Palomar registry does, with the `lake comparator` that
+# ships in the project's toolchain (lean/Comparator/tools/verify.sh): the
+# Solution must prove theorems whose statements, with their whole dependency
+# closures, are identical to the Challenge's, using only the permitted axioms,
+# and Lean's kernel and the independent kernels NanoDa and con-ron must all
+# accept it. One job per Challenge, in parallel.
+#
+# This workflow builds nothing: it judges the build that a successful "Build
+# and verify" run on main saved, and starts when such a run completes. A
+# manual run judges the most recent build of the commit it runs on.
+"on":
+  workflow_run:
+    workflows: ["Build and verify"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: comparators-${{ github.event.workflow_run.head_branch || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  comparators:
+    name: Comparator ${{ matrix.key }}
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        key:
+          - WhiteNoise
+          - Poisson
+          - WhiteNoiseVariance
+          - PoissonVariance
+          - LatticeL1
+          - LatticeL2
+          - LatticeL3
+          - LatticeL4a
+          - LatticeL4b
+          - LatticeL5
+          - LatticeL6
+          - PlanarP1
+          - PlanarP2
+          - PlanarP3
+          - PlanarP4
+          - Landscape
+    defaults:
+      run:
+        shell: bash
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: ./.github/actions/prepare
+        with:
+          min-free-gib: "60"
+          swap-gib: "24"
+      - uses: ./.github/actions/restore-build
+        with:
+          sha: ${{ github.event.workflow_run.head_sha || github.sha }}
+          run-id: ${{ github.event.workflow_run.id || 'manual' }}
+          run-attempt: ${{ github.event.workflow_run.run_attempt || '0' }}
+
+      # Ubuntu 24.04 restricts the unprivileged user namespaces that the
+      # comparator's sandbox (bubblewrap) needs; the runner is disposable.
+      - name: Install bubblewrap for the comparator's sandbox
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap time >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Run lake comparator
+        timeout-minutes: 330
+        env:
+          KEY: ${{ matrix.key }}
+        run: |
+          status=0
+          /usr/bin/time -v Comparator/tools/verify.sh "$KEY" || status=$?
+          df -h .
+          free -h
+          exit "$status"

@@ -189,6 +189,7 @@ def main() -> int:
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--full", action="store_true")
     g.add_argument("--changed", metavar="BASE_REF")
+    ap.add_argument("--shard", metavar="I/N", help="replay only the modules at positions I, I+N, I+2N, ...")
 
     a = ap.parse_args()
     root = a.root.resolve()
@@ -200,6 +201,14 @@ def main() -> int:
     else:
         mods = changed_modules(root, a.changed)
         print(f"kernel_replay: {len(mods)} changed modules vs {a.changed}")
+    if a.shard:
+        i, n = (int(x) for x in a.shard.split("/"))
+        if not 0 <= i < n:
+            print(f"kernel_replay: bad shard {a.shard}", file=sys.stderr)
+            return 1
+        total = len(mods)
+        mods = sorted(mods)[i::n]
+        print(f"kernel_replay: shard {i}/{n}: {len(mods)} of {total} modules")
     if replay(root, mods) != 0:
         return 1
     print(f"GUARD_OK kernel_replay ({len(mods)} modules)")
