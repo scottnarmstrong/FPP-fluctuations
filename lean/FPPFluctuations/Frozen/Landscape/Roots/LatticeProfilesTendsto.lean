@@ -66,7 +66,7 @@ theorem lattice_profiles_tendsto (F : Measure ℝ≥0)
                   fun i => latticeProfile n chart (θ n) (units (θ n)) (f i) w)))
               atTop (𝓝 ν) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPFluctuations.Landscape.Provider.lattice_profiles_tendsto F hexp huse₀ huse P hP g hg Λ hΛ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
