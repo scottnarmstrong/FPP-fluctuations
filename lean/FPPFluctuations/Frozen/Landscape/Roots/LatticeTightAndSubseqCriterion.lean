@@ -59,7 +59,7 @@ theorem lattice_tight_and_subseq_criterion (F : Measure ℝ≥0)
           ∀ (μ : FieldLaw) (subseq : ℕ+ → ℕ+), StrictMono subseq →
             Tendsto (laws ∘ subseq) atTop (𝓝 μ) → continuum_criterion μ :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPFluctuations.Landscape.Provider.lattice_tight_and_subseq_criterion F hexp huse₀ huse P hP g hg
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
