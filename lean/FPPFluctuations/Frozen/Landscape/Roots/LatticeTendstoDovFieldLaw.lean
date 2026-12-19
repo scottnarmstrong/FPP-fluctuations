@@ -57,7 +57,7 @@ theorem lattice_tendsto_dovFieldLaw (F : Measure ℝ≥0)
           Tendsto (fun n => latticeLaw P n chart (θ n) (units (θ n))) atTop
             (𝓝 (dovFieldLaw Λ)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPFluctuations.Landscape.Provider.lattice_tendsto_dovFieldLaw F hexp huse₀ huse P hP g hg Λ hΛ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
