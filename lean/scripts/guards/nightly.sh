@@ -121,10 +121,10 @@ mv "$work/lakefile.original" lakefile.lean || fail build
 # The sweep and replay exclude the six fixed Comparator modules. Build and check each Solution
 # separately to keep the shared FPPFluctuationsChallenge vocabulary in separate Lean environments.
 if grep -q 'lean_lib «Comparator»' lakefile.lean || [[ -e Comparator ]]; then
-    for key in WhiteNoise Poisson; do
+    for key in WhiteNoise Poisson Landscape; do
         "${runner[@]}" nice -n 5 lake build "Comparator.$key.Solution" || fail comparator
     done
-    for key in WhiteNoise Poisson; do
+    for key in WhiteNoise Poisson Landscape; do
         "${runner[@]}" python3 -E -s -B scripts/guards/comparator_axioms.py --root "$package" --key "$key" || fail comparator
     done
 fi

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Comparator.Landscape.Challenge",
+  "solution_module": "Comparator.Landscape.Solution",
+  "theorem_names": [
+    "FPPFluctuationsChallenge.rescaledField_tendsto_directedLandscape_of_useful"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

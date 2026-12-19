@@ -1,10 +1,11 @@
 # Comparator Challenges
 
-Every root theorem of the repository has a Challenge here: 15 keys. Each Challenge states the theorem using only Mathlib
+Every root theorem of the continuum, lattice and planar papers has a Challenge here (15 keys), and so has
+Theorem A of the landscape paper (`Landscape`). Each Challenge states the theorem using only Mathlib
 and definitions written out in the file; its Solution proves it from the sealed FPPFluctuations theorem. `verify.sh` judges
 each pair with `lake comparator` from the project toolchain, replaying the proof through Lean's kernel and the two bundled
-independent kernels NanoDa and con-ron, as the Palomar registry does. All 15 pass (the 13 added on 13 December 2026 were
-judged at commit `6f263d7`).
+independent kernels NanoDa and con-ron, as the Palomar registry does. The first 15 pass (the 13 added on 13 December 2026
+were judged at commit `6f263d7`); `Landscape`, added on 19 December 2026, has not been judged yet.
 
 | Key | Root | Theorem in `FPPFluctuationsChallenge` |
 | --- | --- | --- |
@@ -23,6 +24,7 @@ judged at commit `6f263d7`).
 | `PlanarP2` | square lattice, tail bound | `measure_abs_passageTime_sub_gt_le_of_useful` |
 | `PlanarP3` | square lattice, C^2 slope cost | `contDiff_two_slopeCost_of_useful` |
 | `PlanarP4` | square lattice, positive Hölder curvature of the limit shape | `curvature_limitShape_pos_holder_of_useful` |
+| `Landscape` | landscape, Theorem A (convergence to the directed landscape) | `rescaledField_tendsto_directedLandscape_of_useful` |
 
 | File in each key's directory | Role |
 | --- | --- |
@@ -68,7 +70,7 @@ stripped for the core-only fixture. JSON overlays are stored as `comparator.json
 
 ## Status of the comparator runs
 
-All 15 keys passed on 2026-12-13 with the toolchain's own `lake comparator`
+The first 15 keys passed on 2026-12-13 with the toolchain's own `lake comparator`
 (`leanprover/lean4:v4.35.0-rc2`, the judge the Palomar registry uses), run by
 [`tools/verify.sh`](tools/verify.sh). `WhiteNoise` and `Poisson` were judged on the tree of commit `fa2304c` plus these
 files, the other 13 keys at commit `6f263d7`. Before each run the Challenge's build outputs were deleted, so the
@@ -92,6 +94,7 @@ accepted by all three kernels (con-ron, NanoDa and Lean's), with the verdict "Yo
 | `LatticeL6` | PASS | 23:43, commit `6f263d7` | 7.5 min |
 | `WhiteNoiseVariance` | PASS | 23:47, commit `6f263d7` | 4 min |
 | `PoissonVariance` | PASS | 23:51, commit `6f263d7` | 3.5 min |
+| `Landscape` | not judged yet | | |
 
 The Challenges depend only on the frozen statements. A change of proof files does not invalidate
 them, but a re-run should precede a release. The independent Challenge audit (refute-first,
@@ -111,6 +114,7 @@ is a hard-linked copy of the dependencies (`cp -al`) works.
 ```sh
 bash Comparator/tools/verify.sh
 bash Comparator/tools/verify.sh WhiteNoise
+bash Comparator/tools/verify.sh Landscape
 ```
 
 With no key the script checks both Solutions. It requires bubblewrap and uses the toolchain's

@@ -51,6 +51,7 @@ COMPARATOR_CHALLENGES: tuple[str, ...] = (
     "Comparator/PlanarP2/Challenge.lean",
     "Comparator/PlanarP3/Challenge.lean",
     "Comparator/PlanarP4/Challenge.lean",
+    "Comparator/Landscape/Challenge.lean",
 )
 # Everything below is derived from the tuple above (never from the tree).
 COMPARATOR_KEYS: tuple[str, ...] = tuple(p.split("/")[1] for p in COMPARATOR_CHALLENGES)
@@ -77,6 +78,7 @@ COMPARATOR_THEOREMS: dict[str, tuple[str, ...]] = {
     "PlanarP2": ("FPPFluctuationsChallenge.measure_abs_passageTime_sub_gt_le_of_useful",),
     "PlanarP3": ("FPPFluctuationsChallenge.contDiff_two_slopeCost_of_useful",),
     "PlanarP4": ("FPPFluctuationsChallenge.curvature_limitShape_pos_holder_of_useful",),
+    "Landscape": ("FPPFluctuationsChallenge.rescaledField_tendsto_directedLandscape_of_useful",),
 }
 COMPARATOR_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 COMPARATOR_LIB_LINES = ("lean_lib «Comparator» where", "  globs := #[.submodules `Comparator]")
