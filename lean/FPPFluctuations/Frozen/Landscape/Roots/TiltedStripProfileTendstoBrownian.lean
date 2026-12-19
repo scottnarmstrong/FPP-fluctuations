@@ -78,7 +78,7 @@ theorem tilted_strip_profile_tendsto_brownian (F : Measure ℝ≥0)
                 IsAdmissibleStripLength ζ (k n) (N n ω)) →
               Tendsto (fun n => Q.map fun ω => X n (N n ω) (W ω)) atTop (𝓝 B) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPFluctuations.Landscape.Provider.tilted_strip_profile_tendsto_brownian F hexp huse₀ huse P hP g hg
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
