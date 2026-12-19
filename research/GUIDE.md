@@ -4,7 +4,7 @@ The [catalogue](README.md) links to the full papers and source files. These are 
 
 ## The current lattice claim
 
-[Exchange v1](archive/20261213T072200Z/exchange.pdf) is a proposed proof for checking. It assumes the useful-law condition below and a finite exponential moment. It claims that $g(t)=\mu(1,t)$ has a positive Hölder continuous second derivative and that the standard deviation of $T(0,z)$ has order $|z|^{1/3}$ uniformly. The key claim is Theorem B on the response to moving a group of starts. [Response](archive/20261213T055914Z/response.tex) supplies the implication from that estimate to the curvature and fluctuation bounds. The proof also depends on the earlier regularity, competition and intersection drafts. The [self-review](AUDIT.md) records the first audit of this chain and two corrections. Independent scrutiny is still needed.
+[Planar v6](archive/20261214T084953Z/planar.pdf) is the 133-page [literature revision](SOURCES.md). The [source file](archive/20261214T084953Z/planar.tex) retains the numbering of Planar v3. Under the useful-law condition below and a finite exponential moment it proposes uniform variance of order $|z|^{2/3}$, mean excess of order $|z|^{1/3}$ and positive Hölder continuous curvature. Page 1 gives the precise assumptions and conclusions. Section 22 states the response formula, Section 23 uses it to deduce the main theorem, and Sections 24–31 give the proposed proof of the formula. The [source map](PLANAR.md) locates the revisions to those sections for checking. The earlier [self-review](AUDIT.md) covers the predecessor papers through Exchange. Independent mathematical scrutiny is still needed.
 
 The scope of the law assumption is significant. For example, take weights 1 and 2, with mass at 1 strictly between the oriented threshold and one. The diagonal is inside a flat edge. The known upper estimate [recalled by Zhang, (1.11)](https://arxiv.org/pdf/math/0512537#page=5) and an elementary lower bound in Exchange Section 7.1 give order-one variance there. The proposed argument leaves out equality at the oriented threshold.
 
@@ -12,22 +12,27 @@ The scope of the law assumption is significant. For example, take weights 1 and 
 
 The archive preserves the originally stamped files. The following corrections concern the proof text.
 
+* In [Planar v2](archive/20261213T142141Z/planar.tex#L4956-L4959) delete the four lines after the first conclusion of (P2) on page 113. They repeat part of the argument immediately above them. This is the only change in [Planar v3](archive/20261213T145302Z/planar.tex#L4943-L4958).
 * In [Planar v1, (23.14)](archive/20261213T124127Z/planar.tex#L3300), [Extended v1](archive/20261213T115242Z/extended.tex#L3769) and [Response v1](archive/20261213T055914Z/response.tex#L410), the left side should read $(n/Q^3) A(p,r\lambda)$. The rescaled function has prefactor $n/Q$, and the second difference at step $rw$ contributes $(r\lambda)^2/(rw)^2=1/Q^2$ since $w=Q\lambda$. At fixed $n$, the same factor cancels between $r$ and $1$ in the following logarithmic ratio.
 * In [Planar v1, proof of Proposition 13.5](archive/20261213T124127Z/planar.tex#L1787), distinguish the target logarithmic exponent $K$ from the exponent $K'$ available in (13.17). Fix $K$, then take $J>K+2$, $M>2J$ and $K'>M+2$. Use $K'$ in the angular estimate and $K$ in the conclusion on the rate function.
 * In [Portal v1, Lemma 2.2](archive/20261213T062625Z/portal.tex#L150), the stopping argument first gives $|P(z)|\le j(D_1+1)W_s$ for the **displacement** $z$ of the path. A single piece can visit both sides of its starting height. First use the cost inequality with displacement for simple paths and extend it to walks by loop erasure. Split a walk at the two visits realizing its transverse extremes, in traversal order. Apply the displacement estimate to the middle piece and the uniform lower bound to the two outer pieces. This gives the stated range estimate on the same event, with $3C$ in place of $C$.
 * In [Ties v1, Section 2, passage-time estimates, item 3](archive/20261213T052836Z/ties.tex#L141), take integer strip lengths $s\ge 2$. At length one, deleting the vertical edges on both faces leaves only horizontal bonds. The applications use large strips.
 
+## The scaling limit
+
+[From planar first-passage percolation to the directed landscape](archive/20261214T084954Z/landscape.pdf) is a separate 30-page manuscript. [Theorem A](archive/20261214T084954Z/landscape.tex#L125-L131) is conditional on the estimates enumerated in Section 7.1 from Planar v6. In particular it uses the comparison of a long tilted strip with Brownian boundary data at multiple starting sites. The [proof map](LANDSCAPE.md) separates these dependencies from the continuum criterion of Theorem B and the determinant martingales for the KPZ fixed point. The scaling is at fixed weight law.
+
 ## Planar isotropic scalar metric
 
 The starting point is [Armstrong and Bou-Rabee, Assumption A](https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf) in dimension two. The density is bounded above and bounded away from zero. It is local in Gaussian white noise or Poisson noise and equivariant under translations and rotations.
 
-1. [Growth v2](archive/20261213T021053Z/growth.tex) contains the proposed upper bound. The cost is centered at the time constant times length. The claim includes a stretched exponential of order $3/2$ at scale $s^{1/3}$.
+1. [Growth v5](archive/20261214T084948Z/growth.pdf) is the 29-page version of the proposed upper bound. The [source](archive/20261214T084948Z/growth.tex) retains the nine sections of the pinned version and includes four figures. Theorem A bounds deviations from $\mu s$ on the scale $s^{1/3}$ with a stretched exponential tail of exponent $3/2$. This includes the error in the mean.
 2. [Separating v2](archive/20261213T021053Z/separating.tex) uses the estimates in Growth and additionally assumes a favorable fixed crossing, denoted by (S). It proposes the matching lower variance bound. The upper bound allows a constant density.
 3. [Overlap v1](archive/20261213T021053Z/overlap.tex) uses the two preceding papers. It treats two copies with the first $i$ slabs shared and subsequent slabs independent. The claim concerns a **mean over slab indices**, at each fixed $K$ and then sufficiently large slab length depending on $K$. It applies to both entrances and exits at the specified cell scale.
 
 ### Reading Growth v2 for formalization
 
-The [pinned source](../paper/growth.tex) and [input map](../docs/INPUT-MAP.md) are separate from this research collection. The following order separates lemmas using a hypothetical sequence of bad scales from unconditional statements.
+The [pinned source](../paper/growth.tex) and [input map](../docs/INPUT-MAP.md) continue to use [Growth v2](archive/20261213T021053Z/growth.tex). The [comparison table](GROWTH.md) links to the corresponding passages in Growth v5. The following order separates lemmas using a hypothetical sequence of bad scales from unconditional statements.
 
 | Sections | Role | Point to check |
 |---|---|---|
@@ -110,6 +115,8 @@ Other files concern Poisson point models and a directed Gaussian action. Their a
 The intermediate typesetting job used a temporary output name subsequently reused for a partial build. This copy recompiles the saved source with the same section selection. The component digests match the earlier build record apart from the final Brownian section, edited after the first rendering. The source starts with the theorem statements, without a title page or a contents page. The timestamp identifies the archived files linked here.
 
 ## Fluctuations and curvature in planar first-passage percolation
+
+[Planar v3](archive/20261213T145302Z/planar.pdf) and its [TeX source](archive/20261213T145302Z/planar.tex) give the corrected second draft. The editorial read of v1 by Fable and the notation read by Opus led to changes throughout, including the corrections above. The second draft keeps both two-sided bounds in (1.1), uses variance notation throughout, and gives the geometric conclusion directly. It includes 15 figures. The [guide to Sections 24–31](PLANAR.md) pairs each of the 47 passages in the first draft with the revised proof and its page numbers. These reviews were for exposition and notation.
 
 [Planar v1](archive/20261213T124127Z/planar.pdf) and its [TeX source](archive/20261213T124127Z/planar.tex) give the 117-page first draft. Page 1 states the hypothesis on the edge law and the main theorem. The introduction explains how a second difference of the time constant measures the cost of a transverse displacement and how two groups of sources enter the proof. The final sections develop the exchange argument for the Brownian comparison. All 12 figures are in the TeX source.
 

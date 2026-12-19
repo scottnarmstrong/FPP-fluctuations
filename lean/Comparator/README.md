@@ -1,11 +1,28 @@
 # Comparator Challenges
 
-These are the two versions of Theorem A in [the pinned draft](../../paper/growth.tex).
+Every root theorem of the repository has a Challenge here: 15 keys. Each Challenge states the theorem using only Mathlib
+and definitions written out in the file; its Solution proves it from the sealed FPPFluctuations theorem. `verify.sh` judges
+each pair with `lake comparator` from the project toolchain, replaying the proof through Lean's kernel and the two bundled
+independent kernels NanoDa and con-ron, as the Palomar registry does. All 15 pass (the 13 added on 13 December 2026 were
+judged at commit `6f263d7`).
 
-| Key | Theorem in `FPPFluctuationsChallenge` |
-| --- | --- |
-| `WhiteNoise` | `lintegral_exp_rpow_passageTime_le_of_isWhiteNoise` |
-| `Poisson` | `lintegral_exp_rpow_passageTime_le_of_isPoissonProcess` |
+| Key | Root | Theorem in `FPPFluctuationsChallenge` |
+| --- | --- | --- |
+| `WhiteNoise` | continuum, Theorem A (white noise) | `lintegral_exp_rpow_passageTime_le_of_isWhiteNoise` |
+| `Poisson` | continuum, Theorem A (Poisson) | `lintegral_exp_rpow_passageTime_le_of_isPoissonProcess` |
+| `WhiteNoiseVariance` | continuum, variance bound (white noise) | `variance_passageTime_le_rpow_of_isWhiteNoise` |
+| `PoissonVariance` | continuum, variance bound (Poisson) | `variance_passageTime_le_rpow_of_isPoissonProcess` |
+| `LatticeL1` | lattice L1, variance exponent bounds | `evariance_passageTime_rpow_bounds_of_atom_lt_half` |
+| `LatticeL2` | lattice L2, C^{1,α} regularity of the time constant | `isC1HolderOnCircle_timeConstant_of_atom_lt_half` |
+| `LatticeL3` | lattice L3, passage-time scale bounds | `passageTime_scaleR_bounds_of_atom_lt_half` |
+| `LatticeL4a` | lattice L4, variance asymptotics from curvature | `evariance_passageTime_asymp_of_secondDiff_of_atom_lt_half` |
+| `LatticeL4b` | lattice L4, curvature from variance | `secondDiff_ge_of_evariance_le_of_atom_lt_half` |
+| `LatticeL5` | lattice L5, tail bound | `measure_abs_passageTime_sub_gt_le_of_bounds_of_atom_lt_half` |
+| `LatticeL6` | lattice L6, curvature implies n^{1/3} | `passageTime_oneThird_of_curvatureBounds_of_atom_lt_half` |
+| `PlanarP1` | square lattice, sd and mean error of order n^{1/3} | `evariance_and_mean_passageTime_oneThird_of_useful` |
+| `PlanarP2` | square lattice, tail bound | `measure_abs_passageTime_sub_gt_le_of_useful` |
+| `PlanarP3` | square lattice, C^2 slope cost | `contDiff_two_slopeCost_of_useful` |
+| `PlanarP4` | square lattice, positive Hölder curvature of the limit shape | `curvature_limitShape_pos_holder_of_useful` |
 
 | File in each key's directory | Role |
 | --- | --- |
@@ -29,18 +46,18 @@ from the Challenge's `IsLocalDensity` to the library's.
 
 ## Guards
 
-The [guard allow-list](../scripts/guards/common.py) pins both Challenge paths and theorem names.
+The [guard allow-list](../scripts/guards/common.py) pins every Challenge path and theorem name.
 The lint and frozen-anchor guards authorize the single `sorry` token in the body of the pinned
 last theorem only when the file has no `admit`, its sibling configuration parses without
 duplicate keys and has the expected modules and theorem name, its permitted axioms are standard,
 NanoDa is enabled in the configuration, and the package uses the exact `Comparator` library
 stanza with no other library rooted there. No source may import a Challenge. The import guard
 also rejects imports of Comparator modules from outside `Comparator/`. The lint guard
-rejects `stop` and `#exit` in all six Comparator files. The two Challenges and their
+rejects `stop` and `#exit` in every Comparator file. The Challenges and their
 configurations are checked even in changed mode.
 
-The project axiom sweep and kernel replay exclude the six fixed modules
-`Comparator.<Key>.{Challenge,SolutionBasic,Solution}` and fail on unexpected Comparator sources.
+The project axiom sweep and kernel replay exclude the fixed modules
+`Comparator.<Key>.{Challenge,SolutionBasic,Solution}` of every key and fail on unexpected Comparator sources.
 The nightly builds each Solution and runs [`comparator_axioms.py`](../scripts/guards/comparator_axioms.py)
 in a separate process per key. Each Solution theorem must depend on exactly `propext`,
 `Classical.choice`, and `Quot.sound`.
@@ -51,16 +68,30 @@ stripped for the core-only fixture. JSON overlays are stored as `comparator.json
 
 ## Status of the comparator runs
 
-Both configurations passed on 2026-12-13 with the toolchain's own `lake comparator`
+All 15 keys passed on 2026-12-13 with the toolchain's own `lake comparator`
 (`leanprover/lean4:v4.35.0-rc2`, the judge the Palomar registry uses), run by
-[`tools/verify.sh`](tools/verify.sh) on the tree of commit `fa2304c` plus these files. Before each run
-the Challenge's build outputs were deleted, so the comparator compiled the Challenge from source
-(Mathlib only) before building any Solution code.
+[`tools/verify.sh`](tools/verify.sh). `WhiteNoise` and `Poisson` were judged on the tree of commit `fa2304c` plus these
+files, the other 13 keys at commit `6f263d7`. Before each run the Challenge's build outputs were deleted, so the
+comparator compiled the Challenge from source (Mathlib only) before building any Solution code. Every Solution was
+accepted by all three kernels (con-ron, NanoDa and Lean's), with the verdict "Your solution is okay!".
 
-| Key | Result | Kernels that accepted the Solution | Wall time | Peak memory |
-| --- | --- | --- | --- | --- |
-| `WhiteNoise` | PASS ("Your solution is okay!") | con-ron, NanoDa, Lean | 7.5 min | 1.3 GB |
-| `Poisson` | PASS ("Your solution is okay!") | con-ron, NanoDa, Lean | 6 min | 1.2 GB |
+| Key | Result | Judged at (UTC) | Wall time |
+| --- | --- | --- | --- |
+| `WhiteNoise` | PASS | 06:25, tree `fa2304c` | 7.5 min |
+| `Poisson` | PASS | 06:31, tree `fa2304c` | 6 min |
+| `PlanarP1` | PASS | 22:26, commit `6f263d7` | 9 min |
+| `PlanarP2` | PASS | 22:35, commit `6f263d7` | 8.5 min |
+| `PlanarP3` | PASS | 22:43, commit `6f263d7` | 8.5 min |
+| `PlanarP4` | PASS | 22:52, commit `6f263d7` | 8.5 min |
+| `LatticeL1` | PASS | 22:59, commit `6f263d7` | 7.5 min |
+| `LatticeL2` | PASS | 23:07, commit `6f263d7` | 7.5 min |
+| `LatticeL3` | PASS | 23:15, commit `6f263d7` | 7.5 min |
+| `LatticeL4a` | PASS | 23:22, commit `6f263d7` | 7.5 min |
+| `LatticeL4b` | PASS | 23:29, commit `6f263d7` | 7 min |
+| `LatticeL5` | PASS | 23:35, commit `6f263d7` | 6 min |
+| `LatticeL6` | PASS | 23:43, commit `6f263d7` | 7.5 min |
+| `WhiteNoiseVariance` | PASS | 23:47, commit `6f263d7` | 4 min |
+| `PoissonVariance` | PASS | 23:51, commit `6f263d7` | 3.5 min |
 
 The Challenges depend only on the frozen statements. A change of proof files does not invalidate
 them, but a re-run should precede a release. The independent Challenge audit (refute-first,

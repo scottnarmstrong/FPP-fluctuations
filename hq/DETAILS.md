@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 13:59 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-14 13:19 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,378 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-14 13:15 | `7deca8707` | KM3-EXTEND |
+| 2026-12-14 13:10 | `969110e1c` | KM2-DETERMINANT-fin |
+| 2026-12-14 13:07 | `df45cab9e` | PINBUMP-9facc8a2 |
+| 2026-12-14 13:04 | `1fec1e5b0` | KM2-DETERMINANT |
+| 2026-12-14 13:00 | `00b444b28` | PINBUMP-f87770ad |
+| 2026-12-14 12:45 | `4ad876cba` | KM3-TAIL |
+| 2026-12-14 12:42 | `d6cc0837d` | KM4-HEIGHT |
+| 2026-12-14 12:41 | `aaf8fedec` | KM4-GROWTH |
+| 2026-12-14 12:40 | `b656e14a1` | GUARD-LAND3 |
+| 2026-12-14 12:38 | `920579058` | KM2-BRACKET-fin |
+| 2026-12-14 12:34 | `e58c719b0` | KM2-BRACKET |
+| 2026-12-14 12:29 | `2fb723f6b` | SEAL-KL1 |
+| 2026-12-14 12:27 | `b58fdfad3` | FINW-15 |
+| 2026-12-14 12:26 | `8199806f5` | KM4-JOIN |
+| 2026-12-14 12:25 | `214c0372d` | KM3-CELLS, KM4-MIXTURE |
+| 2026-12-14 12:24 | `e92a534b3` | FINW-14 |
+| 2026-12-14 12:23 | `f7965818b` | KM4-BPATH-fin |
+| 2026-12-14 12:22 | `0a53c8aa5` | FINW-13 |
+| 2026-12-14 12:21 | `dd8dc46bd` | KM3-FORMULA |
+| 2026-12-14 12:18 | `43395d746` | KM4-REGULAR, KM4-TIGHT-fin |
+| 2026-12-14 12:17 | `b0dd50c0d` | KM1-MARTINGALE, KM1-ZERO, KM2-STEP, KM4-BPATH |
+| 2026-12-14 12:16 | `e9bdd609f` | KM1-GAPS |
+| 2026-12-14 12:12 | `c532e1743` | PINBUMP-47037ecf |
+| 2026-12-14 12:07 | `2614a0770` | KM1-CUBIC, KM2-SHORT |
+| 2026-12-14 12:05 | `87f2f0e2a` | KM4-TIGHT, KM5-ASSEMBLE |
+| 2026-12-14 12:03 | `1c32650dc` | KM1-SPLIT |
+| 2026-12-14 12:01 | `e4f9b69bb` | KM1-ONEFINITE |
+| 2026-12-14 12:01 | `60e36d8b5` | KM1-MARKOV |
+| 2026-12-14 11:59 | `8792b7dab` | KM4-GEOMETRY, KM4-INTERP |
+| 2026-12-14 11:57 | `c2fe47e4c` | KM2-REVEAL |
+| 2026-12-14 11:56 | `882b05b56` | KM1-ONE |
+| 2026-12-14 11:55 | `17315baed` | KM2-COUPLE |
+| 2026-12-14 11:55 | `ff780c030` | KM1-TILT |
+| 2026-12-14 11:52 | `6ce9de036` | KM5-SAMESTART |
+| 2026-12-14 11:51 | `6506bfdb1` | KM3-WINDOW |
+| 2026-12-14 11:50 | `0c9caee60` | KM4-TUBE |
+| 2026-12-14 11:49 | `420721e91` | KM4-SIGMA |
+| 2026-12-14 11:48 | `2285ffb55` | KM5-OBSERVE |
+| 2026-12-14 11:47 | `480dc5c84` | KM2-COMPARE |
+| 2026-12-14 11:45 | `d588f6dca` | KM1-GROUPS, KM5-GRIDLIMIT |
+| 2026-12-14 11:42 | `8856b6ef3` | KM5-DISJOINT |
+| 2026-12-14 11:41 | `24007add3` | KM1-LOGLIMIT, KM4-TUBEPATH |
+| 2026-12-14 11:40 | `6ebe562eb` | KM4-MOVE |
+| 2026-12-14 11:40 | `a7dedd8b2` | KM2-CONFINE |
+| 2026-12-14 11:39 | `06703546e` | KM4-COMPOSE |
+| 2026-12-14 11:38 | `6347386ae` | KM3-STOP |
+| 2026-12-14 11:37 | `27fa5209e` | KM2-UNIFORM |
+| 2026-12-14 11:33 | `118c8e993` | KM1-HALFPLANES |
+| 2026-12-14 11:32 | `9a5bbb132` | KM2-CLIP |
+| 2026-12-14 11:32 | `82b5799df` | KM4-PROBE |
+| 2026-12-14 11:31 | `e76b3c086` | KM1-STABILIZE |
+| 2026-12-14 11:29 | `1d22244e2` | KM4-LENGTH, KM4-SLABS |
+| 2026-12-14 11:25 | `193362b48` | KM1-GRID |
+| 2026-12-14 11:21 | `3429afc55` | KM4-UPPER |
+| 2026-12-14 11:19 | `bb061ae3d` | KM4-LOWER |
+| 2026-12-14 11:18 | `5a2d2a46a` | KM1-TILTLIMIT, KM4-GAUSS |
+| 2026-12-14 11:12 | `cc1bb30f6` | KM4-CUT |
+| 2026-12-14 11:11 | `7094ab5ba` | KM1-LOCALIZE |
+| 2026-12-14 11:08 | `2efb71c34` | KM4-CURRENTGRID, KM4-GLUE |
+| 2026-12-14 11:08 | `4a3da8669` | KM2-BRIDGE |
+| 2026-12-14 11:07 | `18cf68b73` | KM1-WEDGE |
+| 2026-12-14 11:06 | `087ff99e3` | KM4-COVER |
+| 2026-12-14 11:04 | `9739f5fd3` | KM1-NEGATIVE, KM1-POSITIVE |
+| 2026-12-14 11:03 | `41e05e756` | KM5-GRID |
+| 2026-12-14 11:02 | `e25dc0929` | KM4-STATIONARY |
+| 2026-12-14 11:02 | `d66c58c59` | KM1-CUMULANT, KM4-POSITIVITY |
+| 2026-12-14 11:00 | `fc0d65861` | KM1-TESTTAIL |
+| 2026-12-14 10:59 | `ea74347a7` | KM1-REFERENCE |
+| 2026-12-14 10:58 | `21ee6f25c` | KM4-WALK |
+| 2026-12-14 10:56 | `a47fc75ef` | KM4-FLATTAIL |
+| 2026-12-14 10:56 | `09ed1fc93` | KM4-TAYLOR |
+| 2026-12-14 10:55 | `fbc9514a5` | KM4-HITS |
+| 2026-12-14 10:54 | `16abe0fe2` | KM1-DIAGONAL, KM1-GRAPH |
+| 2026-12-14 10:51 | `3e969e87f` | KM5-ADJACENT |
+| 2026-12-14 10:50 | `4749a0aa7` | KM3-CONTOUR |
+| 2026-12-14 10:49 | `574a11925` | KM1-DUAL, KM1-PROFILE |
+| 2026-12-14 10:48 | `a5df3ce1d` | KM1-CLASS |
+| 2026-12-14 10:46 | `af2d093a6` | KM4-STRIP |
+| 2026-12-14 10:45 | `ceb28ec18` | KM1-MOMENT |
+| 2026-12-14 10:44 | `f883f1ff5` | KM1-TEST |
+| 2026-12-14 10:44 | `3e3f90110` | KM1-BACKWARD |
+| 2026-12-14 10:43 | `976bf38bc` | KM4-WINDOW |
+| 2026-12-14 10:42 | `2cd23aa03` | KM4-GRID |
+| 2026-12-14 10:41 | `47253b1fc` | KM1-OUTPUT |
+| 2026-12-14 10:39 | `ce9fbd31a` | KM4-PROFILE |
+| 2026-12-14 10:37 | `6df90a6fc` | KM4-UNITS |
+| 2026-12-14 10:36 | `b21093c21` | KM1-FILTRATION |
+| 2026-12-14 10:34 | `00fc73f09` | KM5-SINGLE |
+| 2026-12-14 10:32 | `26a92bcc6` | KM1-ENVELOPE |
+| 2026-12-14 10:30 | `c39cccbf5` | KM1-ANALYTIC |
+| 2026-12-14 10:29 | `662089432` | KM4-POINT |
+| 2026-12-14 10:28 | `ceec8778b` | KM1-BROWNIANTAIL, KM4-CHART |
+| 2026-12-14 10:22 | `7f6a1a97a` | KM1-ACTION, KM4-NODAL |
+| 2026-12-14 10:21 | `d40fddf6f` | KM1-WIENER |
+| 2026-12-14 10:10 | `6096c3842` | freeze-landscape |
+| 2026-12-14 09:24 | `af812063e` | SPLIT-FPP |
+| 2026-12-14 02:20 | `dabd59841` | KM2-COVARIATION |
+| 2026-12-14 02:06 | `83b8b97ab` | KM2-CONTACT |
+| 2026-12-14 02:05 | `9473720a7` | KM2-DECAY |
+| 2026-12-14 01:59 | `524bd8866` | KM2-RATIO |
+| 2026-12-14 01:57 | `b86f7ad36` | KM2-PARTITION |
+| 2026-12-14 01:50 | `c6c04cb83` | KM2-DERIVATIVE |
+| 2026-12-14 01:49 | `543b2249a` | KM2-ASSOCIATION, KM2-FILL |
+| 2026-12-14 01:47 | `a7ca01930` | KM2-DETALG |
+| 2026-12-14 01:38 | `6f60978c3` | KM2-SQUARE, KM3-SAMPLE |
+| 2026-12-14 01:37 | `94c6ad051` | KM3-COFACTORS |
+| 2026-12-14 01:36 | `a6a4c0447` | KM2-PRODUCT |
+| 2026-12-14 01:35 | `780712ba0` | KM2-EXPAND |
+| 2026-12-14 01:34 | `dd9b44b77` | KM2-FINITE |
+| 2026-12-14 01:33 | `4b6875607` | KM4-MINTEST |
+| 2026-12-14 01:33 | `9fa29efcf` | KM2-LIFT, KM2-TRANSITION |
+| 2026-12-14 01:13 | `53ae7937f` | KP5-DISCRETE |
+| 2026-12-14 01:06 | `b5aaaab5c` | KP5-GAP |
+| 2026-12-14 00:55 | `da4c3dd88` | KP5-BASIS |
+| 2026-12-14 00:42 | `68d59f852` | KP5-TRANSFERTAIL |
+| 2026-12-14 00:40 | `3253bb08a` | GUARD-CHARLIT |
+| 2026-12-14 00:34 | `804c902bf` | KP5-VIRTUAL |
+| 2026-12-14 00:24 | `5a5c60747` | KP2-HIT, KP3-LIMIT |
+| 2026-12-14 00:22 | `3f6b4fce9` | KP3-CDF, KP5-ENCODE |
+| 2026-12-14 00:20 | `2d9897e41` | KP2-SUPPORT |
+| 2026-12-14 00:17 | `12c1d08b2` | KP2-WEIGHT |
+| 2026-12-14 00:16 | `cc9313d3c` | KP3-TRACE, KP5-MARGINAL |
+| 2026-12-14 00:15 | `6e9293917` | KP3-COMPRESSION |
+| 2026-12-14 00:14 | `0d56730d8` | KP2-GLUE |
+| 2026-12-14 00:13 | `1204d8555` | KP6-CLOCK |
+| 2026-12-14 00:13 | `84e257ad4` | STMT-CREDIT |
+| 2026-12-14 00:11 | `288067a3a` | KP1-TIGHTNESS, KP2-CONTACT |
+| 2026-12-14 00:09 | `f139417d0` | KP1-MOVING, KP4-ROWS |
+| 2026-12-14 00:09 | `b3317497a` | KP1-MEANS |
+| 2026-12-14 00:08 | `b78d31dbb` | KP6-PHASE |
+| 2026-12-14 00:07 | `200a0801b` | KP5-ARRAYTAIL, KP6-GRAMSERIES |
+| 2026-12-14 00:07 | `da892289a` | KP2-WIENER |
+| 2026-12-14 00:06 | `8e7171d06` | KP5-LAYER |
+| 2026-12-14 00:06 | `a0593b045` | KP3-FORM |
+| 2026-12-14 00:05 | `d65f23b40` | KP5-POLYHIT |
+| 2026-12-14 00:04 | `ccedd07c3` | KP1-MARGINALS |
+| 2026-12-14 00:01 | `421e074c4` | KP1-INDEP, KP2-MODIFICATION |
+| 2026-12-13 23:59 | `326a0a972` | KP5-SCHUTZ, KP6-GAUSSMAX |
+| 2026-12-13 23:59 | `d2aaead13` | KP2-TAIL, KP5-CONDITIONAL |
+| 2026-12-13 23:58 | `00455e5f3` | KP5-DISCRETES, KP5-REVERSE |
+| 2026-12-13 23:57 | `7268ac26a` | KP3-FOURIER |
+| 2026-12-13 23:56 | `f4c1115c0` | KP5-ROWTAIL |
+| 2026-12-13 23:55 | `a76b484dc` | KP5-SEMIGROUP |
+| 2026-12-13 23:55 | `f5a1b29e2` | KP3-ADMISSIBLE |
+| 2026-12-13 23:53 | `101770966` | KP2-STOP-CREDIT |
+| 2026-12-13 23:51 | `ff25e58fe` | KP5-MASTER, KP5-MINORS |
+| 2026-12-13 23:51 | `bc3b80d28` | KP1-ASCOLI, KP3-GRAM |
+| 2026-12-13 23:49 | `953ede7b6` | KP5-ANTISYM, KP5-FCONTOUR |
+| 2026-12-13 23:48 | `b0c472d4e` | KP2-REFLECT |
+| 2026-12-13 23:47 | `b2faf48a6` | KP5-RIGHTHIT, KP5-SCHUR |
+| 2026-12-13 23:46 | `968fc8081` | KP2-TILT, KP6-WALKMAX |
+| 2026-12-13 23:45 | `514876ed9` | KP3-REAL |
+| 2026-12-13 23:44 | `d08abbcc9` | KP1-HOLDER, KP3-DERIV-R |
+| 2026-12-13 23:43 | `1cf54d320` | KP5-INITIAL |
+| 2026-12-13 23:42 | `52f1a9804` | KP4-FINITE |
+| 2026-12-13 23:41 | `17c2b6c14` | KP5-MOMENTPAIR |
+| 2026-12-13 23:40 | `e74e1f867` | KP3-MATRIX |
+| 2026-12-13 23:40 | `ba94ab70b` | KP2-BRIDGE |
+| 2026-12-13 23:39 | `8c88a4fdd` | KP2-STOP |
+| 2026-12-13 23:37 | `a19875d68` | KP4-RANK |
+| 2026-12-13 23:36 | `8adcbb1d0` | KP1-CHAIN |
+| 2026-12-13 23:35 | `05b4e03bc` | KP2-WINDOW |
+| 2026-12-13 23:34 | `599985347` | KP5-FDIFF |
+| 2026-12-13 23:32 | `454827b1c` | KP2-EXTENSION |
+| 2026-12-13 23:31 | `058a0484b` | KP2-ANCHOR, KP5-BOUNDARY-R |
+| 2026-12-13 23:30 | `4eb98b4b6` | KP5-POLY-R, KP6-CLT |
+| 2026-12-13 23:29 | `b3839ef7f` | KP4-BINET |
+| 2026-12-13 23:28 | `dd0fad878` | KP5-BOUNDARY, KP5-PSIR |
+| 2026-12-13 23:28 | `96504f247` | KP2-FDD |
+| 2026-12-13 23:25 | `310e8bf1a` | KP5-HEIGHT |
+| 2026-12-13 23:23 | `3873c25d8` | KP1-READOUTS |
+| 2026-12-13 23:22 | `7741b974f` | KP5-GENERATOR |
+| 2026-12-13 23:20 | `6dd0bfb98` | KP5-POLY, KP5-QPOWER |
+| 2026-12-13 23:19 | `d5b57c62f` | KP4-LIMIT, KP5-FCOEFF |
+| 2026-12-13 23:19 | `f078f42aa` | KP1-EVALUATION-R |
+| 2026-12-13 23:18 | `db264ac57` | KP1-NETS |
+| 2026-12-13 23:16 | `c91e7c975` | KP5-ARRAY |
+| 2026-12-13 23:15 | `f826cff08` | KP5-PACK |
+| 2026-12-13 23:15 | `c70ebdbe9` | KP2-GRID, KP4-ENVELOPE |
+| 2026-12-13 23:14 | `53944c69f` | KP1-EXHAUSTION |
+| 2026-12-13 23:14 | `76b8141b9` | KP1-EVAL-CREDIT |
+| 2026-12-13 23:13 | `e0db6d9dd` | KP5-LAW |
+| 2026-12-13 23:11 | `5b59d7c35` | KP5-NEWTON |
+| 2026-12-13 23:11 | `6d95ab25c` | KP1-BOXES |
+| 2026-12-13 23:10 | `3e63013c3` | KP4-WEIGHTS |
+| 2026-12-13 23:10 | `3fd546c62` | KP4-HADAMARD |
+| 2026-12-13 23:09 | `11e8008cc` | KP4-CONJUGATION |
+| 2026-12-13 23:07 | `ff01504b0` | KP5-CONFIG |
+| 2026-12-13 23:07 | `ede7bf87a` | KP3-DECAY, KP4-ANDREIEF |
+| 2026-12-13 23:04 | `59a828b61` | KP1-EVALUATION |
+| 2026-12-13 23:03 | `469e25b7e` | KP3-UNITARY |
+| 2026-12-13 23:02 | `e839e0b57` | KP4-THRESHOLDS |
+| 2026-12-13 23:02 | `1fc8f5e42` | KP1-WEAK, KP3-VERTICAL |
+| 2026-12-13 22:58 | `44aebd314` | KP4-CORE |
+| 2026-12-13 22:12 | `d6cce9109` | COMP-LAND |
+| 2026-12-13 20:55 | `6dad346ab` | SEAL-PL2 |
+| 2026-12-13 20:53 | `ccc7a9cb4` | SEAL-PL1 |
+| 2026-12-13 20:52 | `dcfed13ba` | FINW-12 |
+| 2026-12-13 20:43 | `55eba2989` | CX-RESTORE |
+| 2026-12-13 19:37 | `290b74dbb` | CX-OUTSIDE-fin |
+| 2026-12-13 19:33 | `196e8c6e2` | CX-HIT |
+| 2026-12-13 19:23 | `329cfa365` | FINW-11 |
+| 2026-12-13 19:17 | `105b3622e` | CX-SPLICE |
+| 2026-12-13 19:14 | `fd91650da` | CK-CYL |
+| 2026-12-13 19:14 | `8f8b573a9` | CX-TYPA |
+| 2026-12-13 19:13 | `d4809457f` | CK-PROJECT |
+| 2026-12-13 18:56 | `99a7b049f` | CK-RESAMPLE-fin |
+| 2026-12-13 18:55 | `e4d4edfdc` | CJ-ASM-SHAPE |
+| 2026-12-13 18:54 | `edb5b2995` | FINW-10 |
+| 2026-12-13 18:53 | `45d28535f` | CK-RESAMPLE |
+| 2026-12-13 18:52 | `b82d80786` | CX-YMAIN |
+| 2026-12-13 18:51 | `528e2b191` | CJ-GAUSS |
+| 2026-12-13 18:49 | `9836db18a` | CJ-ASM-SIZE-r |
+| 2026-12-13 18:48 | `7b3dbe881` | CJ-SHAPE |
+| 2026-12-13 18:48 | `4ac026ed6` | CF-TWIN-fin |
+| 2026-12-13 18:44 | `6fc07d16c` | CF-TWIN |
+| 2026-12-13 18:43 | `4056a1bec` | CJ-SMOOTH |
+| 2026-12-13 18:42 | `e576e2521` | CJ-BM |
+| 2026-12-13 18:39 | `85e6db0ac` | CJ-MATCH |
+| 2026-12-13 18:32 | `f4aeffd4e` | CJ-ASM-SIZE |
+| 2026-12-13 18:30 | `fb2396858` | CJ-MOVE |
+| 2026-12-13 18:29 | `1fd8a6394` | CJ-ITER |
+| 2026-12-13 18:28 | `c26973e56` | CJ-KAPPA |
+| 2026-12-13 18:23 | `0101d9cca` | CM-MASS |
+| 2026-12-13 18:19 | `d903be391` | CM-VMAIN-fin |
+| 2026-12-13 18:16 | `74ca55d04` | CM-RUNS-fin |
+| 2026-12-13 18:15 | `3e49444df` | CX-RESP, CX-UPPER |
+| 2026-12-13 18:14 | `700688b0c` | CM-GOOD, CX-PRESERVE |
+| 2026-12-13 18:13 | `6cc79a2a4` | CM-VMAIN |
+| 2026-12-13 18:12 | `e109bab67` | CX-NONE |
+| 2026-12-13 18:11 | `56e2c176c` | CM-RUNS |
+| 2026-12-13 18:09 | `80d260982` | CX-TYPB |
+| 2026-12-13 18:07 | `43e41c17a` | CF-NET-fin, CX-FREQ-fin |
+| 2026-12-13 18:05 | `348f1ca2e` | CX-VECTOR |
+| 2026-12-13 18:03 | `e9117f39d` | CM-OLD-fin, CX-FREQ, CX-PROTECT |
+| 2026-12-13 18:02 | `8648d3281` | CF-NET |
+| 2026-12-13 18:00 | `38db29f15` | CX-OUTSIDE |
+| 2026-12-13 17:57 | `f8d2909a6` | CM-OLD, FINW-09 |
+| 2026-12-13 17:54 | `8b5299d81` | CX-EXP |
+| 2026-12-13 17:51 | `10b785de5` | CK-MANY |
+| 2026-12-13 17:50 | `5fe4bdbf4` | CX-CANCEL |
+| 2026-12-13 17:47 | `a0a9dc4c4` | CX-ATTAIN |
+| 2026-12-13 17:47 | `c57f3db94` | FINW-08 |
+| 2026-12-13 17:42 | `11bf6322d` | CM-PRICE |
+| 2026-12-13 17:39 | `499f04ae7` | CK-RATE, CX-YDEFS3 |
+| 2026-12-13 17:38 | `7db87b03d` | CE-CROWD |
+| 2026-12-13 17:37 | `5f3e95ad0` | CK-RENEW |
+| 2026-12-13 17:37 | `d64c45cb3` | CK-LBOX |
+| 2026-12-13 17:35 | `6524b6105` | CK-TOTAL |
+| 2026-12-13 17:34 | `db906e272` | CG-CENTERU |
+| 2026-12-13 17:33 | `f330ebaec` | CF-SEPARATE |
+| 2026-12-13 17:32 | `6410e76ca` | CE-MASS, CG-EQUAL-fin |
+| 2026-12-13 17:30 | `54d72b84b` | CG-GOAL |
+| 2026-12-13 17:29 | `44ce0cabc` | CE-MEANEXCESS |
+| 2026-12-13 17:28 | `6362cabb2` | CG-TRANSFER, CX-SEP |
+| 2026-12-13 17:27 | `24429f2c2` | CC-TWO |
+| 2026-12-13 17:25 | `86deee3ac` | CM-TUBES |
+| 2026-12-13 17:22 | `20f7407f4` | CX-LOCAL, FINW-07 |
+| 2026-12-13 17:22 | `7126d7011` | CC-OBST |
+| 2026-12-13 17:20 | `6da432fa0` | CG-EQUAL |
+| 2026-12-13 17:16 | `fb8cf3573` | FINW-06 |
+| 2026-12-13 17:16 | `621612b7f` | CF-COMPARE |
+| 2026-12-13 17:15 | `0b298ca39` | CM-STRICT |
+| 2026-12-13 17:14 | `6c1db4ed2` | CD-NEGFIN, CM-LATE |
+| 2026-12-13 17:13 | `6d6036897` | CK-MAKE, CM-REPAIR, CX-YDEFS2 |
+| 2026-12-13 17:13 | `7d391647d` | CC-SHRINK, CE-POSLEM |
+| 2026-12-13 17:11 | `d138c8730` | CC-LOSS |
+| 2026-12-13 17:10 | `400c9fc2a` | CM-LONG |
+| 2026-12-13 17:08 | `555fd1229` | CB-TUBE, CC-DETOUR |
+| 2026-12-13 17:07 | `cffb6988b` | CB-POSVANISH |
+| 2026-12-13 17:04 | `c1396bda0` | CE-VARIATION |
+| 2026-12-13 17:02 | `e576d7ff1` | CK-MOMENT |
+| 2026-12-13 16:56 | `4d2907d8c` | CC-SAVE, CM-ENDS |
+| 2026-12-13 16:55 | `eb4a593a0` | CD-WINFIN |
+| 2026-12-13 16:55 | `71ca70304` | CC-CLIP |
+| 2026-12-13 16:51 | `910e4e524` | CJ-JOIN |
+| 2026-12-13 16:50 | `919482988` | CE-ROOT, CG-JOINED |
+| 2026-12-13 16:50 | `fef77eadc` | CB-CENTRAL |
+| 2026-12-13 16:49 | `cb12b6d23` | CD-INPUTS |
+| 2026-12-13 16:47 | `74e7bed81` | CG-ONE, CG-WHOLE |
+| 2026-12-13 16:47 | `303b6e8fa` | CC-PIN |
+| 2026-12-13 16:45 | `2bc45bd17` | CJ-REPAIR |
+| 2026-12-13 16:43 | `bc16916ff` | CC-ORIENT |
+| 2026-12-13 16:41 | `b8a6fe0c7` | CC-ITER, CG-CENTER |
+| 2026-12-13 16:38 | `8f925ca48` | CX-XDEFS |
+| 2026-12-13 16:33 | `46d90e6a9` | CG-COMPACT |
+| 2026-12-13 16:31 | `b847e66d5` | CB-DET, CG-TEL |
+| 2026-12-13 16:24 | `b2ed360e0` | CG-CONTRACT |
+| 2026-12-13 16:23 | `d175ffc22` | CF-BOX |
+| 2026-12-13 16:22 | `51852efe2` | CC-SAME, CG-OPTIONS |
+| 2026-12-13 16:19 | `f9ebafb68` | CJ-LOC |
+| 2026-12-13 16:16 | `01d66e72d` | CE-POSITIVE |
+| 2026-12-13 16:15 | `a7b3a8240` | CC-ALLC, CJ-CRUDE |
+| 2026-12-13 16:13 | `1f997fe90` | CK-TRIAL, CX-YDEFS |
+| 2026-12-13 16:13 | `651812a48` | CB-ZERO |
+| 2026-12-13 16:12 | `6ce56f954` | CC-WIDTH |
+| 2026-12-13 16:11 | `f46cc2e49` | CK-EFFECT |
+| 2026-12-13 16:10 | `4d2dba485` | CC-SHAPE |
+| 2026-12-13 16:10 | `cc32eeca7` | CC-FINAL |
+| 2026-12-13 16:06 | `2eb250daf` | CX-COUNT |
+| 2026-12-13 16:05 | `c6d631726` | CE-COST |
+| 2026-12-13 16:04 | `228daefa1` | CX-DECIDE |
+| 2026-12-13 16:04 | `d8c96202e` | CC-SIDE, CM-UNITS |
+| 2026-12-13 15:59 | `b80b32168` | CG-ENDS, CM-PRESC |
+| 2026-12-13 15:59 | `e0d9e762c` | CB-TIGHT |
+| 2026-12-13 15:58 | `395910c8a` | CG-SHORT |
+| 2026-12-13 15:56 | `10240a183` | CB-LOCALFIX, CG-LABELS |
+| 2026-12-13 15:55 | `01dba7d89` | CG-FREQ |
+| 2026-12-13 15:55 | `6452da4d6` | CA-MAIN-fin, CG-ATTAIN |
+| 2026-12-13 15:54 | `c74146d7b` | CK-ODEFS |
+| 2026-12-13 15:51 | `c2a5f60db` | CC-STRIP |
+| 2026-12-13 15:50 | `02c6260dc` | CA-ITER |
+| 2026-12-13 15:49 | `b2c0101f8` | CA-INIT, CE-ROUGH |
+| 2026-12-13 15:48 | `f75b80ea6` | CD-ADM |
+| 2026-12-13 15:46 | `22555e0c6` | CK-DEFS |
+| 2026-12-13 15:45 | `9ea2268c2` | CA-TILT |
+| 2026-12-13 15:43 | `f88e4e6dc` | CE-MANY |
+| 2026-12-13 15:42 | `9cf5f80f0` | CA-RATE |
+| 2026-12-13 15:41 | `660303cbf` | CJ-LAYER |
+| 2026-12-13 15:38 | `e0eebd640` | CB-LOCAL-fin, CJ-TILTS |
+| 2026-12-13 15:37 | `548883d59` | CE-ALLWALK |
+| 2026-12-13 15:36 | `593371ad2` | CG-DEFS |
+| 2026-12-13 15:36 | `716600367` | CB-LOWER, CE-STRIP |
+| 2026-12-13 15:34 | `9b93e0bd3` | CB-LOCAL, CV-STRICT-fin |
+| 2026-12-13 15:33 | `86a95122a` | CE-COMPACT |
+| 2026-12-13 15:31 | `a8ab98432` | CV-COUNT, CV-STRICT |
+| 2026-12-13 15:31 | `3e9b1c06b` | CC-ANGLE, CE-SCALE |
+| 2026-12-13 15:29 | `28fdc8070` | CE-DOUBLE |
+| 2026-12-13 15:28 | `9acb0addb` | CJ-DEFS |
+| 2026-12-13 15:25 | `d6ee56dda` | CB-FORCE |
+| 2026-12-13 15:24 | `fb1d93cad` | CD-NATFIN |
+| 2026-12-13 15:22 | `a5ee7c984` | CF-CONTROL |
+| 2026-12-13 15:21 | `837203ea6` | CU-VDBK |
+| 2026-12-13 15:21 | `d32c24284` | CA-MAIN |
+| 2026-12-13 15:19 | `a860a9105` | CC-CONE |
+| 2026-12-13 15:19 | `2a189ad8d` | CB-TRIM, CB-UPPER |
+| 2026-12-13 15:18 | `d79902f54` | CA-BASIC, CB-CELL |
+| 2026-12-13 15:17 | `f1bcdb7b5` | CD-SWAP |
+| 2026-12-13 15:15 | `90792a2bd` | CB-LARGE, CB-SMOOTH |
+| 2026-12-13 15:13 | `a603d15b1` | CE-FLOW, CV-MODU |
+| 2026-12-13 15:13 | `3f57334d3` | CA-HATOM, CX-LIST |
+| 2026-12-13 15:10 | `6a77512b8` | CX-INVOL, CX-SWAP |
+| 2026-12-13 15:09 | `4982e92c3` | CF-GCOV, CM-GLUE, CU-SHARP |
+| 2026-12-13 15:09 | `d3d84b915` | CB-FRAME |
+| 2026-12-13 15:08 | `92427fb2c` | CZ-PRED |
+| 2026-12-13 15:06 | `9a28edf77` | CB-PAIR, CV-MODB |
+| 2026-12-13 15:03 | `14e16716f` | CZ-LAYER |
+| 2026-12-13 15:02 | `b54f0fa84` | CF-DECOUPLE |
+| 2026-12-13 15:01 | `df0d9b577` | CD-SMALLN, CF-GDENS |
+| 2026-12-13 15:00 | `fa0b02663` | CD-COUPLE |
+| 2026-12-13 15:00 | `b4eaf636e` | CA-MONGE |
+| 2026-12-13 14:59 | `602bb029e` | CZ-CHANGE, CZ-SAMPLE |
+| 2026-12-13 14:59 | `bd28d33af` | CF-GSHIFT, CU-EXPLORE |
+| 2026-12-13 14:56 | `3d60695db` | CB-RECORD |
+| 2026-12-13 14:52 | `62b320a1d` | CU-RUNS |
+| 2026-12-13 14:51 | `89a214738` | CM-DEFS |
+| 2026-12-13 14:50 | `514871164` | CV-BOX, CV-RENORM |
+| 2026-12-13 14:50 | `5ecc064a1` | CC-DEFS, CF-GWALK |
+| 2026-12-13 14:46 | `db5116182` | CE-LPDUAL, CV-HIGHWAY |
+| 2026-12-13 14:46 | `f83b0010c` | CC-DUAL |
+| 2026-12-13 14:44 | `b15d8e13e` | CZ-USEFUL-fin |
+| 2026-12-13 14:42 | `439107f9b` | CV-HALF |
+| 2026-12-13 14:41 | `a99d29ca8` | CZ-COND |
+| 2026-12-13 14:41 | `d272b7b2d` | CB-SCALES, CU-DEF |
+| 2026-12-13 14:41 | `321e3a7e2` | CA-DEFS |
+| 2026-12-13 14:39 | `a7064050e` | CB-SHAPE |
+| 2026-12-13 14:38 | `44f0922d6` | CV-BASE, LEDGER-PL1 |
+| 2026-12-13 14:37 | `66e0ea476` | CE-DEFS |
+| 2026-12-13 14:34 | `e8d0a6fe5` | CZ-USEFUL |
+| 2026-12-13 14:34 | `a46e5f318` | CZ-DEFS |
+| 2026-12-13 14:25 | `196d26956` | FREEZE-PL |
+| 2026-12-13 14:13 | `fe5565c8d` | CZ-PIN |
 | 2026-12-13 11:44 | `c77161186` | SEAL-LAT3 |
 | 2026-12-13 11:42 | `00fb43090` | ASM-L6D |
 | 2026-12-13 11:39 | `688c0ac82` | SEAL-LAT2 |
@@ -382,33 +754,240 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
-| 2026-12-13 13:57 | 204,810 | 1276 |
-| 2026-12-13 13:55 | 204,810 | 1276 |
-| 2026-12-13 13:53 | 204,810 | 1276 |
-| 2026-12-13 13:51 | 204,810 | 1276 |
-| 2026-12-13 13:49 | 204,810 | 1276 |
-| 2026-12-13 13:47 | 204,810 | 1276 |
-| 2026-12-13 13:45 | 204,810 | 1276 |
-| 2026-12-13 13:43 | 204,810 | 1276 |
-| 2026-12-13 13:41 | 204,810 | 1276 |
-| 2026-12-13 13:39 | 204,810 | 1276 |
-| 2026-12-13 13:37 | 204,810 | 1276 |
-| 2026-12-13 13:36 | 204,810 | 1276 |
-| 2026-12-13 13:36 | 204,810 | 1276 |
-| 2026-12-13 13:34 | 204,810 | 1276 |
-| 2026-12-13 13:32 | 204,810 | 1276 |
-| 2026-12-13 13:30 | 204,810 | 1276 |
-| 2026-12-13 13:28 | 204,810 | 1276 |
-| 2026-12-13 13:26 | 204,810 | 1276 |
-| 2026-12-13 13:24 | 204,810 | 1276 |
-| 2026-12-13 13:22 | 204,810 | 1276 |
-| 2026-12-13 13:20 | 204,810 | 1276 |
-| 2026-12-13 13:18 | 204,810 | 1276 |
-| 2026-12-13 13:16 | 204,810 | 1276 |
-| 2026-12-13 13:14 | 204,810 | 1276 |
-| 2026-12-13 13:12 | 204,810 | 1276 |
-| 2026-12-13 13:11 | 204,810 | 1276 |
-| 2026-12-13 13:10 | 204,810 | 1276 |
-| 2026-12-13 13:09 | 204,810 | 1276 |
-| 2026-12-13 13:08 | 204,810 | 1276 |
-| 2026-12-13 13:06 | 204,810 | 1276 |
+| 2026-12-14 13:17 | 426,343 | 2648 |
+| 2026-12-14 13:15 | 426,343 | 2648 |
+| 2026-12-14 13:13 | 426,343 | 2648 |
+| 2026-12-14 13:11 | 426,343 | 2648 |
+| 2026-12-14 13:09 | 426,343 | 2648 |
+| 2026-12-14 13:07 | 426,343 | 2648 |
+| 2026-12-14 13:06 | 426,343 | 2648 |
+| 2026-12-14 13:05 | 426,343 | 2648 |
+| 2026-12-14 13:03 | 426,343 | 2648 |
+| 2026-12-14 13:01 | 426,343 | 2648 |
+| 2026-12-14 12:59 | 426,343 | 2648 |
+| 2026-12-14 12:57 | 426,343 | 2648 |
+| 2026-12-14 12:55 | 426,343 | 2648 |
+| 2026-12-14 12:53 | 426,343 | 2648 |
+| 2026-12-14 12:50 | 426,343 | 2648 |
+| 2026-12-14 12:48 | 426,343 | 2648 |
+| 2026-12-14 12:46 | 426,343 | 2648 |
+| 2026-12-14 12:45 | 426,343 | 2648 |
+| 2026-12-14 12:44 | 426,343 | 2648 |
+| 2026-12-14 12:42 | 426,343 | 2648 |
+| 2026-12-14 12:40 | 426,343 | 2648 |
+| 2026-12-14 12:38 | 426,343 | 2648 |
+| 2026-12-14 12:36 | 426,343 | 2648 |
+| 2026-12-14 12:34 | 426,343 | 2648 |
+| 2026-12-14 12:32 | 426,343 | 2648 |
+| 2026-12-14 12:30 | 426,343 | 2648 |
+| 2026-12-14 12:28 | 426,343 | 2648 |
+| 2026-12-14 12:26 | 426,343 | 2648 |
+| 2026-12-14 12:24 | 426,343 | 2648 |
+| 2026-12-14 12:21 | 426,343 | 2648 |
+
+## Planar campaign packets (branch `planar`)
+
+| Packet | Block | Status |
+|---|---|---|
+| CA-BASIC | A | ✅ proved |
+| CA-DEFS | A | ✅ proved |
+| CA-HATOM | A | ✅ proved |
+| CA-INIT | A | ✅ proved |
+| CA-ITER | A | ✅ proved |
+| CA-MAIN | A | ✅ proved |
+| CA-MONGE | A | ✅ proved |
+| CA-RATE | A | ✅ proved |
+| CA-TILT | A | ✅ proved |
+| CB-CELL | B | ✅ proved |
+| CB-CENTRAL | B | ✅ proved |
+| CB-DET | B | ✅ proved |
+| CB-FORCE | B | ✅ proved |
+| CB-FRAME | B | ✅ proved |
+| CB-LARGE | B | ✅ proved |
+| CB-LOCAL | B | ✅ proved |
+| CB-LOCALFIX | B | ✅ proved |
+| CB-LOWER | B | ✅ proved |
+| CB-PAIR | B | ✅ proved |
+| CB-POSVANISH | B | ✅ proved |
+| CB-RECORD | B | ✅ proved |
+| CB-SCALES | B | ✅ proved |
+| CB-SHAPE | B | ✅ proved |
+| CB-SMOOTH | B | ✅ proved |
+| CB-TIGHT | B | ✅ proved |
+| CB-TRIM | B | ✅ proved |
+| CB-TUBE | B | ✅ proved |
+| CB-UPPER | B | ✅ proved |
+| CB-ZERO | B | ✅ proved |
+| CC-ALLC | C | ✅ proved |
+| CC-ANGLE | C | ✅ proved |
+| CC-CLIP | C | ✅ proved |
+| CC-CONE | C | ✅ proved |
+| CC-DEFS | C | ✅ proved |
+| CC-DETOUR | C | ✅ proved |
+| CC-DUAL | C | ✅ proved |
+| CC-FINAL | C | ✅ proved |
+| CC-ITER | C | ✅ proved |
+| CC-LOSS | C | ✅ proved |
+| CC-OBST | C | ✅ proved |
+| CC-ORIENT | C | ✅ proved |
+| CC-PIN | C | ✅ proved |
+| CC-SAME | C | ✅ proved |
+| CC-SAVE | C | ✅ proved |
+| CC-SHAPE | C | ✅ proved |
+| CC-SHRINK | C | ✅ proved |
+| CC-SIDE | C | ✅ proved |
+| CC-STRIP | C | ✅ proved |
+| CC-TWO | C | ✅ proved |
+| CC-WIDTH | C | ✅ proved |
+| CD-ADM | D | ✅ proved |
+| CD-COUPLE | D | ✅ proved |
+| CD-INPUTS | D | ✅ proved |
+| CD-NATFIN | D | ✅ proved |
+| CD-NEGFIN | D | ✅ proved |
+| CD-SMALLN | D | ✅ proved |
+| CD-SWAP | D | ✅ proved |
+| CD-WINFIN | D | ✅ proved |
+| CE-ALLWALK | E | ✅ proved |
+| CE-COMPACT | E | ✅ proved |
+| CE-COST | E | ✅ proved |
+| CE-CROWD | E | ✅ proved |
+| CE-DEFS | E | ✅ proved |
+| CE-DOUBLE | E | ✅ proved |
+| CE-FLOW | E | ✅ proved |
+| CE-LPDUAL | E | ✅ proved |
+| CE-MANY | E | ✅ proved |
+| CE-MASS | E | ✅ proved |
+| CE-MEANEXCESS | E | ✅ proved |
+| CE-POSITIVE | E | ✅ proved |
+| CE-POSLEM | E | ✅ proved |
+| CE-ROOT | E | ✅ proved |
+| CE-ROUGH | E | ✅ proved |
+| CE-SCALE | E | ✅ proved |
+| CE-STRIP | E | ✅ proved |
+| CE-VARIATION | E | ✅ proved |
+| CF-BOX | F1 | ✅ proved |
+| CF-COMPARE | F1 | ✅ proved |
+| CF-CONTROL | F1 | ✅ proved |
+| CF-DECOUPLE | F1 | ✅ proved |
+| CF-GCOV | F1 | ✅ proved |
+| CF-GDENS | F1 | ✅ proved |
+| CF-GSHIFT | F1 | ✅ proved |
+| CF-GWALK | F1 | ✅ proved |
+| CF-NET | F1 | ✅ proved |
+| CF-SEPARATE | F1 | ✅ proved |
+| CF-TWIN | F1 | ✅ proved |
+| CG-ATTAIN | G1a | ✅ proved |
+| CG-CENTER | G1a | ✅ proved |
+| CG-CENTERU | G2b | ✅ proved |
+| CG-COMPACT | G1a | ✅ proved |
+| CG-CONTRACT | G1a | ✅ proved |
+| CG-DEFS | G1a | ✅ proved |
+| CG-ENDS | G1a | ✅ proved |
+| CG-EQUAL | G1a | ✅ proved |
+| CG-FREQ | G1a | ✅ proved |
+| CG-GOAL | G1a | ✅ proved |
+| CG-JOINED | G1a | ✅ proved |
+| CG-LABELS | G1a | ✅ proved |
+| CG-ONE | G1a | ✅ proved |
+| CG-OPTIONS | G1a | ✅ proved |
+| CG-SHORT | G1a | ✅ proved |
+| CG-TEL | G1a | ✅ proved |
+| CG-TRANSFER | G1a | ✅ proved |
+| CG-WHOLE | G1a | ✅ proved |
+| CJ-ASM-SHAPE | F2 | ✅ proved |
+| CJ-ASM-SIZE | F2 | ✅ proved |
+| CJ-BM | F2 | ✅ proved |
+| CJ-CRUDE | F2 | ✅ proved |
+| CJ-DEFS | F2 | ✅ proved |
+| CJ-GAUSS | F2 | ✅ proved |
+| CJ-ITER | F2 | ✅ proved |
+| CJ-JOIN | F2 | ✅ proved |
+| CJ-KAPPA | F2 | ✅ proved |
+| CJ-LAYER | F2 | ✅ proved |
+| CJ-LOC | F2 | ✅ proved |
+| CJ-MATCH | F2 | ✅ proved |
+| CJ-MOVE | F2 | ✅ proved |
+| CJ-REPAIR | F2 | ✅ proved |
+| CJ-SHAPE | F2 | ✅ proved |
+| CJ-SMOOTH | F2 | ✅ proved |
+| CJ-TILTS | F2 | ✅ proved |
+| CK-CYL | G1b | ✅ proved |
+| CK-DEFS | G1b | ✅ proved |
+| CK-EFFECT | G1b | ✅ proved |
+| CK-LBOX | G1b | ✅ proved |
+| CK-MAKE | G1b | ✅ proved |
+| CK-MANY | G1b | ✅ proved |
+| CK-MOMENT | G1b | ✅ proved |
+| CK-ODEFS | G1b | ✅ proved |
+| CK-PROJECT | G1b | ✅ proved |
+| CK-RATE | G1b | ✅ proved |
+| CK-RENEW | G1b | ✅ proved |
+| CK-RESAMPLE | G1b | ✅ proved |
+| CK-TOTAL | G1b | ✅ proved |
+| CK-TRIAL | G1b | ✅ proved |
+| CM-DEFS | G2a | ✅ proved |
+| CM-ENDS | G2a | ✅ proved |
+| CM-GLUE | G2a | ✅ proved |
+| CM-GOOD | G2a | ✅ proved |
+| CM-LATE | G2a | ✅ proved |
+| CM-LONG | G2a | ✅ proved |
+| CM-MASS | G2a | ✅ proved |
+| CM-OLD | G2a | ✅ proved |
+| CM-PRESC | G2a | ✅ proved |
+| CM-PRICE | G2a | ✅ proved |
+| CM-REPAIR | G2a | ✅ proved |
+| CM-RUNS | G2a | ✅ proved |
+| CM-STRICT | G2a | ✅ proved |
+| CM-TUBES | G2a | ✅ proved |
+| CM-UNITS | G2a | ✅ proved |
+| CM-VMAIN | G2a | ✅ proved |
+| CU-DEF | U1 | ✅ proved |
+| CU-EXPLORE | U1 | ✅ proved |
+| CU-RUNS | U1 | ✅ proved |
+| CU-SHARP | U1 | ✅ proved |
+| CU-SUPER | U1 | · not started |
+| CU-VDBK | U1 | ✅ proved |
+| CV-BASE | U2 | ✅ proved |
+| CV-BOX | U2 | ✅ proved |
+| CV-COUNT | U2 | ✅ proved |
+| CV-HALF | U2 | ✅ proved |
+| CV-HIGHWAY | U2 | ✅ proved |
+| CV-MODB | U2 | ✅ proved |
+| CV-MODU | U2 | ✅ proved |
+| CV-RENORM | U2 | ✅ proved |
+| CV-STRICT | U2 | ✅ proved |
+| CX-ATTAIN | G2b | ✅ proved |
+| CX-CANCEL | G2b | ✅ proved |
+| CX-COUNT | G2b | ✅ proved |
+| CX-DECIDE | G2b | ✅ proved |
+| CX-EXP | G2b | ✅ proved |
+| CX-FREQ | G2b | ✅ proved |
+| CX-HIT | G2b | ✅ proved |
+| CX-INVOL | G2b | ✅ proved |
+| CX-LIST | G2b | ✅ proved |
+| CX-LOCAL | G2b | ✅ proved |
+| CX-NONE | G2b | ✅ proved |
+| CX-OUTSIDE | G2b | ✅ proved |
+| CX-PRESERVE | G2b | ✅ proved |
+| CX-PROTECT | G2b | ✅ proved |
+| CX-RESP | G2b | ✅ proved |
+| CX-RESTORE | G2b | ✅ proved |
+| CX-SEP | G2b | ✅ proved |
+| CX-SPLICE | G2b | ✅ proved |
+| CX-SWAP | G2b | ✅ proved |
+| CX-TYPA | G2b | ✅ proved |
+| CX-TYPB | G2b | ✅ proved |
+| CX-UPPER | G2b | ✅ proved |
+| CX-VECTOR | G2b | ✅ proved |
+| CX-XDEFS | G2b | ✅ proved |
+| CX-YDEFS | G2b | ✅ proved |
+| CX-YDEFS2 | G2b | ✅ proved |
+| CX-YDEFS3 | G2b | ✅ proved |
+| CX-YMAIN | G2b | ✅ proved |
+| CZ-CHANGE | FOUND | ✅ proved |
+| CZ-COND | FOUND | ✅ proved |
+| CZ-DEFS | FOUND | ✅ proved |
+| CZ-LAYER | FOUND | ✅ proved |
+| CZ-PRED | FOUND | ✅ proved |
+| CZ-SAMPLE | FOUND | ✅ proved |
+| CZ-USEFUL | FOUND | ✅ proved |
