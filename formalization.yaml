@@ -80,21 +80,25 @@ project:
     E exp[(|T_s - mu s| / (C s^(1/3)))^(3/2)] <= 2 for s >= 1, and
     Var T_s <= C s^(2/3).
 
-    Checks. A clean rebuild, axiom sweep and replay through Lean's kernel of
-    all 3,221 library modules passed at commit 01af24e1. For 16 of the 41
-    theorems (the four continuum theorems, the seven main lattice theorems,
-    the four square-lattice theorems and Theorem A) a self-contained
-    statement written with Mathlib alone is a Comparator Challenge (16 keys),
-    judged by lake comparator with Lean's kernel and the independent kernels
-    NanoDa and con-ron. The first 15 keys passed on 13 December 2026 (commits
-    fa2304c and 6f263d7) and have not been re-run since. The key Landscape
-    (Theorem A) was judged at commit f385e8b5 on 19 December 2026, 19:42-20:01
-    UTC, and passed: con-ron accepted 133,396 declarations, NanoDa and Lean's
-    default kernel accepted, and the verdict was "Your solution is okay!".
-    It was judged again at 20:02-20:22 UTC after the Challenge's build outputs
-    were deleted, so that lake comparator compiled the Challenge from source
-    (Mathlib only) before judging, as for the 15 earlier keys; it passed again
-    with the same verdicts.
+    Checks. Commit e3842f50 was built and checked from source on GitHub's
+    public runners on 19-20 December 2026 (workflows
+    .github/workflows/build.yml and comparators.yml; logs under the
+    repository's Actions tab). Run 50540740379 compiled the library and the
+    libraries it uses from FPP-variance, FPP-Geodesics and
+    KPZ-directed-landscape (Mathlib from its cache), found no warnings in the
+    library, passed the static guards (forbidden constructs, imports, frozen
+    statements byte for byte), found that every library constant and each
+    Comparator Solution uses only the axioms propext, Classical.choice and
+    Quot.sound, and replayed all 3,221 library modules through Lean's kernel.
+    For 16 of the 41 theorems (the four continuum theorems, seven theorems of
+    the lattice drafts, the four square-lattice theorems and Theorem A) a
+    self-contained statement written with Mathlib alone is a Comparator
+    Challenge (16 keys), judged by lake comparator with Lean's kernel and the
+    independent kernels NanoDa and con-ron. All 16 passed in run 50557747498
+    on 20 December 2026: each kernel accepted each Solution, and the verdict
+    was "Your solution is okay!" for each key. Earlier, the first 15 keys had
+    passed on 13 December 2026 and the key Landscape on 19 December 2026, on
+    a local machine.
     Scott Armstrong approved the exact Lean statement of each of the 41
     theorems; statement audits by independent AI models are recorded in the
     ledger for 23 of them. The mathematics comes from research drafts written
@@ -276,7 +280,8 @@ related_formalizations:
   - id: "https://github.com/nitromannitol/FPP-Geodesics"
     relationship: "builds-on"
     note: >-
-      FPP-Geodesics (Lake package AhlbergHoffman), a Lake dependency pinned at
+      FPP-Geodesics of Armstrong and Bou-Rabee (Lake package AhlbergHoffman),
+      a Lake dependency pinned at
       commit 9e730be7ed4d18f8fbc5b5d78447c65f77e258cd. Used by the lattice and
       planar proofs for strict convexity of the limit shape (Theorem D of the
       Armstrong-Bou-Rabee geodesics paper,
@@ -286,7 +291,8 @@ related_formalizations:
   - id: "https://github.com/scottnarmstrong/KPZ-directed-landscape"
     relationship: "builds-on"
     note: >-
-      KPZ-directed-landscape, a Lake dependency: the package KPZIdentification
+      KPZ-directed-landscape of Armstrong and Janjigian, a Lake dependency:
+      the package KPZIdentification
       (subdirectory identification/) pinned at commit
       997166f566426953ff0d95b3c1f21e8453b05217 (lean/lakefile.lean,
       lean/lake-manifest.json), which brings, from the same commit, the
@@ -1094,8 +1100,9 @@ acknowledgements: >-
   agreement No. 101200828). The mathematical results were obtained by Astra
   6.3. Built on Lean 4, Mathlib, Lake, the library FPP-variance
   (IsotropicVariance and CurvatureVariance) of Armstrong and Bou-Rabee, the
-  library FPP-Geodesics (AhlbergHoffman) of Bou-Rabee, the libraries of
-  KPZ-directed-landscape (KPZIdentification and KPZDirectedLandscape), the
+  library FPP-Geodesics (AhlbergHoffman) of Armstrong and Bou-Rabee, the
+  libraries of KPZ-directed-landscape (KPZIdentification and
+  KPZDirectedLandscape) of Armstrong and Janjigian, the
   Dauvergne-Ortmann-Virág package DirectedLandscapeDOV contributed to
   KPZ-directed-landscape by Chris Janjigian, whose README credits the work it
   adapts (including Yuchen Liao's), code adapted from Chris Janjigian's

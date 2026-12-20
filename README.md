@@ -1,10 +1,13 @@
 # Planar first-passage percolation: fluctuations, curvature and the KPZ scaling limit, in Lean
 
+[![Build and verify](https://github.com/scottnarmstrong/FPP-fluctuations/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/scottnarmstrong/FPP-fluctuations/actions/workflows/build.yml)
+[![Comparators](https://github.com/scottnarmstrong/FPP-fluctuations/actions/workflows/comparators.yml/badge.svg?branch=main)](https://github.com/scottnarmstrong/FPP-fluctuations/actions/workflows/comparators.yml)
+
 This repository contains research papers on first-passage percolation in the plane and a formalization in Lean 4 with
-Mathlib of the main theorems of the continuum, square-lattice and landscape papers and of seven lattice drafts: about
-508,000 lines of Lean, checked by Lean's kernel. The papers are proposed proofs written by an AI research agent; the
+Mathlib of the main theorems of the continuum, square-lattice and landscape papers: about 508,000 lines of Lean,
+checked by Lean's kernel. The papers are proposed proofs written by an AI research agent; the
 Lean code was written by AI agents, directed by Scott Armstrong. No part of this work has been refereed by human
-mathematicians. What each kind of checking establishes is explained [below](#what-is-checked-and-how).
+mathematicians. What each kind of checking establishes is explained [below](#how-it-is-checked).
 
 ## The main result
 
@@ -61,8 +64,8 @@ to start checking what has been proved.
 ## All results proved in Lean
 
 "Proved in Lean" means: the exact Lean statement was approved by Scott Armstrong, its proof compiles with no `sorry`, it
-uses no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`), and the whole library passed
-a clean rebuild with every module replayed through Lean's kernel. There are 41 such theorems and 77 definitions fixed
+uses no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`), and the whole library passes
+the checks described [below](#how-it-is-checked). There are 41 such theorems and 77 definitions fixed
 with them, all listed with their sources in [`lean/frozen-anchors.json`](lean/frozen-anchors.json); their Lean files
 are in [`lean/FPPFluctuations/Frozen/`](lean/FPPFluctuations/Frozen/).
 
@@ -70,22 +73,46 @@ are in [`lean/FPPFluctuations/Frozen/`](lean/FPPFluctuations/Frozen/).
 | --- | --- | --- | ---: |
 | Square lattice, useful laws | $\|z\|^{1/3}$ fluctuations with matching upper and lower bounds, tails, $C^2$ limit shape with positive Hölder curvature | [planar](paper/planar/planar.pdf) | 4 |
 | Square lattice, useful laws; the directed landscape | Theorem A and its consequences listed above; tightness, with the criterion for subsequential limits; and, for the continuum: a criterion for the directed landscape (Theorem B, in finite-wedge form), the Matetski–Quastel–Remenik scattering formula for finite wedges, and determinant martingales for the KPZ fixed point (Corollary 6.3) | [landscape](paper/landscape/landscape.pdf) | 11 |
-| Square lattice, mass below $1/2$ at the minimum | for some $\varepsilon>0$, a $C^{1,1/2+\varepsilon}$ limit shape; for some $\varepsilon>0$, $c\|z\|^{1/4+\varepsilon}\le \mathrm{sd}\,T(0,z)\le C\|z\|^{1/2-\varepsilon}$; the fluctuation scale is set by the second differences of the time constant; under curvature bounds in a direction, fluctuations of order $n^{1/3}$ with tails of exponent $3/2$; and the intermediate results these rest on | [lattice drafts](paper/lattice/) | 22 |
 | Rotation-invariant continuum model | $\mathbb E\exp\big[(\|T_s-\mu s\|/(Cs^{1/3}))^{3/2}\big]\le 2$ and $\mathrm{Var}\,T_s\le Cs^{2/3}$, for densities driven by white noise or by Poisson noise | [growth](paper/growth.pdf) | 4 |
 
 The continuum model is the planar random metric of Armstrong and Bou-Rabee: a density bounded above and away from
 zero that is a local, translation- and rotation-equivariant function of Gaussian white noise or of a Poisson process.
-Of the 22 lattice theorems, one (a lower tail of exponent $3/2$ under a lower curvature bound) is a corollary derived
-during the formalization and is stated in no paper, and three characterize the scales defined in the drafts.
+The other 22 theorems are square-lattice results of earlier drafts, under stronger hypotheses, which the results above
+supersede; they are listed in the manifest with their sources.
 
-## What is checked, and how
+## How it is checked
 
-| Check | What it establishes | What it does not establish |
-| --- | --- | --- |
-| **Lean's kernel** (clean rebuild, axiom sweep, kernel replay of all 3,221 modules, at commit `01af24e1`) | Each of the 41 theorems is proved, as stated in Lean, from Mathlib and the dependencies below, with only the three standard axioms. | That the Lean statements say what the papers say. |
-| **Comparator Challenges** ([`lean/Comparator/`](lean/Comparator/), 16 keys) | For 16 of the 41 theorems (the four continuum theorems, the seven main lattice theorems, the four square-lattice theorems and Theorem A), a self-contained statement written with Mathlib alone. `lake comparator` checks, with Lean's kernel and the independent kernels NanoDa and con-ron (as the Palomar registry does), that the repository proves exactly that statement. The first 15 passed on 13 December 2026 (commits `fa2304c` and `6f263d7`) and have not been re-run since. Theorem A (key `Landscape`) passed on 19 December 2026 at commit `f385e8b5`, judged the same way, with the Challenge compiled from source first: all three kernels accepted it (con-ron checked 133,396 declarations). | That the definitions written out in a Challenge are the right ones; but they are short enough to read. |
-| **Statement approval and audits** | Scott Armstrong approved the exact Lean statement of each of the 41 theorems ([`lean/ledger/DECISIONS.md`](lean/ledger/DECISIONS.md)). Independent AI auditors compared statements with the papers; the ledger records these audits for 23 of the 41. | These are judgments, not machine checks. |
-| **The papers** | Proposed proofs, written by an AI research agent. | They have not been refereed. Where a paper and the Lean differ, the Lean is the checked version. Rulings, departures from the papers (including changed hypotheses) and findings are recorded in [`lean/ledger/`](lean/ledger/) (DECISIONS, DEVIATIONS, FINDINGS, PLANAR-*). |
+Every push to `main` that changes the Lean code or the checks is built and checked from source on GitHub's servers, in
+public. The badges at the top show the result of the latest run of each workflow, and the log of every run can be read
+under [Actions](https://github.com/scottnarmstrong/FPP-fluctuations/actions).
+
+**Build and verify** ([workflow](.github/workflows/build.yml)) compiles from source the library and the libraries it
+uses from FPP-variance, FPP-Geodesics and KPZ-directed-landscape; Mathlib and the packages it depends on come from
+Mathlib's own cache. Compiling a Lean file passes every proof in it through Lean's kernel. The workflow then checks
+that
+
+- every constant of the library, private ones included, and each Comparator Solution, depends on no axiom beyond
+  Lean's three standard ones, so that no proof uses `sorry`;
+- the 41 theorem statements, and the 77 definitions fixed with them, are byte for byte the ones Scott Armstrong
+  approved (their hashes are in [`lean/frozen-anchors.json`](lean/frozen-anchors.json));
+- the library compiles with no warnings, and its code contains none of the constructs that could weaken these checks:
+  new axioms, `sorry`, `native_decide`, `unsafe`, `implemented_by` or `extern` code, debugging options, or new syntax,
+  macros and elaborators;
+- every module of the library, read back from its compiled file, is accepted again by Lean's kernel.
+
+**Comparators** ([workflow](.github/workflows/comparators.yml)) runs after each successful build. For 16 of the 41
+theorems (the four continuum theorems, the four square-lattice theorems, Theorem A, and seven theorems of the lattice
+drafts) [`lean/Comparator/`](lean/Comparator/) contains a Challenge: the statement written out in one file, with every
+definition it uses, from Mathlib alone. `lake comparator` checks that the library proves exactly that statement, and
+passes the proof through Lean's kernel and two independent kernels, NanoDa and con-ron. To see what has been proved
+without reading the library, read the Challenges.
+
+**What no machine checks** is that a Lean statement says what the paper says. Scott Armstrong approved each of the 41
+statements in exact Lean before it was sealed ([`lean/ledger/DECISIONS.md`](lean/ledger/DECISIONS.md)), and
+independent AI auditors compared statements with the papers; the ledger records these audits for 23 of the 41. These
+are judgments, not machine checks. The papers are proposed proofs written by an AI research agent and have not been
+refereed. Where a paper and the Lean differ, the Lean is the checked version; rulings, departures from the papers
+(including changed hypotheses) and findings are recorded in [`lean/ledger/`](lean/ledger/).
 
 If you find a problem with a statement, a definition or a paper, please [open an issue](https://github.com/scottnarmstrong/FPP-fluctuations/issues).
 
@@ -95,7 +122,7 @@ The toolchain is `leanprover/lean4:v4.35.0-rc2` with Mathlib at `065356127b`. Fr
 
 ```sh
 lake exe cache get   # download the Mathlib build
-lake build           # build the library (several CPU-hours: the dependencies add more than 400,000 lines of Lean)
+lake build           # build the library and its dependencies (2.5 hours on one of GitHub's 4-core runners)
 Comparator/tools/verify.sh            # judge all 16 Challenges (needs bwrap)
 Comparator/tools/verify.sh Landscape  # or only one
 ```
@@ -105,8 +132,6 @@ Comparator/tools/verify.sh Landscape  # or only one
 | Paper | Pinned version | Pages |
 | --- | --- | ---: |
 | *Two sources and the fluctuation scale in planar first-passage percolation* | [PDF](paper/growth.pdf) · [TeX](paper/growth.tex) | 25 |
-| Seven lattice drafts, formalized: regularity, intrinsic, power, scales, corridors, lattice, aperture | [`paper/lattice/`](paper/lattice/) | 127 |
-| Five further lattice drafts, pinned but not formalized: microscopic, outward, peano, profiles, useful | [`paper/lattice/`](paper/lattice/) | 83 |
 | *Fluctuations and curvature in planar first-passage percolation* | [PDF](paper/planar/planar.pdf) · [TeX](paper/planar/planar.tex) | 117 |
 | *From planar first-passage percolation to the directed landscape* | [PDF](paper/landscape/landscape.pdf) · [TeX](paper/landscape/landscape.tex) | 28 |
 
@@ -118,15 +143,16 @@ Bitcoin timestamps are indexed in [`research/README.md`](research/README.md).
 - [Mathlib](https://github.com/leanprover-community/mathlib4).
 - [FPP-variance](https://github.com/nitromannitol/FPP-variance) of Armstrong and Bou-Rabee: the libraries
   `IsotropicVariance` (the continuum model) and `CurvatureVariance` (lattice estimates).
-- [FPP-Geodesics](https://github.com/nitromannitol/FPP-Geodesics) of Bou-Rabee (library `AhlbergHoffman`): the shape
+- [FPP-Geodesics](https://github.com/nitromannitol/FPP-Geodesics) of Armstrong and Bou-Rabee (library `AhlbergHoffman`): the shape
   theorem, strict convexity of the limit shape, and the Harris and BK inequalities.
-- [KPZ-directed-landscape](https://github.com/scottnarmstrong/KPZ-directed-landscape): Brownian motion, Fredholm
+- [KPZ-directed-landscape](https://github.com/scottnarmstrong/KPZ-directed-landscape) of Armstrong and Janjigian:
+  Brownian motion, Fredholm
   determinants, the Airy kernel and the Tracy–Widom law, TASEP and the KPZ fixed point; the theorem
   `KPZIdentification.isDLLaw_iff_eq_dovFieldLaw`, which says that the law characterized by the finite-wedge formulas
   of Matetski, Quastel and Remenik is the directed landscape of Dauvergne, Ortmann and Virág; and almost sure
   uniqueness of landscape geodesics between fixed points. It includes the Dauvergne–Ortmann–Virág package contributed
   by Chris Janjigian, whose README credits the work it adapts (including Yuchen Liao's), and code adapted from
-  Janjigian's [cjanjigi/KPZ](https://github.com/cjanjigi/KPZ).
+  [cjanjigi/KPZ](https://github.com/cjanjigi/KPZ).
 
 ## How this work was produced
 
